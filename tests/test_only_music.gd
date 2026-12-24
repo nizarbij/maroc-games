@@ -7,6 +7,7 @@ const ROUNDS: Dictionary[String, Array] = {
 	"res://maps/rooftop/rooftop.tscn": ["andalusi_fes.ogg"],
 	"res://maps/massa/massa.tscn": ["casa_street.ogg", "sir_sir.wav"],
 	"res://maps/jemaa/jemaa.tscn": ["jemaa_el_fna.ogg"],
+	"res://maps/derb/derb.tscn": ["casa_street.ogg"],
 }
 
 

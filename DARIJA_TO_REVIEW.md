@@ -196,6 +196,38 @@ Pour remplacer une voix, déposez votre enregistrement dans `audio/darija/own/<i
 | massa_lost | ما كاين باس، عاود معاهم الطرح! | Pas grave, refais une partie contre eux ! | texte seul | TO REVIEW |
 | massa_help_shoot | ورك وطلق: القوة، والسهم: الدورة | Appuie et lâche : la puissance ; flèche : l'effet | texte seul | TO REVIEW |
 | massa_help_move | جري ووجه | Courir et viser | texte seul | TO REVIEW |
+| slap_title | طاق رباڭ | Ta9 Rba9 (cartes retournées à la main) | texte seul | TO REVIEW |
+| slap_subtitle | تصاور المسكة فقنت الدرب | Les images de chewing-gum au coin du derb | texte seul | TO REVIEW |
+| slap_intro | كلشي يحط قد قد. ضرب الكومة: اللي تقلبات ديالك! | Tout le monde met pareil. Frappe la pile : ce qui se retourne est à toi ! | texte seul | TO REVIEW |
+| slap_rule | الجنب طالع: يد مبسوطة حداه. راقدة: يد محفورة فوقها | Un bord relevé : main plate à côté. Bien à plat : main creuse dessus | texte seul | TO REVIEW |
+| slap_start | يالاه نلعبو: 2 دراهم للتصويرة | Allez, on joue : 2 dirhams par image gagnée | texte seul | TO REVIEW |
+| slap_choose | شحال نحطو كل واحد؟ | Combien chacun en met ? | texte seul | TO REVIEW |
+| slap_lay | حطو! | Posez ! | texte seul | TO REVIEW |
+| slap_you | سيمو | Simo | texte seul | TO REVIEW |
+| slap_second | حمزة | Hamza | texte seul | TO REVIEW |
+| slap_third | ياسين | Yassine | texte seul | TO REVIEW |
+| slap_turn | نوبتك، ضرب! | À toi, frappe ! | texte seul | TO REVIEW |
+| slap_waits | النوبة ديال | C'est le tour de | texte seul | TO REVIEW |
+| slap_order | اللول: | Le premier : | texte seul | TO REVIEW |
+| slap_flat | مبسوطة | Main plate | texte seul | TO REVIEW |
+| slap_hollow | محفورة | Main creuse | texte seul | TO REVIEW |
+| slap_hit | ضرب | Frapper | texte seul | TO REVIEW |
+| slap_mine | تقلبات! | Elle s'est retournée ! | texte seul | TO REVIEW |
+| slap_many | %d بضربة وحدة! | %d d'un seul coup ! | texte seul | TO REVIEW |
+| slap_stays | ما بغاتش تقلب | Elle n'a pas voulu se retourner | texte seul | TO REVIEW |
+| slap_too_much | بزاف! دارت ورجعات | Trop fort ! Elle a fait un tour complet | texte seul | TO REVIEW |
+| slap_gold | يد من ذهب! | Une main en or ! | texte seul | TO REVIEW |
+| slap_stop | نوقفو | On arrête | texte seul | TO REVIEW |
+| slap_won_title | ربحتي! | Gagné ! | texte seul | TO REVIEW |
+| slap_won | كاع الدرب كيهضر على يدك! | Tout le derb parle de ta main ! | texte seul | TO REVIEW |
+| slap_lost_title | خسرتي! | Perdu ! | texte seul | TO REVIEW |
+| slap_lost | عندهم التصاور كثر منك، عاود ليهم! | Ils ont plus d'images que toi, prends ta revanche ! | texte seul | TO REVIEW |
+| slap_even_title | كيف كيف! | Égalité ! | texte seul | TO REVIEW |
+| slap_even | ماكاين لا غالب لا مغلوب | Ni gagnant ni perdant | texte seul | TO REVIEW |
+| slap_help_move | وجه يدك | Déplace ta main | texte seul | TO REVIEW |
+| slap_help_hit | ورك، وطلق فالخضر | Appuie, et lâche dans le vert | texte seul | TO REVIEW |
+| slap_help_change | بدل اليد | Changer de geste | texte seul | TO REVIEW |
+| round_five | الشوط الخامس: طاق رباڭ | Cinquième round : Ta9 Rba9 | texte seul | TO REVIEW |
 | ronda_title | روندا | Ronda (jeu de cartes) | texte seul | TO REVIEW |
 | ronda_subtitle | طرح ديال الكارطة فجامع الفنا | Une partie de cartes à Jamaa el Fna | texte seul | TO REVIEW |
 | ronda_intro | سبق الحاج للنقط ودي الفلوس! | Arrive aux points avant le Haj et prends l'argent ! | texte seul | TO REVIEW |

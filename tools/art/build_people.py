@@ -1671,4 +1671,17 @@ def export(name, rig):
     for a in list(bpy.data.actions):
         if a.name.split(".")[0] not in CLIPS:
             bpy.data.actions.remove(a)
-            c
+            continue
+        track = ad.nla_tracks.new()
+        track.name = a.name
+        track.strips.new(a.name, 1, a)
+    for pb in rig.pose.bones:
+        pb.matrix_basis = Matrix()
+    bpy.ops.export_scene.gltf(filepath=str(OUT / f"{name}.glb"), export_format="GLB", export_yup=True, export_animation_mode="NLA_TRACKS",
+                              export_image_format="JPEG" if False else "AUTO", export_optimize_animation_size=True, export_skins=True, export_morph=False)
+
+
+football_kit.T = sys.modules[__name__]
+for who, spec in PEOPLE.items():
+    if not ONLY or who in ONLY:
+        build(who, spec)

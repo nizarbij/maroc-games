@@ -25,6 +25,7 @@ const REASON_AFTER: float = 1.3
 @export_file("*.tscn") var next_round: String
 @export_file("*.tscn") var third_round: String
 @export_file("*.tscn") var fourth_round: String
+@export_file("*.tscn") var fifth_round: String
 @export_range(0.1, 2.0, 0.1) var leave_seconds: float = 0.3
 
 var _distance: float = 0.0
@@ -78,6 +79,7 @@ var _opening: Tween
 @onready var _next_title_button: Button = %RoundTwoTitle
 @onready var _third_title_button: Button = %RoundThreeTitle
 @onready var _fourth_title_button: Button = %RoundFourTitle
+@onready var _fifth_title_button: Button = %RoundFiveTitle
 
 
 func _ready() -> void:
@@ -110,6 +112,8 @@ func _ready() -> void:
 	_third_title_button.visible = third_round != ""
 	_fourth_title_button.pressed.connect(_leave_for.bind(fourth_round))
 	_fourth_title_button.visible = fourth_round != ""
+	_fifth_title_button.pressed.connect(_leave_for.bind(fifth_round))
+	_fifth_title_button.visible = fifth_round != ""
 	_next_title_button.visible = next_round != ""
 	_write_words()
 	_on_run_state_changed(RunController.State.READY)
@@ -130,6 +134,7 @@ func _write_words() -> void:
 	_next_title_button.text = words.round_two
 	_third_title_button.text = words.round_three
 	_fourth_title_button.text = words.round_four
+	_fifth_title_button.text = words.round_five
 	_pause_label.text = words.pause
 	(%HelpLane as Label).text = words.help_lane
 	(%HelpJump as Label).text = words.help_jump

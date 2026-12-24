@@ -52,6 +52,41 @@ func left_hand() -> Transform3D:
 	return _hands.goals[HandReach.LEFT]
 
 
+## The fingers of the right hand close a little.
+func set_hollow(degrees: float) -> void:
+	_hands.hollow[HandReach.RIGHT] = degrees
+
+
+## Where the body bends to, without waiting.
+func bent() -> float:
+	return _hands.lean
+
+
+func set_lean(degrees: float) -> void:
+	_hands.lean = degrees
+
+
+## How far the body must bend for the right hand to come to a place.
+func lean_to(place: Vector3, least: float, most: float) -> float:
+	return _hands.lean_to(place, HandReach.RIGHT, least, most)
+
+
+## Somebody who kneels bends at the hips, the right shoulder first.
+func bend_from_hips(twist: float) -> void:
+	_hands.from_hips = true
+	_hands.twist = twist
+
+
+## The right hand at once, for the one who follows the mouse.
+func put_hand(to: Transform3D) -> void:
+	if _move == null or not _move.is_running():
+		_hands.goals[HandReach.RIGHT] = to
+
+
+func show_head(seen: bool) -> void:
+	_hands.headless = not seen
+
+
 ## Joy and despair use the whole body: the hands leave the table.
 func feel(clip: StringName) -> void:
 	_clips.play(clip, 0.25)

@@ -27,6 +27,7 @@ extends Resource
 @export var round_two: String
 @export var round_three: String
 @export var round_four: String
+@export var round_five: String
 @export var near: String
 @export var empty: String
 @export var found: String

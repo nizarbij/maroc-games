@@ -28,6 +28,7 @@ extends Resource
 @export var ronda_help_choose: String
 @export var ronda_help_play: String
 @export var ronda_help_touch: String
+@export var round_five: String
 @export var again: String
 @export var top_back: String
 @export var pause: String

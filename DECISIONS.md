@@ -74,6 +74,13 @@ Choices made where the build prompt was open. Newest milestone last.
 | Round 4, length | 21 points for 20 dirhams (about 4 minutes) or 41 points for 40 dirhams (about 8 minutes) | 41 is the real game, long for an arcade game |
 | Round 4, view | During a game the camera looks down on the table: every card is read at once, and of the other player only the hands and the backs of the cards are seen. The score is a column on the left, his above, yours below. Cards are no longer than a hand, on a plain black cloth | Asked by the owner after the second test |
 | Round 4, tower | A tower far behind the roofs, only a shape in the sunset | Religious buildings stay in the background |
+| Round 5, rules | Three players with 10 stickers each. Simo says how many everybody lays (1 to 5, never more than the poorest owns); they form one pile, face down. Players strike in turn; whatever turns over belongs to the striker, one or many. An empty pile means a new stake. The game ends when somebody has none left, or when Simo presses the button to stop, which is always there. The most stickers win | Owner's rules |
+| Round 5, stopping | A slap that already comes down still counts; the rest of the pile goes back to those who laid it | Simplest fair option |
+| Round 5, money | 2 dirhams for each sticker won above the first 10, only for the best player | A fixed prize could be earned by stopping after one sticker |
+| Round 5, the slap | Two gestures: flat hand beside a raised edge, hollow hand on a flat pile. Place and force count too; the green part of the bar works, its middle turns the most stickers. Hands always land on the pile or just beside it | Owner: force alone is not enough; hands not far off |
+| Round 5, stickers | Twelve invented creatures. No Digimon, no brand of chewing gum. Plain, silver and gold are only looks | No real brands |
+| Round 5, bodies | The others bend at the hips until the arm is long enough. Simo, seen through his own eyes, stays upright and his shoulder comes forward outside the picture | Bending hid the stickers |
+| Songs in the repository | Two songs without cleared rights stay on the owner's computer; the game runs without them | The repository is public |
 | Lights of the square | Stalls glow by a shader; one lamp with shadows, over the table | The first version drew the whole square six times for one shadow |
 
 ## Open questions for the owner

@@ -729,4 +729,12 @@ def pictured_material(title, images, holes, both_sides):
         r = nodes.new("ShaderNodeMath")
         r.operation = "ROUND"
         links.new(t.outputs["Alpha"], r.inputs[0])
-        links.new(r.outputs[0], b.inputs["Alp
+        links.new(r.outputs[0], b.inputs["Alpha"])
+    if len(images) > 1:
+        images[1].colorspace_settings.name = "Non-Color"
+        t, n = nodes.new("ShaderNodeTexImage"), nodes.new("ShaderNodeNormalMap")
+        t.image = images[1]
+        links.new(t.outputs["Color"], n.inputs["Color"])
+        links.new(n.outputs["Normal"], b.inputs["Normal"])
+    m.use_backface_culling = not both_sides
+    return m

@@ -11,113 +11,132 @@ func before_each() -> void:
 	rng = RandomNumberGenerator.new()
 	rng.seed = 5
 	game = SlapMatch.new(config, rng)
-	_start()
+	game.deal()
 
 
-func _start() -> void:
-	var staked: Array[SlapMatch.Sticker] = []
+func _all() -> int:
+	return game.count(0) + game.count(1) + game.count(2) + game.pile.size()
+
+
+## The best slap there is.
+func _perfect() -> Array[SlapMatch.Effect]:
+	var gesture: SlapMatch.Gesture = game.best_gesture()
+	return game.slap(game.best_spot(gesture), gesture, game.best_force())
+
+
+func test_everybody_begins_with_the_same_number() -> void:
 	for who: int in 3:
-		staked.append_array(game.some_stake(game.new_album(who)))
-	game.start(staked)
-
-
-func _alone(kind: int, bow: float) -> SlapMatch.Sticker:
-	var one: SlapMatch.Sticker = game.stickers[0]
-	one.kind = kind
-	one.bow = bow
-	one.place = Vector2.ZERO
-	game.stickers = [one]
-	return one
-
-
-func test_everybody_stakes_the_same_number() -> void:
-	assert_eq(game.stickers.size(), 12)
-	for who: int in 3:
-		assert_eq(game.stickers.filter(func(one: SlapMatch.Sticker) -> bool: return one.from == who).size(), config.stake)
+		assert_eq(game.count(who), config.cards)
 	var order: Array[int] = game.order.duplicate()
 	order.sort()
 	assert_eq(order, [0, 1, 2] as Array[int])
 
 
-func test_the_stickers_do_not_cover_each_other() -> void:
-	for a: SlapMatch.Sticker in game.stickers:
-		for b: SlapMatch.Sticker in game.stickers:
-			if a != b:
-				assert_gt(a.place.distance_to(b.place), config.card_size)
+func test_all_three_lay_as_many_as_the_first() -> void:
+	for each: int in [1, 2, 5]:
+		game.deal()
+		game.lay(each)
+		assert_eq(game.pile.size(), each * 3)
+		for who: int in 3:
+			assert_eq(game.count(who), config.cards - each)
+			assert_eq(game.pile.filter(func(one: SlapMatch.Sticker) -> bool: return one.from == who).size(), each)
 
 
-func test_a_good_slap_wins_the_sticker() -> void:
-	for kind: int in 3:
+func test_nobody_lays_more_than_the_poorest_owns() -> void:
+	game.hands[2].resize(2)
+	assert_eq(game.most_stake(), 2)
+	game.lay(5)
+	assert_eq(game.pile.size(), 6)
+
+
+func test_they_lie_on_top_of_each_other() -> void:
+	game.lay(5)
+	for one: SlapMatch.Sticker in game.pile:
+		assert_lt(one.place.distance_to(game.pile_place), config.card_size * 0.2)
+
+
+func test_what_turns_over_belongs_to_the_striker() -> void:
+	for each: int in [1, 2, 5]:
 		for bow: float in [0.0, 1.0]:
-			_start()
-			var one: SlapMatch.Sticker = _alone(kind, bow)
-			var gesture: SlapMatch.Gesture = SlapMatch.best_gesture(one)
-			var at: Vector2 = game.best_spot(one, gesture)
-			var good: Vector2 = game.good_force(one, at, gesture)
-			assert_gt(good.y, good.x, "it can be won")
+			game.deal()
+			game.lay(each)
+			game.bow = bow
 			var who: int = game.who_plays()
-			var done: Array[SlapMatch.Effect] = game.slap(at, gesture, (good.x + good.y) * 0.5)
-			assert_eq(done[0].turns, 1)
-			assert_eq(one.won_by, who)
-			assert_eq(game.points(who), config.worth[kind])
-			assert_true(game.is_over())
+			var before: int = game.count(who)
+			var top: SlapMatch.Sticker = game.pile[0]
+			var turned: int = _perfect().filter(func(e: SlapMatch.Effect) -> bool: return e.turns == 1).size()
+			assert_gt(turned, 0)
+			assert_eq(game.count(who), before + turned)
+			assert_true(top in game.hands[who], "the top one first")
+			assert_eq(_all(), 30)
+
+
+func test_a_perfect_slap_turns_several() -> void:
+	game.lay(2)
+	assert_gte(game.turned_by(1.0), 3)
+	assert_eq(game.turned_by(config.turns_from), 1)
 
 
 func test_force_alone_is_not_enough() -> void:
-	var one: SlapMatch.Sticker = _alone(0, 1.0)
-	var at: Vector2 = game.best_spot(one, SlapMatch.Gesture.FLAT)
-	assert_eq(game.slap(at, SlapMatch.Gesture.FLAT, 1.0)[0].turns, 2, "too strong: it goes round and hides again")
-	assert_eq(one.won_by, SlapMatch.NOBODY)
-	one = _alone(0, 1.0)
-	assert_eq(game.good_force(one, one.place, SlapMatch.Gesture.HOLLOW), Vector2.ZERO, "the wrong gesture")
-	assert_eq(game.good_force(one, one.place - one.bow_dir() * 0.08, SlapMatch.Gesture.FLAT), Vector2.ZERO, "the wrong side")
+	game.lay(1)
+	game.bow = 1.0
+	var beside: Vector2 = game.best_spot(SlapMatch.Gesture.FLAT)
+	assert_eq(game.good_force(game.pile_place, SlapMatch.Gesture.HOLLOW), Vector2.ZERO, "the wrong gesture")
+	assert_eq(game.good_force(game.pile_place * 2.0 - beside, SlapMatch.Gesture.FLAT), Vector2.ZERO, "the wrong side")
+	assert_eq(game.slap(beside, SlapMatch.Gesture.FLAT, 1.0)[0].turns, 2, "too strong: it goes round and hides again")
+	assert_eq(game.pile.size(), 3)
 
 
-func test_gold_is_harder_than_plain() -> void:
-	var one: SlapMatch.Sticker = _alone(0, 0.0)
-	var plain: Vector2 = game.good_force(one, one.place, SlapMatch.Gesture.HOLLOW)
-	one.kind = 2
-	assert_gt(game.good_force(one, one.place, SlapMatch.Gesture.HOLLOW).x, plain.x)
+func test_the_green_part_tells_the_truth() -> void:
+	for each: int in [1, 3, 5]:
+		for miss: float in [0.0, 0.012, 0.02]:
+			game.deal()
+			game.lay(each)
+			var gesture: SlapMatch.Gesture = game.best_gesture()
+			var at: Vector2 = game.best_spot(gesture) + Vector2(miss, 0.0)
+			var good: Vector2 = game.good_force(at, gesture)
+			for i: int in 21:
+				var force: float = i / 20.0
+				if minf(absf(force - good.x), absf(force - good.y)) > 0.001:
+					assert_eq(game.turned_by(game.quality(at, gesture, force)) > 0, force > good.x and force < good.y)
 
 
 func test_the_next_player_tries_after_every_slap() -> void:
+	game.lay(2)
 	for i: int in 6:
 		assert_eq(game.who_plays(), game.order[i % 3])
 		game.slap(Vector2(2.0, 2.0), SlapMatch.Gesture.FLAT, 0.5)
-	assert_eq(game.lying().size(), 12, "a slap beside everything wins nothing")
+	assert_eq(game.pile.size(), 6, "a slap beside the pile wins nothing")
 
 
-func test_two_can_turn_over_together() -> void:
-	var a: SlapMatch.Sticker = game.stickers[0]
-	var b: SlapMatch.Sticker = game.stickers[1]
-	for one: SlapMatch.Sticker in [a, b]:
-		one.kind = 0
-		one.bow = 1.0
-	a.place = Vector2(-0.066, 0.0)
-	a.bow_way = 0.0
-	b.place = Vector2(0.066, 0.0)
-	b.bow_way = PI
-	game.stickers = [a, b]
-	game.slap(Vector2.ZERO, SlapMatch.Gesture.FLAT, 0.5)
-	assert_true(game.is_over())
-	assert_eq(a.won_by, b.won_by)
+func test_stopping_gives_the_pile_back() -> void:
+	game.lay(3)
+	game.give_back()
+	for who: int in 3:
+		assert_eq(game.count(who), config.cards)
 
 
-func test_whole_games_end_and_share_the_points() -> void:
+func test_whole_games_end_when_somebody_has_nothing() -> void:
 	var wins: Array[int] = [0, 0, 0]
+	var slaps: int = 0
 	var most: int = 0
-	for i: int in 60:
-		_start()
-		while not game.is_over() and game.slaps < 300:
+	var hits: int = 0
+	for i: int in 200:
+		game.deal()
+		while not game.is_over() and game.slaps < 3000:
+			if game.pile.is_empty():
+				game.lay(1 + i % 3)
+				continue
+			var left: int = game.pile.size()
 			var way: Vector4 = game.choose(game.who_plays())
 			game.slap(Vector2(way.x, way.y), int(way.w) as SlapMatch.Gesture, way.z)
+			hits += int(game.pile.size() < left)
+			assert_true(_all() == 30)
 		assert_true(game.is_over())
+		assert_eq(mini(game.count(0), mini(game.count(1), game.count(2))), 0)
 		most = maxi(most, game.slaps)
-		var all: int = 0
-		for one: SlapMatch.Sticker in game.stickers:
-			all += config.worth[one.kind]
-		assert_eq(game.points(0) + game.points(1) + game.points(2), all)
+		slaps += game.slaps
 		for who: int in game.best_players():
 			wins[who] += 1
-	gut.p("wins %s, longest game %d slaps" % [wins, most])
-	assert_lt(most, 120, "no endless game")
+	gut.p("wins %s, %d slaps in a game, longest %d, %d %% turn something" % [wins, slaps / 200, most, hits * 100 / slaps])
+	assert_lt(slaps / 200, 250, "long with small stakes, but not endless: Simo can stop")
