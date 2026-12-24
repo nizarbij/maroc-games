@@ -1,0 +1,243 @@
+[gd_resource type="Resource" script_class="SpeechBook" format=3]
+
+[ext_resource type="Script" path="res://data/speech_book.gd" id="1"]
+[ext_resource type="AudioStream" path="res://audio/darija/donkey_1.wav" id="v0"]
+[ext_resource type="AudioStream" path="res://audio/darija/donkey_2.wav" id="v1"]
+[ext_resource type="AudioStream" path="res://audio/darija/donkey_a1.wav" id="v2"]
+[ext_resource type="AudioStream" path="res://audio/darija/donkey_a2.wav" id="v3"]
+[ext_resource type="AudioStream" path="res://audio/darija/stubborn_1.wav" id="v4"]
+[ext_resource type="AudioStream" path="res://audio/darija/stubborn_2.wav" id="v5"]
+[ext_resource type="AudioStream" path="res://audio/darija/stubborn_a1.wav" id="v6"]
+[ext_resource type="AudioStream" path="res://audio/darija/balak.wav" id="v7"]
+[ext_resource type="AudioStream" path="res://audio/darija/maticha.wav" id="v8"]
+[ext_resource type="AudioStream" path="res://audio/darija/qerreb.wav" id="v9"]
+[ext_resource type="AudioStream" path="res://audio/darija/sacks_2.wav" id="v10"]
+[ext_resource type="AudioStream" path="res://audio/darija/sacks_a1.wav" id="v11"]
+[ext_resource type="AudioStream" path="res://audio/darija/sacks_a2.wav" id="v12"]
+[ext_resource type="AudioStream" path="res://audio/darija/bales_1.wav" id="v13"]
+[ext_resource type="AudioStream" path="res://audio/darija/bales_a1.wav" id="v14"]
+[ext_resource type="AudioStream" path="res://audio/darija/bottles_1.wav" id="v15"]
+[ext_resource type="AudioStream" path="res://audio/darija/bottles_a1.wav" id="v16"]
+[ext_resource type="AudioStream" path="res://audio/darija/guide_1.wav" id="v17"]
+[ext_resource type="AudioStream" path="res://audio/darija/guide_2.wav" id="v18"]
+[ext_resource type="AudioStream" path="res://audio/darija/guide_3.wav" id="v19"]
+[ext_resource type="AudioStream" path="res://audio/darija/guide_a1.wav" id="v20"]
+[ext_resource type="AudioStream" path="res://audio/darija/guide_a2.wav" id="v21"]
+[ext_resource type="AudioStream" path="res://audio/darija/rug_1.wav" id="v22"]
+[ext_resource type="AudioStream" path="res://audio/darija/rug_2.wav" id="v23"]
+[ext_resource type="AudioStream" path="res://audio/darija/rug_3.wav" id="v24"]
+[ext_resource type="AudioStream" path="res://audio/darija/rug_a1.wav" id="v25"]
+[ext_resource type="AudioStream" path="res://audio/darija/rug_a2.wav" id="v26"]
+[ext_resource type="AudioStream" path="res://audio/darija/guerrab_1.wav" id="v27"]
+[ext_resource type="AudioStream" path="res://audio/darija/guerrab_2.wav" id="v28"]
+[ext_resource type="AudioStream" path="res://audio/darija/guerrab_a1.wav" id="v29"]
+[ext_resource type="AudioStream" path="res://audio/darija/photo_1.wav" id="v30"]
+[ext_resource type="AudioStream" path="res://audio/darija/photo_2.wav" id="v31"]
+[ext_resource type="AudioStream" path="res://audio/darija/photo_a1.wav" id="v32"]
+[ext_resource type="AudioStream" path="res://audio/darija/selfie_1.wav" id="v33"]
+[ext_resource type="AudioStream" path="res://audio/darija/selfie_2.wav" id="v34"]
+[ext_resource type="AudioStream" path="res://audio/darija/selfie_a1.wav" id="v35"]
+[ext_resource type="AudioStream" path="res://audio/darija/quarrel_1.wav" id="v36"]
+[ext_resource type="AudioStream" path="res://audio/darija/quarrel_2.wav" id="v37"]
+[ext_resource type="AudioStream" path="res://audio/darija/quarrel_3.wav" id="v38"]
+[ext_resource type="AudioStream" path="res://audio/darija/quarrel_a1.wav" id="v39"]
+[ext_resource type="AudioStream" path="res://audio/darija/gossip_1.wav" id="v40"]
+[ext_resource type="AudioStream" path="res://audio/darija/gossip_2.wav" id="v41"]
+[ext_resource type="AudioStream" path="res://audio/darija/gossip_a1.wav" id="v42"]
+[ext_resource type="AudioStream" path="res://audio/darija/texting_1.wav" id="v43"]
+[ext_resource type="AudioStream" path="res://audio/darija/texting_2.wav" id="v44"]
+[ext_resource type="AudioStream" path="res://audio/darija/texting_a1.wav" id="v45"]
+[ext_resource type="AudioStream" path="res://audio/darija/sweeper_1.wav" id="v46"]
+[ext_resource type="AudioStream" path="res://audio/darija/sweeper_a1.wav" id="v47"]
+[ext_resource type="AudioStream" path="res://audio/darija/shopper_1.wav" id="v48"]
+[ext_resource type="AudioStream" path="res://audio/darija/shopper_a1.wav" id="v49"]
+[ext_resource type="AudioStream" path="res://audio/darija/hides_1.wav" id="v50"]
+[ext_resource type="AudioStream" path="res://audio/darija/hides_a1.wav" id="v51"]
+[ext_resource type="AudioStream" path="res://audio/darija/bread_1.wav" id="v52"]
+[ext_resource type="AudioStream" path="res://audio/darija/bread_a1.wav" id="v53"]
+[ext_resource type="AudioStream" path="res://audio/darija/boxes_1.wav" id="v54"]
+[ext_resource type="AudioStream" path="res://audio/darija/boxes_a1.wav" id="v55"]
+[ext_resource type="AudioStream" path="res://audio/darija/crossing_1.wav" id="v56"]
+[ext_resource type="AudioStream" path="res://audio/darija/crossing_a1.wav" id="v57"]
+[ext_resource type="AudioStream" path="res://audio/darija/kids_1.wav" id="v58"]
+[ext_resource type="AudioStream" path="res://audio/darija/kids_2.wav" id="v59"]
+[ext_resource type="AudioStream" path="res://audio/darija/kids_a1.wav" id="v60"]
+[ext_resource type="AudioStream" path="res://audio/darija/ball_1.wav" id="v61"]
+[ext_resource type="AudioStream" path="res://audio/darija/ball_a1.wav" id="v62"]
+[ext_resource type="AudioStream" path="res://audio/darija/rubble_1.wav" id="v63"]
+[ext_resource type="AudioStream" path="res://audio/darija/moped_red_1.wav" id="v64"]
+[ext_resource type="AudioStream" path="res://audio/darija/polite_1.wav" id="v65"]
+[ext_resource type="AudioStream" path="res://audio/darija/order_1.wav" id="v66"]
+[ext_resource type="AudioStream" path="res://audio/darija/order_2.wav" id="v67"]
+[ext_resource type="AudioStream" path="res://audio/darija/order_3.wav" id="v68"]
+[ext_resource type="AudioStream" path="res://audio/darija/order_4.wav" id="v69"]
+[ext_resource type="AudioStream" path="res://audio/darija/order_5.wav" id="v70"]
+[ext_resource type="AudioStream" path="res://audio/darija/order_6.wav" id="v71"]
+[ext_resource type="AudioStream" path="res://audio/darija/thanks_1.wav" id="v72"]
+[ext_resource type="AudioStream" path="res://audio/darija/thanks_2.wav" id="v73"]
+[ext_resource type="AudioStream" path="res://audio/darija/thanks_3.wav" id="v74"]
+[ext_resource type="AudioStream" path="res://audio/darija/missed_1.wav" id="v75"]
+[ext_resource type="AudioStream" path="res://audio/darija/late_title.wav" id="v76"]
+[ext_resource type="AudioStream" path="res://audio/darija/won_title.wav" id="v77"]
+[ext_resource type="AudioStream" path="res://audio/darija/won.wav" id="v78"]
+[ext_resource type="AudioStream" path="res://audio/darija/go.wav" id="v79"]
+[ext_resource type="AudioStream" path="res://audio/darija/lost_title.wav" id="v80"]
+[ext_resource type="AudioStream" path="res://audio/darija/baraka_full.wav" id="v81"]
+[ext_resource type="AudioStream" path="res://audio/darija/shame.wav" id="v82"]
+[ext_resource type="AudioStream" path="res://audio/darija/tour_1.wav" id="v83"]
+[ext_resource type="AudioStream" path="res://audio/darija/tour_2.wav" id="v84"]
+[ext_resource type="AudioStream" path="res://audio/darija/tour_a1.wav" id="v85"]
+[ext_resource type="AudioStream" path="res://audio/darija/crowd_1.wav" id="v86"]
+[ext_resource type="AudioStream" path="res://audio/darija/stuck.wav" id="v87"]
+[ext_resource type="AudioStream" path="res://audio/darija/near.wav" id="v88"]
+[ext_resource type="AudioStream" path="res://audio/darija/empty.wav" id="v89"]
+[ext_resource type="AudioStream" path="res://audio/darija/found.wav" id="v90"]
+[ext_resource type="AudioStream" path="res://audio/darija/five.wav" id="v91"]
+[ext_resource type="AudioStream" path="res://audio/darija/ten.wav" id="v92"]
+[ext_resource type="AudioStream" path="res://audio/darija/combo.wav" id="v93"]
+[ext_resource type="AudioStream" path="res://audio/darija/hit.wav" id="v94"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_release.wav" id="v95"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_slipped.wav" id="v96"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_perfect.wav" id="v97"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_weak.wav" id="v98"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_knock.wav" id="v99"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_outside.wav" id="v100"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_tired.wav" id="v101"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_game_won.wav" id="v102"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_game_lost.wav" id="v103"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_won_title.wav" id="v104"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_won.wav" id="v105"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_lost_title.wav" id="v106"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_lost.wav" id="v107"]
+[ext_resource type="AudioStream" path="res://audio/darija/smash_cry.wav" id="v108"]
+[ext_resource type="AudioStream" path="res://audio/darija/smash_broke.wav" id="v109"]
+[ext_resource type="AudioStream" path="res://audio/darija/smash_missed.wav" id="v110"]
+[ext_resource type="AudioStream" path="res://audio/darija/rival_smash.wav" id="v111"]
+[ext_resource type="AudioStream" path="res://audio/darija/rival_broke.wav" id="v112"]
+[ext_resource type="AudioStream" path="res://audio/darija/rival_boast.wav" id="v113"]
+[ext_resource type="AudioStream" path="res://audio/darija/rival_win.wav" id="v114"]
+[ext_resource type="AudioStream" path="res://audio/darija/rival_lose.wav" id="v115"]
+[ext_resource type="AudioStream" path="res://audio/darija/top_kids.wav" id="v116"]
+
+[resource]
+script = ExtResource("1")
+voices = Dictionary[String, AudioStream]({
+"عندك أ مولاي!": ExtResource("v0"),
+"بشوية، راه هاز الثقل!": ExtResource("v1"),
+"زيد أ ميمون!": ExtResource("v2"),
+"خاف من البلغة!": ExtResource("v3"),
+"ميمون ما بغاش يزيد!": ExtResource("v4"),
+"زيد أ ميمون، زيد!": ExtResource("v5"),
+"هاهو تحرك!": ExtResource("v6"),
+"بالك! حيد من الطريق!": ExtResource("v7"),
+"مطيشة 50! مطيشة 50!": ExtResource("v8"),
+"قرب! ومول المليح باع وراح!": ExtResource("v9"),
+"بالاك، راه ثقيل!": ExtResource("v10"),
+"هاني كنبعد!": ExtResource("v11"),
+"دوز، دوز!": ExtResource("v12"),
+"ما كنشوف والو!": ExtResource("v13"),
+"زيد، دوز!": ExtResource("v14"),
+"بوطاگاز! بوطاگاز!": ExtResource("v15"),
+"رد بالك للبوطات!": ExtResource("v16"),
+"أ صاحبي! دار الدباغ من هنا!": ExtResource("v17"),
+"ماشي گيد، أنا طالب!": ExtResource("v18"),
+"تلفتي؟ أنا نوريك!": ExtResource("v19"),
+"صافي، غدا!": ExtResource("v20"),
+"ما كاين مشكل أ صاحبي!": ExtResource("v21"),
+"رخيص، رخيص أ خويا!": ExtResource("v22"),
+"زربية ديال خدمة اليد!": ExtResource("v23"),
+"غير شوف، الشوفة فابور!": ExtResource("v24"),
+"آخر ثمن! آخر ثمن!": ExtResource("v25"),
+"واخا، نص الثمن!": ExtResource("v26"),
+"تصويرة؟ عشرة دراهم!": ExtResource("v27"),
+"الما بارد! الما بارد!": ExtResource("v28"),
+"واخا، خمسة دراهم!": ExtResource("v29"),
+"صورنا عافاك!": ExtResource("v30"),
+"تسنى، وحدة أخرى!": ExtResource("v31"),
+"سمح لينا!": ExtResource("v32"),
+"سيلفي!": ExtResource("v33"),
+"زوينة هاد الزنقة!": ExtResource("v34"),
+"أوبس، سمح ليا!": ExtResource("v35"),
+"هادي بلاصتي أنا!": ExtResource("v36"),
+"ثلاثين عام وأنا هنا!": ExtResource("v37"),
+"عيط لخوك، يالله!": ExtResource("v38"),
+"يالله نشربو أتاي!": ExtResource("v39"),
+"وبنتها، واش تزوجات؟": ExtResource("v40"),
+"لا! عاودي ليا!": ExtResource("v41"),
+"آش هاد الزمان!": ExtResource("v42"),
+"هههه! شوف هادي!": ExtResource("v43"),
+"تسنى، كنصيفط أوديو!": ExtResource("v44"),
+"التيليفون ديالي!": ExtResource("v45"),
+"عاد سيقت الدرب!": ExtResource("v46"),
+"حيد البلغة!": ExtResource("v47"),
+"أ خويا، بشوية!": ExtResource("v48"),
+"يعطيك الصحة!": ExtResource("v49"),
+"بالاك! عارف، كتخنز!": ExtResource("v50"),
+"تنفس من فمك!": ExtResource("v51"),
+"خبز سخون! خبز سخون!": ExtResource("v52"),
+"الخبز ديالي!": ExtResource("v53"),
+"ما كنشوف والو! بالاك!": ExtResource("v54"),
+"بشوية، غادي يتهرسو!": ExtResource("v55"),
+"شوف فين غادي!": ExtResource("v56"),
+"آش هاد التربية!": ExtResource("v57"),
+"دوز! دوز ليا!": ExtResource("v58"),
+"بيت! بيت!": ExtResource("v59"),
+"ماشي حنا!": ExtResource("v60"),
+"الكورة أ عمي!": ExtResource("v61"),
+"شكرا أ عمي!": ExtResource("v62"),
+"رد بالك من الفوق!": ExtResource("v63"),
+"بالاك! بالاك!": ExtResource("v64"),
+"تفضل أ ولدي، دوز!": ExtResource("v65"),
+"القفاطن، من سوق الثوب": ExtResource("v66"),
+"الصينية، من الصفارين": ExtResource("v67"),
+"بلغة العريس، من سوق الجلد": ExtResource("v68"),
+"الزعفران والنعناع، من العطارين": ExtResource("v69"),
+"الخبز السخون، من فران الحومة": ExtResource("v70"),
+"العروسة كتسنى! للرياض!": ExtResource("v71"),
+"هاك، جري!": ExtResource("v72"),
+"ها هي، طير!": ExtResource("v73"),
+"معلم أ سيمو!": ExtResource("v74"),
+"فلتات ليك الحانوت!": ExtResource("v75"),
+"تعطلتي!": ExtResource("v76"),
+"مبروك!": ExtResource("v77"),
+"نقذتي العرس!
+وهاد الجبادور ديالك، لبسو بالصحة!": ExtResource("v78"),
+"يالله أ سيمو!": ExtResource("v79"),
+"خسرتي!": ExtResource("v80"),
+"البركة عامرة!": ExtResource("v81"),
+"حشومة! دوز حداهم!": ExtResource("v82"),
+"هنا يا سيادي، دار ديال القرن الرابع عشر!": ExtResource("v83"),
+"شوفو الزليج! كلشي مخدوم بليد!": ExtResource("v84"),
+"سمح لينا أ خويا!": ExtResource("v85"),
+"بشوية أ ولدي!": ExtResource("v86"),
+"هادي ما كتحركش!": ExtResource("v87"),
+"ناري! سلكتي!": ExtResource("v88"),
+"سالاو البلاغي!": ExtResource("v89"),
+"لقيتي بلغة!": ExtResource("v90"),
+"خمسة دراهم!": ExtResource("v91"),
+"عشرة دراهم! بالصحة!": ExtResource("v92"),
+"معلم!": ExtResource("v93"),
+"آي!": ExtResource("v94"),
+"طلق دابا!": ExtResource("v95"),
+"تفك الخيط!": ExtResource("v96"),
+"جبدة ديال معلم!": ExtResource("v97"),
+"جبدة عيانة!": ExtResource("v98"),
+"ضربتيها!": ExtResource("v99"),
+"رجع للدورة!": ExtResource("v100"),
+"غادي تطيح!": ExtResource("v101"),
+"ربحتي هاد الطرح!": ExtResource("v102"),
+"حمزة ربح هاد الطرح!": ExtResource("v103"),
+"ربحتي!": ExtResource("v104"),
+"نتا هو معلم الطرومبية ففاس!": ExtResource("v105"),
+"حمزة ربح!": ExtResource("v106"),
+"ما كاين باس، عاود معاه الطرح!": ExtResource("v107"),
+"هرسها ليه!": ExtResource("v108"),
+"تهرسات! تفرتات!": ExtResource("v109"),
+"ما تهرساتش!": ExtResource("v110"),
+"شوف دابا، غادي نهرسها ليك!": ExtResource("v111"),
+"هرستها ليك!": ExtResource("v112"),
+"طرومبيتي ما كطيحش!": ExtResource("v113"),
+"قلتها ليك!": ExtResource("v114"),
+"آه! عاود، عاود!": ExtResource("v115"),
+"دور! دور! دور!": ExtResource("v116")
+})

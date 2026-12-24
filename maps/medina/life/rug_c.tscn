@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://props/habits/low_rug_c.glb" id="m0"]
+
+[node name="RugC" type="Node3D"]
+script = ExtResource("1")
+way_past = 2
+pass_height = 1.15
+half_length = 0.12
+cleared_by_special = false
+touched = 1
+says = PackedStringArray()
+answers = PackedStringArray()
+cleared_reach = 0.4
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.0, 0.0, 0.0)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+looks_ahead = false
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

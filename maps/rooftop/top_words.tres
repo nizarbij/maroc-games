@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="TopWords" format=3]
+
+[ext_resource type="Script" path="res://data/top_words.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+top_title = "الطرومبية"
+top_subtitle = "فوق سطوح فاس"
+top_intro = "حمزة ولد الدرب كيتحداك!
+لوي الخيط، جبد مزيان،
+واللي بقات طرومبيتو كدور هو اللي ربح!"
+play = "لعب"
+again = "عاود لعب"
+top_back = "رجع للمدينة"
+round_three = "الشوط الثالث: ماسا"
+pause = "وقفة"
+top_you = "سيمو"
+top_rival = "حمزة"
+top_wind = "ورك وبقا، ولوي الخيط"
+top_release = "طلق دابا!"
+top_slipped = "تفك الخيط!"
+top_pull = "جبد فالوسط!"
+top_perfect = "جبدة ديال معلم!"
+top_weak = "جبدة عيانة!"
+top_push = "دفع طرومبيتك وضرب ديالو!"
+top_knock = "ضربتيها!"
+top_outside = "رجع للدورة!"
+top_tired = "غادي تطيح!"
+top_game_won = "ربحتي هاد الطرح!"
+top_game_lost = "حمزة ربح هاد الطرح!"
+top_won_title = "ربحتي!"
+top_won = "نتا هو معلم الطرومبية ففاس!"
+top_lost_title = "حمزة ربح!"
+top_lost = "ما كاين باس، عاود معاه الطرح!"
+top_help_wind = "لوي وجبد"
+top_help_push = "دفع الطرومبية"
+help_pause = "وقف"
+top_kids = "دور! دور! دور!"
+smash_now = "هرس ليه الطرومبية! ضرب فالوسط!"
+smash_cry = "هرسها ليه!"
+smash_broke = "تهرسات! تفرتات!"
+smash_missed = "ما تهرساتش!"
+rival_smash = "شوف دابا، غادي نهرسها ليك!"
+rival_broke = "هرستها ليك!"
+rival_boast = "طرومبيتي ما كطيحش!"
+rival_win = "قلتها ليك!"
+rival_lose = "آه! عاود، عاود!"

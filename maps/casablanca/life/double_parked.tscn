@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://props/vehicles/van.glb" id="m1"]
+
+[node name="DoubleParked" type="Node3D"]
+script = ExtResource("1")
+half_length = 2.6
+words_height = 2.3
+says = PackedStringArray("Deux minutes, chef !")
+answers = PackedStringArray("J'avais mis les warnings !")
+cleared_reach = 1.75
+touched = 2
+is_vehicle = true
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.99452, 0, -0.10453, 0, 1, 0, 0.10453, 0, 0.99452, 0.0, 0.0, 0.0)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.9
+hop = 0.0
+delay = 0.0
+clip = &"act"
+looks_ahead = false
+
+[node name="Model1" parent="Part1" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 1.35, 0.0, 0.6)
+script = ExtResource("2")
+move_by = Vector3(0, 0.16, 0.0)
+wall_gap = -1.0
+turn_by = 0.0
+duration = 1.3
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.2
+run_stride = 3.38
+
+[node name="Model1" parent="Part2" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

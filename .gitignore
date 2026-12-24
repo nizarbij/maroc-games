@@ -1,0 +1,23 @@
+# Godot
+.godot/
+/android/
+*.translation
+export_credentials.cfg
+
+# Builds
+/build/
+/export/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# No cleared rights: kept on the owner's computer, never published (see CREDITS.md)
+/audio/sir_sir.wav*
+/audio/andalusi_fes.ogg*
+/audio/supporters/*.mp3*
+
+# Photos for looking only: their addresses and authors are in references/sources.csv
+/references/medina/**/*.jpg
+!/references/medina/01_bab_boujloud/01.jpg

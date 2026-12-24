@@ -1,0 +1,961 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/wallet_box.tscn" id="wallet"]
+[ext_resource type="Script" path="res://ui/run_hud.gd" id="1"]
+[ext_resource type="Resource" path="res://ui/hud_darija.tres" id="words"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://ui/art/title_back.png" id="title_back"]
+[ext_resource type="Texture2D" path="res://ui/art/title_arch.png" id="title_arch"]
+[ext_resource type="Texture2D" path="res://ui/art/star.png" id="star"]
+[ext_resource type="Texture2D" path="res://ui/art/coin_1.png" id="coin_1"]
+[ext_resource type="Texture2D" path="res://ui/art/coin_5.png" id="coin_5"]
+[ext_resource type="Texture2D" path="res://ui/art/coin_10.png" id="coin_10"]
+[ext_resource type="Texture2D" path="res://ui/art/babouches.png" id="babouches"]
+[ext_resource type="Texture2D" path="res://ui/art/plaque.png" id="plaque"]
+[ext_resource type="FontFile" path="res://ui/fonts/Cairo.ttf" id="cairo"]
+
+[sub_resource type="StyleBoxFlat" id="round"]
+bg_color = Color(0.62, 0.12, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9, 0.67, 0.28, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="RunHud" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1")
+words = ExtResource("words")
+
+[node name="RunPanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="PurseBox" type="PanelContainer" parent="RunPanel"]
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -214.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="RunPanel/PurseBox"]
+alignment = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="PurseLabel" type="Label" parent="RunPanel/PurseBox/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 2
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+
+[node name="PurseIcon" type="TextureRect" parent="RunPanel/PurseBox/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(52, 52)
+mouse_filter = 2
+texture = ExtResource("coin_10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BaboucheBox" type="PanelContainer" parent="RunPanel"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -214.0
+offset_top = 92.0
+offset_right = -20.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="RunPanel/BaboucheBox"]
+alignment = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="BaboucheLabel" type="Label" parent="RunPanel/BaboucheBox/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 40
+text = "×4"
+horizontal_alignment = 2
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="RunPanel/BaboucheBox/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(62, 52)
+mouse_filter = 2
+texture = ExtResource("babouches")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreBox" type="PanelContainer" parent="RunPanel"]
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 96.0
+offset_top = 16.0
+offset_right = 250.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="RunPanel/ScoreBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "100"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+
+[node name="ComboLabel" type="Label" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 256.0
+offset_top = 20.0
+offset_right = 340.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 44
+text = "×2"
+horizontal_alignment = 0
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 11
+mouse_filter = 2
+
+[node name="ErrandBox" type="Control" parent="RunPanel"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -330.0
+offset_top = 6.0
+offset_right = 330.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="OrderBox" type="PanelContainer" parent="RunPanel/ErrandBox"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -196.0
+offset_top = 88.0
+offset_right = 196.0
+offset_bottom = 164.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Star" type="TextureRect" parent="RunPanel/ErrandBox"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -52.0
+offset_top = 0.0
+offset_right = 52.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClockLabel" type="Label" parent="RunPanel/ErrandBox"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -52.0
+offset_top = 0.0
+offset_right = 52.0
+offset_bottom = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 42
+text = "30"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 11
+mouse_filter = 2
+
+[node name="OrderLabel" type="Label" parent="RunPanel/ErrandBox"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 98.0
+offset_right = 0.0
+offset_bottom = 134.0
+grow_horizontal = 2
+grow_vertical = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 27
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+
+[node name="GuideLabel" type="Label" parent="RunPanel/ErrandBox"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 130.0
+offset_right = 0.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="ChangeLabel" type="Label" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 170.0
+offset_right = 0.0
+offset_bottom = 226.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+theme_override_font_sizes/font_size = 46
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 14
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 222.0
+offset_right = 0.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+text_direction = 2
+theme_override_font_sizes/font_size = 42
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 11
+mouse_filter = 2
+
+[node name="WarningLabel" type="Label" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = -196.0
+offset_right = 0.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+text_direction = 2
+theme_override_font_sizes/font_size = 54
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 14
+mouse_filter = 2
+
+[node name="SpecialLabel" type="Label" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 28.0
+offset_top = -64.0
+offset_right = 520.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 26
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+
+[node name="BarakaLabel" type="Label" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -320.0
+offset_top = -84.0
+offset_right = -28.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 26
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+
+[node name="BarakaBar" type="ProgressBar" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -320.0
+offset_top = -44.0
+offset_right = -28.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="TitleScreen" type="Control" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Back" type="TextureRect" parent="TitleScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("title_back")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Arch" type="TextureRect" parent="TitleScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("title_arch")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Title" type="Label" parent="TitleScreen"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 44.0
+offset_right = 0.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 168
+text = ""
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+theme_override_constants/outline_size = 44
+mouse_filter = 2
+
+[node name="Subtitle" type="Label" parent="TitleScreen"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 222.0
+offset_right = 0.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 40
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+
+[node name="IntroBox" type="PanelContainer" parent="TitleScreen"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -232.0
+offset_top = 284.0
+offset_right = 232.0
+offset_bottom = 396.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Intro" type="Label" parent="TitleScreen"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -300.0
+offset_top = 286.0
+offset_right = 300.0
+offset_bottom = 392.0
+grow_horizontal = 2
+grow_vertical = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 24
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="Floating" type="Control" parent="TitleScreen"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Babouches" type="TextureRect" parent="TitleScreen/Floating"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -150.0
+offset_top = -312.0
+offset_right = 150.0
+offset_bottom = -122.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("babouches")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coin10" type="TextureRect" parent="TitleScreen/Floating"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 176.0
+offset_top = -272.0
+offset_right = 314.0
+offset_bottom = -134.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("coin_10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coin5" type="TextureRect" parent="TitleScreen/Floating"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -300.0
+offset_top = -262.0
+offset_right = -176.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("coin_5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Coin1" type="TextureRect" parent="TitleScreen/Floating"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -396.0
+offset_top = -222.0
+offset_right = -300.0
+offset_bottom = -126.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("coin_1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayButton" type="Button" parent="TitleScreen"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -150.0
+offset_top = -134.0
+offset_right = 150.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = ""
+focus_mode = 0
+text_direction = 2
+
+[node name="RoundTwoTitle" type="Button" parent="TitleScreen"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -430.0
+offset_top = -116.0
+offset_right = -30.0
+offset_bottom = -52.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = ""
+focus_mode = 0
+text_direction = 2
+
+[node name="RoundThreeTitle" type="Button" parent="TitleScreen"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -430.0
+offset_top = -188.0
+offset_right = -30.0
+offset_bottom = -124.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = ""
+focus_mode = 0
+text_direction = 2
+
+[node name="RoundFourTitle" type="Button" parent="TitleScreen"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -430.0
+offset_top = -260.0
+offset_right = -30.0
+offset_bottom = -196.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = ""
+focus_mode = 0
+text_direction = 2
+
+[node name="WalletBox" parent="TitleScreen" instance=ExtResource("wallet")]
+
+[node name="Help" type="HBoxContainer" parent="TitleScreen"]
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 20.0
+offset_top = -38.0
+offset_right = -20.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 30
+
+[node name="Lane" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Lane"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_font_sizes/font_size = 20
+text = "← →"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="HelpLane" type="Label" parent="TitleScreen/Help/Lane"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="Jump" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Jump"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_font_sizes/font_size = 20
+text = "↑"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="HelpJump" type="Label" parent="TitleScreen/Help/Jump"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="Slide" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Slide"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_font_sizes/font_size = 20
+text = "↓"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="HelpSlide" type="Label" parent="TitleScreen/Help/Slide"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="Throw" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Throw"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_font_sizes/font_size = 20
+text = "E"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="HelpThrow" type="Label" parent="TitleScreen/Help/Throw"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="Pause" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Pause"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_font_sizes/font_size = 20
+text = "Esc"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="HelpPause" type="Label" parent="TitleScreen/Help/Pause"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 20
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+
+[node name="EndScreen" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Shade" type="ColorRect" parent="EndScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.04, 0.55)
+
+[node name="Card" type="PanelContainer" parent="EndScreen"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -215.0
+offset_right = 330.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="EndScreen/Card"]
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EndTitle" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 82
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 21
+mouse_filter = 2
+
+[node name="EndReason" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+
+[node name="Purse" type="HBoxContainer" parent="EndScreen/Card/Lines"]
+layout_mode = 2
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Icon" type="TextureRect" parent="EndScreen/Card/Lines/Purse"]
+layout_mode = 2
+custom_minimum_size = Vector2(56, 56)
+mouse_filter = 2
+texture = ExtResource("coin_10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EndPurse" type="Label" parent="EndScreen/Card/Lines/Purse"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "0"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+theme_override_constants/outline_size = 12
+mouse_filter = 2
+
+[node name="EndScore" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+
+[node name="RoundTwoButton" type="Button" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(440, 72)
+theme_override_font_sizes/font_size = 34
+text = ""
+focus_mode = 0
+text_direction = 2
+
+[node name="AgainButton" type="Button" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(300, 84)
+theme_override_font_sizes/font_size = 46
+text = ""
+focus_mode = 0
+text_direction = 2
+
+[node name="PauseLabel" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = -70.0
+offset_right = 0.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+text_direction = 2
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 92
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 24
+mouse_filter = 2
+
+[node name="PauseButton" type="Button" parent="RunPanel"]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 88.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("cairo")
+text = "II"
+theme_override_styles/normal = SubResource("round")
+theme_override_styles/hover = SubResource("round")
+theme_override_styles/pressed = SubResource("round")
+
+[node name="Curtain" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.045, 0.035, 1)

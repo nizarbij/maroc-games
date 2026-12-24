@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ErrandConfig" format=3]
+
+[ext_resource type="Script" path="res://data/errand_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://maps/shared/marker_casablanca.tscn" id="m"]
+[ext_resource type="PackedScene" path="res://maps/casablanca/life/customer_lady_a.tscn" id="c0"]
+[ext_resource type="PackedScene" path="res://maps/casablanca/life/customer_guide.tscn" id="c1"]
+[ext_resource type="PackedScene" path="res://maps/casablanca/life/customer_office.tscn" id="c2"]
+
+[resource]
+script = ExtResource("1")
+marker = ExtResource("m")
+customers = Array[PackedScene]([ExtResource("c0"), ExtResource("c1"), ExtResource("c2")])
+first_stop = 280.0
+stop_gap = 300.0
+stop_count = 6
+points = 30
+start_seconds = 36.0
+seconds_per_stop = 17.0
+reach = 0.6
+customer_x = 8.1
+customer_height = 0.16
+seen_from = 170.0
+intro = "Haj Brahim doit amener tous les invités au mariage de Zineb.\nPasse dans le rond doré pour les prendre, sans t'arrêter,\net fais bouger la ville au klaxon et aux phares."
+orders = PackedStringArray("La tante et son gâteau à trois étages", "L'orchestre au complet, dans un petit taxi", "Le photographe, déjà en retard", "Le cousin qui connaît un raccourci", "Le marié ! Il a oublié sa cravate", "À la salle des fêtes, vite !")
+thanks = PackedStringArray("Montez, montez !", "Mettez le tambour sur les genoux !", "On se serre !", "Le compteur ? Quel compteur ?")
+missed = PackedStringArray("Il est monté avec un autre taxi…", "Raté ! Il court derrière !")
+late_title = "TROP TARD !"
+late = "Les mariés ont coupé le gâteau sans les invités."
+won_title = "MABROUK !"
+won = "Tout le monde est arrivé, et la peinture du taxi aussi, presque. Demain, un autre mariage !"

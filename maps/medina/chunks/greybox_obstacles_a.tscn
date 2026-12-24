@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://maps/medina/chunks/greybox_street.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://props/greybox/block.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://props/greybox/hurdle.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://props/greybox/overhead.tscn" id="4"]
+
+[node name="GreyboxObstaclesA" type="Node3D"]
+
+[node name="Street" parent="." instance=ExtResource("1")]
+
+[node name="Row1Lane2Block" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="Row2Lane1Block" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -24)
+
+[node name="Row2Lane2Block" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24)

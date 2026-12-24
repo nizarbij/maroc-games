@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MapConfig" format=3]
+
+[ext_resource type="Script" path="res://data/map_config.gd" id="1"]
+
+[sub_resource type="Curve" id="ramp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+script = ExtResource("1")
+lane_count = 3
+lane_width = 1.2
+start_speed = 8.0
+max_speed = 14.5
+speed_ramp_duration = 150.0
+speed_curve = SubResource("ramp")
+chunk_length = 30.0
+view_distance = 120.0
+recycle_margin = 10.0
+camera_height = 2.75
+camera_distance = 4.2
+camera_look_ahead = 2.6
+camera_look_height = 1.66
+camera_lateral_follow = 0.75
+fov_start = 64.0
+fov_max = 74.0
+sky_color = Color(0.72, 0.84, 0.93, 1)
+fog_color = Color(0.93, 0.86, 0.74, 1)
+sun_color = Color(1, 0.93, 0.8, 1)

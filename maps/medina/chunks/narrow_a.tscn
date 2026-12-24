@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_chunk.gd" id="s"]
+[ext_resource type="PackedScene" path="res://maps/medina/models/derb_a.glb" id="1"]
+[ext_resource type="PackedScene" path="res://props/habits/buttress.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/worker_smith.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://props/animals/cat.glb" id="4"]
+
+[node name="NarrowA" type="Node3D"]
+script = ExtResource("s")
+turn = 0
+half_width = 2.05
+door_at = 0.0
+free_left = PackedFloat32Array(1.91, 1.91, 2.02, 2.02, 1.93, 1.96, 1.96, 1.93, 2.02, 2.02, 2.02, 2.02, 1.91, 1.91, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 1.91, 1.91, 2.02, 2.02, 1.99, 2.55, 2.55, 2.55, 1.99, 2.02, 2.02, 2.02, 1.91, 1.96, 1.97, 2.03, 2.03, 0.52, 0.63, 0.63, 0.63, 1.83, 1.86, 1.83, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 1.91)
+free_right = PackedFloat32Array(1.91, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 1.92, 1.91, 1.91, 2.02, 2.02, 2.02, 2.02, 1.93, 1.96, 1.96, 1.93, 2.02, 2.02, 2.02, 1.91, 1.91, 2.02, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 1.91, 1.91, 1.91, 2.02, 2.02, 2.02, 1.99, 2.55, 2.55, 2.55, 1.99, 2.02, 2.02, 1.91, 1.91, 1.91, 2.02, 2.02, 2.02, 1.93, 1.96, 1.96, 1.93, 2.02, 2.02, 1.91, 1.91)
+doors_left = PackedFloat32Array()
+doors_right = PackedFloat32Array(8.5)
+
+[node name="Street" parent="." instance=ExtResource("1")]
+
+[node name="Fixed1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -1.2, 0.0, -21.2)
+
+[node name="Worker1" parent="." instance=ExtResource("3")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -2.47, 0.3, -20.5)
+
+[node name="Animal1" parent="." instance=ExtResource("4")]
+transform = Transform3D(-0.17365, 0, -0.98481, 0, 1, 0, 0.98481, 0, -0.17365, 1.8, 0, -16.0)

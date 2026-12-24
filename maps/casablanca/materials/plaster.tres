@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://props/materials/weathered.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://maps/medina/textures/plaster.png" id="2"]
+[ext_resource type="Texture2D" path="res://maps/medina/textures/plaster_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://maps/casablanca/textures/weather.png" id="4"]
+
+[resource]
+resource_name = "plaster"
+shader = ExtResource("1")
+shader_parameter/albedo_texture = ExtResource("2")
+shader_parameter/normal_texture = ExtResource("3")
+shader_parameter/weather_texture = ExtResource("4")
+shader_parameter/gain = Vector3(1.42, 1.41, 1.38)
+shader_parameter/weather_strength = 0.7

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://props/vehicles/van.glb" id="m1"]
+
+[node name="DoubleParked" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 1
+way_past = 0
+half_length = 2.6
+cleared_reach = 1.75
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.99452, 0, -0.10453, 0, 1, 0, 0.10453, 0, 0.99452, 0.0, 0.0, 0.0)
+script = ExtResource("2")
+move_by = Vector3(-2.7, 0, 0)
+turn_by = 6
+duration = 0.9
+hop = 0.0
+delay = 0.0
+looks_ahead = false
+
+[node name="Model1" parent="Part1" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 1.35, 0.0, 0.6)
+script = ExtResource("2")
+move_by = Vector3(-4.6, 0, 1.0)
+turn_by = 0.0
+duration = 1.1
+hop = 0.0
+delay = 0.0
+
+[node name="Model1" parent="Part2" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)

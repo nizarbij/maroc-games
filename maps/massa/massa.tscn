@@ -1,0 +1,558 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/massa_controller.gd" id="c"]
+[ext_resource type="Resource" path="res://maps/massa/massa_config.tres" id="cfg"]
+[ext_resource type="PackedScene" path="res://maps/massa/models/street.glb" id="street"]
+[ext_resource type="PackedScene" path="res://maps/massa/models/street_wide.glb" id="street_wide"]
+[ext_resource type="Environment" path="res://maps/massa/massa_environment.tres" id="env"]
+[ext_resource type="Script" path="res://characters/footballer.gd" id="fb"]
+[ext_resource type="PackedScene" path="res://characters/people/simo_kit.glb" id="simo"]
+[ext_resource type="PackedScene" path="res://characters/people/hamza_kit.glb" id="hamza"]
+[ext_resource type="PackedScene" path="res://characters/people/mehdi_kit.glb" id="mehdi"]
+[ext_resource type="PackedScene" path="res://characters/people/anas_kit.glb" id="anas"]
+[ext_resource type="Texture2D" path="res://maps/massa/textures/ball.png" id="ball"]
+[ext_resource type="Script" path="res://core/top_crowd.gd" id="crowd"]
+[ext_resource type="PackedScene" path="res://ui/massa_hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://core/picture_quality.gd" id="pq"]
+[ext_resource type="Resource" path="res://data/quality_default.tres" id="pqc"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="dbg"]
+[ext_resource type="Texture2D" path="res://maps/massa/textures/chalk_line.png" id="line"]
+[ext_resource type="AudioStream" path="res://audio/casa_street.ogg" id="amb"]
+[ext_resource type="FontFile" path="res://ui/fonts/Cairo.ttf" id="cairo"]
+[ext_resource type="PackedScene" path="res://props/vehicles/wagon.glb" id="wagon"]
+[ext_resource type="PackedScene" path="res://props/vehicles/petit_taxi.glb" id="taxi"]
+[ext_resource type="PackedScene" path="res://props/vehicles/moped.glb" id="moped"]
+[ext_resource type="PackedScene" path="res://characters/people/haj.glb" id="p_haj"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_a.glb" id="p_kid_a"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_b.glb" id="p_kid_b"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_c.glb" id="p_kid_c"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_d.glb" id="p_kid_d"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_e.glb" id="p_kid_e"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_f.glb" id="p_kid_f"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_g.glb" id="p_kid_g"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_h.glb" id="p_kid_h"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_i.glb" id="p_kid_i"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_j.glb" id="p_kid_j"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_k.glb" id="p_kid_k"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_l.glb" id="p_kid_l"]
+[ext_resource type="PackedScene" path="res://characters/people/shopper_c.glb" id="p_shopper_c"]
+[ext_resource type="PackedScene" path="res://characters/people/youth.glb" id="p_youth"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+vertex_color_use_as_albedo = true
+cull_mode = 2
+roughness = 0.6
+
+[sub_resource type="QuadMesh" id="scrap"]
+material = SubResource("paper")
+size = Vector2(0.06, 0.036)
+
+[sub_resource type="Gradient" id="party"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.95, 0.72, 0.22, 1, 0.78, 0.12, 0.1, 1, 0.06, 0.45, 0.3, 1, 0.96, 0.92, 0.82, 1)
+
+[sub_resource type="GradientTexture1D" id="party_tex"]
+gradient = SubResource("party")
+
+[sub_resource type="ParticleProcessMaterial" id="shower"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(1.8, 0.1, 1.6)
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+angular_velocity_min = -260.0
+angular_velocity_max = 260.0
+angle_min = 0.0
+angle_max = 360.0
+gravity = Vector3(0, -1.1, 0)
+damping_min = 0.4
+damping_max = 0.8
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+color_initial_ramp = SubResource("party_tex")
+
+[sub_resource type="StandardMaterial3D" id="leather"]
+albedo_texture = ExtResource("ball")
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="sphere"]
+material = SubResource("leather")
+radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="Gradient" id="soft"]
+colors = PackedColorArray(0, 0, 0, 0.6, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_tex"]
+gradient = SubResource("soft")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="shade"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("soft_tex")
+
+[sub_resource type="PlaneMesh" id="shade_mesh"]
+material = SubResource("shade")
+size = Vector2(0.42, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="ring"]
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="ring_mesh"]
+inner_radius = 0.40
+outer_radius = 0.46
+rings = 40
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+shading_mode = 0
+albedo_color = Color(1, 0.8, 0.25, 1)
+
+[sub_resource type="CylinderMesh" id="arrow"]
+material = SubResource("gold")
+top_radius = 0.11
+bottom_radius = 0.0
+height = 0.17
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="dot"]
+shading_mode = 0
+albedo_color = Color(1, 0.93, 0.6, 1)
+
+[sub_resource type="SphereMesh" id="dot_mesh"]
+material = SubResource("dot")
+radius = 0.035
+height = 0.07
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Gradient" id="puff_soft"]
+colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="puff_tex"]
+gradient = SubResource("puff_soft")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="dust"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("puff_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="puff"]
+material = SubResource("dust")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="ParticleProcessMaterial" id="cloud"]
+direction = Vector3(0, 0.4, 0)
+spread = 180.0
+initial_velocity_min = 0.3
+initial_velocity_max = 1.1
+gravity = Vector3(0, -0.4, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.5
+scale_max = 1.2
+color = Color(0.82, 0.74, 0.62, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="alarm"]
+shading_mode = 0
+albedo_color = Color(1, 0.16, 0.08, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="trail"]
+spread = 180.0
+initial_velocity_max = 0.05
+gravity = Vector3(0, 0, 0)
+scale_min = 0.35
+scale_max = 0.5
+color = Color(1, 1, 1, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="fire"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("puff_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="flame"]
+material = SubResource("fire")
+size = Vector2(0.62, 0.62)
+
+[sub_resource type="Gradient" id="burn"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1.6, 1.2, 0.3, 1.9, 1.5, 0.36, 0.03, 1.7, 0.45, 0.05, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="burn_tex"]
+gradient = SubResource("burn")
+
+[sub_resource type="ParticleProcessMaterial" id="flames"]
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+gravity = Vector3(0, 1.6, 0)
+scale_min = 0.5
+scale_max = 1.1
+color_ramp = SubResource("burn_tex")
+
+[node name="Massa" type="Node3D"]
+script = ExtResource("c")
+config = ExtResource("cfg")
+home = "res://maps/medina/look_test.tscn"
+next_round = "res://maps/jemaa/jemaa.tscn"
+songs = Array[String](["res://audio/supporters/wydad.mp3", "res://audio/supporters/raja.mp3"])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.82, 0.62, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+light_energy = 2.2
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 45.0
+
+[node name="Street3D" parent="." instance=ExtResource("street")]
+
+[node name="StreetWide" parent="." instance=ExtResource("street_wide")]
+visible = false
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.07, 3.2, 0)
+pixel_size = 0.0052
+double_sided = false
+shaded = true
+modulate = Color(0.96, 0.92, 0.82, 1)
+outline_size = 0
+text = "GARAGE MÉCANIQUE"
+font = ExtResource("cairo")
+font_size = 48
+
+[node name="SignArabic" type="Label3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.07, 3.17, -3.0)
+pixel_size = 0.0052
+double_sided = false
+shaded = true
+modulate = Color(0.96, 0.92, 0.82, 1)
+outline_size = 0
+text = "ميكانيك السيارات"
+font = ExtResource("cairo")
+font_size = 46
+
+[node name="LineFar" type="Decal" parent="."]
+position = Vector3(0, 0.1, -4.4)
+size = Vector3(10.2, 0.5, 0.16)
+texture_albedo = ExtResource("line")
+albedo_mix = 0.8
+cull_mask = 1
+
+[node name="LineNear" type="Decal" parent="."]
+position = Vector3(0, 0.1, 2.7)
+size = Vector3(10.2, 0.5, 0.16)
+texture_albedo = ExtResource("line")
+albedo_mix = 0.8
+cull_mask = 1
+
+[node name="Wagon" parent="." instance=ExtResource("wagon")]
+transform = Transform3D(-0.1045, 0, 0.9945, 0, 1, 0, -0.9945, 0, -0.1045, -2.2, 0, -17.2)
+
+[node name="Taxi" parent="." instance=ExtResource("taxi")]
+transform = Transform3D(0.1045, 0, -0.9945, 0, 1, 0, 0.9945, 0, 0.1045, -6.9, 0, -15.2)
+
+[node name="Moped" parent="." instance=ExtResource("moped")]
+transform = Transform3D(-0.9397, 0, 0.3420, 0, 1, 0, -0.3420, 0, -0.9397, 4.0, 0.13, -9.2)
+
+[node name="Simo" type="Node3D" parent="."]
+script = ExtResource("fb")
+
+[node name="Model" parent="Simo" instance=ExtResource("simo")]
+
+[node name="Hamza" type="Node3D" parent="."]
+script = ExtResource("fb")
+
+[node name="Model" parent="Hamza" instance=ExtResource("hamza")]
+
+[node name="Mehdi" type="Node3D" parent="."]
+script = ExtResource("fb")
+
+[node name="Model" parent="Mehdi" instance=ExtResource("mehdi")]
+
+[node name="Anas" type="Node3D" parent="."]
+script = ExtResource("fb")
+
+[node name="Model" parent="Anas" instance=ExtResource("anas")]
+
+[node name="Alarm" type="MeshInstance3D" parent="."]
+visible = false
+scale = Vector3(1.7, 1.7, 1.7)
+material_override = SubResource("alarm")
+mesh = SubResource("arrow")
+cast_shadow = 0
+
+[node name="Ball" type="Node3D" parent="."]
+
+[node name="Trail" type="GPUParticles3D" parent="Ball"]
+emitting = false
+amount = 40
+lifetime = 0.28
+fixed_fps = 60
+cast_shadow = 0
+process_material = SubResource("trail")
+draw_pass_1 = SubResource("puff")
+
+[node name="Flames" type="GPUParticles3D" parent="Ball"]
+emitting = false
+amount = 130
+lifetime = 0.5
+fixed_fps = 60
+cast_shadow = 0
+process_material = SubResource("flames")
+draw_pass_1 = SubResource("flame")
+
+[node name="Skin" type="MeshInstance3D" parent="Ball"]
+mesh = SubResource("sphere")
+
+[node name="BallShade" type="MeshInstance3D" parent="."]
+mesh = SubResource("shade_mesh")
+cast_shadow = 0
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+material_override = SubResource("ring")
+mesh = SubResource("ring_mesh")
+cast_shadow = 0
+
+[node name="Arrow" type="MeshInstance3D" parent="Ring"]
+mesh = SubResource("arrow")
+cast_shadow = 0
+
+[node name="Dots" type="Node3D" parent="."]
+
+[node name="Dot0" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot1" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot2" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot3" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot4" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot5" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot6" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot7" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot8" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot9" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot10" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot11" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot12" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Dot13" type="MeshInstance3D" parent="Dots"]
+physics_interpolation_mode = 2
+visible = false
+mesh = SubResource("dot_mesh")
+cast_shadow = 0
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, 9.4)
+current = true
+fov = 47.0
+near = 0.08
+far = 700.0
+
+[node name="Crowd" type="Node3D" parent="."]
+script = ExtResource("crowd")
+
+[node name="kid_d_0" parent="Crowd" instance=ExtResource("p_kid_d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.6, 0, -5.55)
+metadata/clip = &"act"
+metadata/hop = 0.12
+
+[node name="kid_i_1" parent="Crowd" instance=ExtResource("p_kid_i")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -1.75, 0, -5.3999999999999995)
+metadata/clip = &"act"
+metadata/hop = 0.2
+
+[node name="kid_c_2" parent="Crowd" instance=ExtResource("p_kid_c")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.95, 0, -5.75)
+metadata/clip = &"act"
+
+[node name="kid_g_3" parent="Crowd" instance=ExtResource("p_kid_g")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.1, 0, -5.45)
+metadata/clip = &"act"
+metadata/hop = 0.22
+
+[node name="kid_e_4" parent="Crowd" instance=ExtResource("p_kid_e")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.75, 0, -5.6)
+metadata/clip = &"act"
+metadata/hop = 0.18
+
+[node name="kid_k_5" parent="Crowd" instance=ExtResource("p_kid_k")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 1.6, 0, -5.3999999999999995)
+metadata/clip = &"act"
+metadata/hop = 0.24
+
+[node name="kid_h_6" parent="Crowd" instance=ExtResource("p_kid_h")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.45, 0, -5.6499999999999995)
+metadata/clip = &"act"
+metadata/hop = 0.1
+
+[node name="kid_f_7" parent="Crowd" instance=ExtResource("p_kid_f")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.5, 0, -6.45)
+metadata/clip = &"act"
+metadata/hop = 0.15
+
+[node name="kid_j_8" parent="Crowd" instance=ExtResource("p_kid_j")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 1.2, 0, -6.45)
+metadata/clip = &"act"
+metadata/hop = 0.2
+
+[node name="kid_a_9" parent="Crowd" instance=ExtResource("p_kid_a")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -3.75, 0.13, -5.35)
+metadata/clip = &"idle"
+metadata/hop = 0.2
+
+[node name="kid_b_10" parent="Crowd" instance=ExtResource("p_kid_b")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 3.8, 0.13, -5.35)
+metadata/clip = &"idle"
+metadata/hop = 0.2
+
+[node name="kid_l_11" parent="Crowd" instance=ExtResource("p_kid_l")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 3.0, 0, -6.35)
+metadata/clip = &"act"
+metadata/hop = 0.1
+
+[node name="youth_12" parent="Crowd" instance=ExtResource("p_youth")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -4.4, 0.13, -6.25)
+metadata/clip = &"idle"
+
+[node name="haj_13" parent="Crowd" instance=ExtResource("p_haj")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 4.5, 0.13, -6.05)
+metadata/clip = &"idle"
+
+[node name="shopper_c_14" parent="Crowd" instance=ExtResource("p_shopper_c")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.2, 0, -15.6)
+metadata/clip = &"idle"
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.95
+cast_shadow = 0
+process_material = SubResource("cloud")
+draw_pass_1 = SubResource("puff")
+
+[node name="Confetti" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 260
+lifetime = 4.0
+cast_shadow = 0
+process_material = SubResource("shower")
+draw_pass_1 = SubResource("scrap")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+bus = &"Music"
+
+[node name="SongLeft" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+bus = &"SongLeft"
+
+[node name="SongRight" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+bus = &"SongRight"
+
+[node name="Street" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+stream = ExtResource("amb")
+volume_db = -5.0
+bus = &"Ambience"
+
+[node name="MassaHud" parent="." instance=ExtResource("hud")]
+
+[node name="PictureQuality" type="Node" parent="." node_paths=PackedStringArray("sun", "world")]
+script = ExtResource("pq")
+config = ExtResource("pqc")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("dbg")]

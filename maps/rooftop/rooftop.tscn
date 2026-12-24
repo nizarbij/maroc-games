@@ -1,0 +1,320 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/trombia_controller.gd" id="c"]
+[ext_resource type="Resource" path="res://maps/rooftop/top_config.tres" id="cfg"]
+[ext_resource type="PackedScene" path="res://maps/rooftop/models/terrace.glb" id="terrace"]
+[ext_resource type="PackedScene" path="res://maps/rooftop/models/panorama.glb" id="pano"]
+[ext_resource type="Environment" path="res://maps/rooftop/rooftop_environment.tres" id="env"]
+[ext_resource type="Script" path="res://characters/top_player.gd" id="tp"]
+[ext_resource type="PackedScene" path="res://characters/people/simo_jabador.glb" id="simo"]
+[ext_resource type="PackedScene" path="res://characters/people/hamza.glb" id="hamza"]
+[ext_resource type="PackedScene" path="res://props/babouche/babouche_worn.glb" id="shoe"]
+[ext_resource type="Resource" path="res://characters/simo_config.tres" id="simoc"]
+[ext_resource type="PackedScene" path="res://props/trombia/trombia_red.glb" id="red"]
+[ext_resource type="PackedScene" path="res://props/trombia/trombia_striped.glb" id="striped"]
+[ext_resource type="Script" path="res://core/top_string.gd" id="str"]
+[ext_resource type="Script" path="res://core/broken_top.gd" id="brk"]
+[ext_resource type="PackedScene" path="res://props/trombia/trombia_red_broken.glb" id="redb"]
+[ext_resource type="PackedScene" path="res://props/trombia/trombia_striped_broken.glb" id="stripedb"]
+[ext_resource type="AudioStream" path="res://audio/top_smash.wav" id="smash"]
+[ext_resource type="Script" path="res://core/top_crowd.gd" id="crowd"]
+[ext_resource type="PackedScene" path="res://ui/trombia_hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://core/top_sounds.gd" id="snd"]
+[ext_resource type="Resource" path="res://maps/shared/darija_voices.tres" id="voices"]
+[ext_resource type="Script" path="res://core/picture_quality.gd" id="pq"]
+[ext_resource type="Resource" path="res://data/quality_default.tres" id="pqc"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="dbg"]
+[ext_resource type="AudioStream" path="res://audio/medina_ambience.ogg" id="ambience"]
+[ext_resource type="AudioStream" path="res://audio/top_whirr.wav" id="whirr"]
+[ext_resource type="AudioStream" path="res://audio/top_knock_a.wav" id="ka"]
+[ext_resource type="AudioStream" path="res://audio/top_knock_b.wav" id="kb"]
+[ext_resource type="AudioStream" path="res://audio/top_knock_c.wav" id="kc"]
+[ext_resource type="AudioStream" path="res://audio/top_string.wav" id="string_pulled"]
+[ext_resource type="AudioStream" path="res://audio/top_fall.wav" id="fall"]
+[ext_resource type="AudioStream" path="res://audio/top_wind.wav" id="wind_turn"]
+[ext_resource type="AudioStream" path="res://audio/start.wav" id="start"]
+[ext_resource type="AudioStream" path="res://audio/served.wav" id="game_won"]
+[ext_resource type="AudioStream" path="res://audio/won.wav" id="won"]
+[ext_resource type="AudioStream" path="res://audio/lost.wav" id="lost"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_d.glb" id="p_kid_d"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_i.glb" id="p_kid_i"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_c.glb" id="p_kid_c"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_l.glb" id="p_kid_l"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_h.glb" id="p_kid_h"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_f.glb" id="p_kid_f"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_j.glb" id="p_kid_j"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_g.glb" id="p_kid_g"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_e.glb" id="p_kid_e"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_k.glb" id="p_kid_k"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_a.glb" id="p_kid_a"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_b.glb" id="p_kid_b"]
+[ext_resource type="PackedScene" path="res://characters/people/haj.glb" id="p_haj"]
+[ext_resource type="PackedScene" path="res://characters/people/lady_a.glb" id="p_lady_a"]
+[ext_resource type="PackedScene" path="res://characters/people/tea_a.glb" id="p_tea_a"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+vertex_color_use_as_albedo = true
+cull_mode = 2
+roughness = 0.6
+
+[sub_resource type="QuadMesh" id="scrap"]
+material = SubResource("paper")
+size = Vector2(0.06, 0.036)
+
+[sub_resource type="Gradient" id="party"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.95, 0.72, 0.22, 1, 0.78, 0.12, 0.1, 1, 0.06, 0.45, 0.3, 1, 0.96, 0.92, 0.82, 1)
+
+[sub_resource type="GradientTexture1D" id="party_tex"]
+gradient = SubResource("party")
+
+[sub_resource type="ParticleProcessMaterial" id="shower"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(1.8, 0.1, 1.6)
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+angular_velocity_min = -260.0
+angular_velocity_max = 260.0
+angle_min = 0.0
+angle_max = 360.0
+gravity = Vector3(0, -1.1, 0)
+damping_min = 0.4
+damping_max = 0.8
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+color_initial_ramp = SubResource("party_tex")
+
+[sub_resource type="StandardMaterial3D" id="chalk"]
+albedo_color = Color(0.93, 0.88, 0.78, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="cotton"]
+albedo_color = Color(0.94, 0.91, 0.84, 1)
+roughness = 0.9
+cull_mode = 2
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="chip"]
+material = SubResource("chalk")
+size = Vector3(0.014, 0.005, 0.009)
+
+[sub_resource type="ParticleProcessMaterial" id="burst"]
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 0.7
+initial_velocity_max = 2.2
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+gravity = Vector3(0, -7.5, 0)
+
+[node name="Rooftop" type="Node3D"]
+script = ExtResource("c")
+config = ExtResource("cfg")
+home = "res://maps/medina/look_test.tscn"
+next_round = "res://maps/massa/massa.tscn"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.92, -0.8, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.1
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 45.0
+
+[node name="Terrace" parent="." instance=ExtResource("terrace")]
+
+[node name="Panorama" parent="." instance=ExtResource("pano")]
+
+[node name="Simo" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0, 0.35)
+script = ExtResource("tp")
+slipper = ExtResource("shoe")
+shoes = ExtResource("simoc")
+
+[node name="Model" parent="Simo" instance=ExtResource("simo")]
+
+[node name="Hamza" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -0.3)
+script = ExtResource("tp")
+
+[node name="Model" parent="Hamza" instance=ExtResource("hamza")]
+
+[node name="TopSimo" type="Node3D" parent="."]
+
+[node name="Top" parent="TopSimo" instance=ExtResource("red")]
+
+[node name="StringSimo" type="MeshInstance3D" parent="."]
+material_override = SubResource("cotton")
+script = ExtResource("str")
+
+[node name="TopHamza" type="Node3D" parent="."]
+
+[node name="Top" parent="TopHamza" instance=ExtResource("striped")]
+
+[node name="StringHamza" type="MeshInstance3D" parent="."]
+material_override = SubResource("cotton")
+script = ExtResource("str")
+
+[node name="BrokenSimo" type="Node3D" parent="."]
+script = ExtResource("brk")
+
+[node name="Top" parent="BrokenSimo" instance=ExtResource("redb")]
+
+[node name="BrokenHamza" type="Node3D" parent="."]
+script = ExtResource("brk")
+
+[node name="Top" parent="BrokenHamza" instance=ExtResource("stripedb")]
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 4.6)
+current = true
+fov = 50.0
+near = 0.08
+far = 700.0
+
+[node name="HandTop" type="Node3D" parent="Camera"]
+
+[node name="Top" parent="Camera/HandTop" instance=ExtResource("red")]
+
+[node name="Crowd" type="Node3D" parent="."]
+script = ExtResource("crowd")
+small_top = ExtResource("striped")
+
+[node name="kid_d" parent="Crowd" instance=ExtResource("p_kid_d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -2.1)
+metadata/clip = &"act"
+
+[node name="kid_i" parent="Crowd" instance=ExtResource("p_kid_i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0, -2.15)
+metadata/clip = &"act"
+
+[node name="kid_c" parent="Crowd" instance=ExtResource("p_kid_c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, -2.5)
+metadata/clip = &"act"
+metadata/hop = 0.2
+
+[node name="kid_l" parent="Crowd" instance=ExtResource("p_kid_l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -1.95)
+metadata/clip = &"act"
+
+[node name="kid_h" parent="Crowd" instance=ExtResource("p_kid_h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.85)
+metadata/clip = &"act"
+
+[node name="kid_f" parent="Crowd" instance=ExtResource("p_kid_f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0, -1.2)
+metadata/clip = &"act"
+metadata/hop = 0.15
+metadata/holds = true
+
+[node name="kid_j" parent="Crowd" instance=ExtResource("p_kid_j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0, -1.6)
+metadata/clip = &"act"
+metadata/hop = 0.12
+metadata/holds = true
+
+[node name="kid_g" parent="Crowd" instance=ExtResource("p_kid_g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, -2.75)
+metadata/clip = &"act"
+metadata/hop = 0.12
+
+[node name="kid_e" parent="Crowd" instance=ExtResource("p_kid_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -2.95)
+metadata/clip = &"act"
+metadata/hop = 0.22
+
+[node name="kid_k" parent="Crowd" instance=ExtResource("p_kid_k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -2.75)
+metadata/clip = &"act"
+metadata/hop = 0.2
+
+[node name="kid_a" parent="Crowd" instance=ExtResource("p_kid_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 0, 1.15)
+metadata/clip = &"idle"
+metadata/hop = 0.22
+
+[node name="kid_b" parent="Crowd" instance=ExtResource("p_kid_b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0, 0.75)
+metadata/clip = &"idle"
+metadata/hop = 0.24
+
+[node name="kid_m" parent="Crowd" instance=ExtResource("p_kid_g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0, -0.95)
+metadata/clip = &"act"
+
+[node name="kid_n" parent="Crowd" instance=ExtResource("p_kid_h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0, -0.35)
+metadata/clip = &"act"
+
+[node name="kid_o" parent="Crowd" instance=ExtResource("p_kid_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0, -2.55)
+metadata/clip = &"act"
+metadata/hop = 0.2
+
+[node name="kid_p" parent="Crowd" instance=ExtResource("p_kid_k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, -2.6)
+metadata/clip = &"act"
+metadata/hop = 0.18
+
+[node name="haj" parent="Crowd" instance=ExtResource("p_haj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0, -2.2)
+
+[node name="lady_a" parent="Crowd" instance=ExtResource("p_lady_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, -3.3)
+
+[node name="tea_a" parent="Crowd" instance=ExtResource("p_tea_a")]
+transform = Transform3D(0.88, 0, 0.475, 0, 1, 0, -0.475, 0, 0.88, -3.75, 0, -1.5)
+metadata/clip = &"act"
+metadata/still = true
+
+[node name="Chips" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 22
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.95
+cast_shadow = 0
+process_material = SubResource("burst")
+draw_pass_1 = SubResource("chip")
+
+[node name="Confetti" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 260
+lifetime = 4.0
+cast_shadow = 0
+process_material = SubResource("shower")
+draw_pass_1 = SubResource("scrap")
+
+[node name="Sounds" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("snd")
+speech = ExtResource("voices")
+knocks = Array[AudioStream]([ExtResource("ka"), ExtResource("kb"), ExtResource("kc")])
+music = "res://audio/andalusi_fes.ogg"
+ambience = ExtResource("ambience")
+whirr = ExtResource("whirr")
+string_pulled = ExtResource("string_pulled")
+fall = ExtResource("fall")
+smash = ExtResource("smash")
+wind_turn = ExtResource("wind_turn")
+start = ExtResource("start")
+game_won = ExtResource("game_won")
+won = ExtResource("won")
+lost = ExtResource("lost")
+
+[node name="TrombiaHud" parent="." instance=ExtResource("hud")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("dbg")]
+
+[node name="PictureQuality" type="Node" parent="." node_paths=PackedStringArray("sun", "world")]
+script = ExtResource("pq")
+config = ExtResource("pqc")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")

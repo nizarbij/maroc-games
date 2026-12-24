@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/crier.gd" id="crier"]
+[ext_resource type="AudioStream" path="res://audio/darija/maticha.wav" id="c0"]
+[ext_resource type="AudioStream" path="res://audio/darija/maticha_2.wav" id="c1"]
+[ext_resource type="Script" path="res://core/passer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://characters/people/seller.glb" id="m0"]
+
+[node name="Passer" type="Node3D"]
+script = ExtResource("1")
+clip = &"act"
+walks = 0.0
+walk_strides = PackedFloat32Array(1.18)
+run_strides = PackedFloat32Array(3.32)
+half_width = 0.26
+half_long = 0.0
+keeps_straight = false
+
+[node name="Model1" parent="." instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0.0)
+
+[node name="Crier" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.15)
+volume_db = 3.0
+unit_size = 9.0
+max_db = 4.0
+max_distance = 40.0
+script = ExtResource("crier")
+cries = Array[AudioStream]([ExtResource("c0"), ExtResource("c1")])

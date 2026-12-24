@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://maps/casablanca/models/crossroads.glb" id="1"]
+[ext_resource type="PackedScene" path="res://props/plants/palm.glb" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/sweeper.glb" id="3"]
+[ext_resource type="PackedScene" path="res://props/vehicles/grand_taxi.glb" id="4"]
+[ext_resource type="PackedScene" path="res://props/vehicles/petit_taxi_b.glb" id="5"]
+[ext_resource type="PackedScene" path="res://props/vehicles/wagon.glb" id="6"]
+
+[node name="CasaC" type="Node3D"]
+
+[node name="Street" parent="." instance=ExtResource("1")]
+
+[node name="Scenery1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 8.1, 0.16, -10)
+
+[node name="Scenery2" parent="." instance=ExtResource("2")]
+transform = Transform3D(-0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, -0.98481, -8.1, 0.16, -6)
+
+[node name="Scenery3" parent="." instance=ExtResource("3")]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, -9.2, 0.16, -13)
+
+[node name="Scenery4" parent="." instance=ExtResource("4")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 18.0, 0.0, -22.4)
+
+[node name="Scenery5" parent="." instance=ExtResource("5")]
+transform = Transform3D(-0.0349, 0, -0.99939, 0, 1, 0, 0.99939, 0, -0.0349, 26.0, 0.0, -22.6)
+
+[node name="Scenery6" parent="." instance=ExtResource("6")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -17.0, 0.0, -37.3)

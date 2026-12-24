@@ -1,0 +1,87 @@
+# Decisions
+
+Choices made where the build prompt was open. Newest milestone last.
+
+## Milestone 1
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Project folder | `C:\dev\babouch`, outside OneDrive | Godot rewrites its cache constantly, which conflicts with file syncing |
+| Test framework | GUT 9.7.1 on Godot 4.8 | GUT has no 4.8 release yet; 9.7.1 (made for 4.7) runs the whole suite |
+| Simulation rate | 120 fixed steps per second, with physics interpolation | Same result on every PC, smooth on any screen, little input delay |
+| Movement rules | `LaneMover` is plain logic with no scene | Tests can run minutes of play in milliseconds |
+| Input settings | Extra resource, `data/input_config.gd` | Buffer, coyote and swipe values are shared by all maps |
+| Slide in the air | Slams down, then slides on landing | "Slams down" alone would waste the button press |
+| Jump during a slide | Cancels the slide and jumps at once | More generous |
+| Lane change during a lane change | Retargets at once from the current position | Quick double taps are never lost |
+| Lane change at the edge of the street | Ignored | Simplest option |
+| Swipes | Fire during the drag; one move per touch | Faster than waiting for the finger to lift |
+| Key positions | Bound to physical keys: on AZERTY, WASD is ZQSD | Same hand position on every keyboard |
+| Starting a run | Jump or Special (Space, A or tap) | The start press does not also jump |
+| Test obstacles | Visual only, no hits | Hits belong to Milestone 2 |
+| Autoloads | Only `EventBus` exists so far | The others are added when first needed |
+
+## Medina look test and the babouche (requested before Milestone 2)
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Where the art lives | Separate scene, `maps/medina/look_test.tscn`; the main game stays grey-box | The look needs the owner's approval first |
+| Chunk building | Pieces are assembled by `tools/art/build_medina.py` and exported as one model per chunk | About 20 draw calls instead of hundreds |
+| Blender | 5.3.1, portable, in `%LOCALAPPDATA%/Programs/Blender` | No admin rights needed |
+| Textures | Tiling 1024 px textures plus one trim sheet, instead of atlases | Tiling surfaces cannot live in an atlas |
+| Gate size | About 1.4 times real size, with a wider main arch | Three 2 m lanes must fit through it |
+| Gate light | The sun lights the blue side in the morning | Readability beats the real sun direction |
+| Green inner side of the gate | Not modelled | The camera never looks back |
+| Babouche control | Special (E, Shift, gamepad X, tap) | It is the signature move, so it gets the easiest button |
+| Babouche targets | `Obstacle.cleared_by_babouche`; fixed parts of the street stop it | People and parked things move, walls do not |
+| Fairness | A run must always be passable without throwing | The babouche is a bonus |
+
+## Realistic look, two maps, collisions and score (requested before Milestone 2)
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Maps | Taxis only in Casablanca. The medina has donkeys, handcarts, narrow streets and turns | Owner's request: two clearly different places |
+| Collisions | Computed from distances along and across the street, not with physics bodies | Exact at any speed, also in turns, and fast to test |
+| Front hit | The player is thrown back, then speeds up again; the obstacle stays | Nothing can be walked through |
+| Side hit | The player returns to the nearest free lane | Same rule from the side |
+| Score | Starts at 100; hit -35, habit corrected +15, +1 every 10 m; 0 loses the run | Owner's request. Values in `data/score_default.tres` |
+| Special in Casablanca | One button flashes the headlights and honks; 2 s rest | Owner's request. The build prompt had a 6 s rest |
+| Fairness | A test plays both maps at three speeds without the Special button and must never be hit | Special stays a help, not an obligation |
+| Casablanca | Look and rules only. Passengers, braking, tram and U-turns belong to Milestone 4 | Scope |
+| Traffic | A car's place depends only on the player's distance | Always the same meeting point, so rows stay fair |
+| Renderer | Forward+ on desktop, 77% resolution with FSR, no SSAO or glow | Those two cost a third of the frame; soft shadows are already baked |
+| Triangle budgets | Exceeded: Simo 11.9k (3k planned), cars 7k (2k to 4k), chunks 25k to 39k (15k) | Realism was asked for. Measured at 1080p: 10 to 11 ms per frame when the laptop is cool, 18 to 19 ms once it is hot (target 16.6) |
+| Textures | Every 3D texture now has mipmaps and GPU compression (`tools/art/set_texture_imports.py`) | 133 of them had neither: distant shimmer and wasted memory traffic |
+| Reference videos | Two street videos were looked at for ideas (pent roof, carved doorway, white towers). Nothing was copied from them | Project rule for reference images |
+| Carved doorway in the medina | It is a caravanserai (fondouk), not a religious building | Religious buildings stay in the background |
+| Walls | One small shader adds streaks and lost plaster over whole facades | Breaks the repetition of the plaster texture |
+| Shop windows in Casablanca | Pictures of eight small shops rendered by `tools/art/render_shops.py` | Looks deep for the price of one rectangle |
+| Opening fade | 0.9 s of dark, then a 0.6 s fade | On the first launch some objects flashed black. The cause is probably shader preparation; this was not proven |
+| Landing squash | Removed, with every other change of body size | Simo slides, he never shrinks |
+
+| Sound | Music, and a soft "cash in" when a dirham is picked up ("Coins" bus), and the street recordings chosen by the owner ("Ambience" bus: `casa_street.ogg` in round 1, `jemaa_el_fna.ogg` kept for round 4). Every other sound goes to the "Effects" bus, muted in `default_bus_layout.tres` | Owner's request. Unmute that bus to hear voices and effects again |
+| After a bump | The player goes to a free lane. The second time at a rug or rubble, Simo ducks or hops by himself | He used to run into the same thing again and again |
+| Things near the camera | Rugs, bales and crates dissolve between the camera and the player | They hid Simo |
+| Clock of the errands | 38 s at the start, 20 s per shop, 12 s even when it is missed | One missed shop ended the run after half a minute |
+| Clothes of Simo | Tunic and coat hang from the chest; matt black jabador with embroidery, black babouches | Owner's picture (look only) |
+| Round 3, touches | As many touches as wanted on the own pavement, one on the road for each player until somebody else touches the ball. A wall or the kerb does not give a new touch | Owner's rule |
+| Round 3, kerb | A ball that rolls against the edge of the pavement bounces back; a lifted one gets over it. Passes from the road to the pavement are lifted by the game | Owner's request |
+| Round 3, keeper | The player dives with the shoot button. Help: the keeper gets the buttons when a shot is prepared (red triangle), time runs at half speed while the shot flies, the dive goes to the side of the ball unless an arrow says otherwise. The friend still dives alone when the player keeps another one selected with E | Owner asked for a half assisted keeper |
+| Round 3, combos | Trick, flick up, shot in the air, one-two, rebound, stolen ball. Each different move within 3.2 s makes the next shot faster and more exact; from the third on the ball burns and is harder to stop. No extra money for combos | Owner asked for interesting combos; the prize stays 20 dirhams |
+| Round 3, music | The song supplied by the owner, looped on its tempo. When `audio/supporters/wydad.mp3` and `raja.mp3` both exist, they replace it, one in each ear | Owner's request. The site refuses automated downloads. Real club songs also contradict the first rule (no real football clubs): to be decided before a release |
+| Round 4, rules | Two players. Ronda 1, tringla 5, missa 1, then 1, 5 and 10 for the second, third and fourth equal card, which take back the points of the hit before. Runs go 7, 10, 11, 12 and stop there. Cards after the twentieth count one each. The score is checked at the end of a deal | French Wikipedia page given by the owner; the simplest option where regions differ |
+| Round 4, left out | Hiding a ronda, the penalty for it, and the special points of the last hand of the dealer | Simplest option |
+| Round 4, length | 21 points for 20 dirhams (about 4 minutes) or 41 points for 40 dirhams (about 8 minutes) | 41 is the real game, long for an arcade game |
+| Round 4, view | During a game the camera looks down on the table: every card is read at once, and of the other player only the hands and the backs of the cards are seen. The score is a column on the left, his above, yours below. Cards are no longer than a hand, on a plain black cloth | Asked by the owner after the second test |
+| Round 4, tower | A tower far behind the roofs, only a shape in the sunset | Religious buildings stay in the background |
+| Lights of the square | Stalls glow by a shader; one lamp with shadows, over the table | The first version drew the whole square six times for one shadow |
+
+## Open questions for the owner
+
+0. The Andalusian music is not cleared for a public release. See `CREDITS.md`.
+
+1. Special now throws the babouche. Proposed: Baraka starts by itself when full, the babouche replaces the Casablanca horn, and "Steady!" moves to the slide button. See `SCENARIO.md`, section 6. Needed by Milestone 3.
+2. Eight chunks do not fill a Story run. Proposed: each landmark appears once, with filler chunks between. Needed before map art.
+3. A 65 m tram blocks every lane. Proposed: it always clears before the player arrives. Needed by Milestone 4.
+4. Events from behind or the side break the "view distance" rule. Proposed: they get a minimum warning time instead. Needed by Milestone 3.
+5. Fès route: Bou Inania should come second, not fourth. See `references/medina/ROUTE.md`.

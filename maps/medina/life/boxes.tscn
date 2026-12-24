@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/boxman.glb" id="m0"]
+
+[node name="Boxes" type="Node3D"]
+script = ExtResource("1")
+habit = 1
+sidestep = 0.12
+half_length = 0.4
+says = PackedStringArray("ما كنشوف والو! بالاك!")
+answers = PackedStringArray("بشوية، غادي يتهرسو!")
+cleared_reach = 0.4
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.0, 0.0, 0.0)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"idle"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.22
+run_stride = 0.0
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

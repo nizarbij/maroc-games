@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_a.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_b.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://props/vehicles/petit_taxi_b.glb" id="m2"]
+[ext_resource type="PackedScene" path="res://props/vehicles/wagon.glb" id="m3"]
+
+[node name="Bump" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 2
+way_past = 0
+half_length = 3.6
+cleared_reach = 1.75
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.9703, 0, 0.24192, 0, 1, 0, -0.24192, 0, 0.9703, -0.9, 0.0, -2.2)
+script = ExtResource("2")
+move_by = Vector3(4.8, 0, -1.5)
+turn_by = -14
+duration = 0.9
+hop = 0.0
+delay = 0.0
+looks_ahead = false
+
+[node name="Model1" parent="Part1" instance=ExtResource("m3")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(0.91355, 0, -0.40674, 0, 1, 0, 0.40674, 0, 0.91355, 0.9, 0.0, 1.6)
+script = ExtResource("2")
+move_by = Vector3(3.9, 0, 1.0)
+turn_by = 24
+duration = 0.9
+hop = 0.0
+delay = 0.0
+looks_ahead = false
+
+[node name="Model1" parent="Part2" instance=ExtResource("m2")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)
+
+[node name="Part3" type="Node3D" parent="."]
+transform = Transform3D(0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, 0.17365, -1.7, 0.0, 1.5)
+script = ExtResource("2")
+move_by = Vector3(6.6, 0, 0.6)
+turn_by = 0.0
+duration = 1.3
+hop = 0.0
+delay = 0.0
+
+[node name="Model1" parent="Part3" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)
+
+[node name="Part4" type="Node3D" parent="."]
+transform = Transform3D(-0.08716, 0, -0.99619, 0, 1, 0, 0.99619, 0, -0.08716, -0.45, 0.0, 1.6)
+script = ExtResource("2")
+move_by = Vector3(5.6, 0, -0.4)
+turn_by = 0.0
+duration = 1.2
+hop = 0.0
+delay = 0.1
+
+[node name="Model1" parent="Part4" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)

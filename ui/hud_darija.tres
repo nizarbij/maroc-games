@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="HudWords" format=3]
+
+[ext_resource type="Script" path="res://ui/hud_words.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "بابوش"
+subtitle = "جري فدروب فاس"
+play = "لعب"
+again = "عاود لعب"
+go = "يالله أ سيمو!"
+lost_title = "خسرتي!"
+lost = "سالاو النقط، والزنقة غلباتك."
+pause = "وقفة"
+help_lane = "بدل الصف"
+help_jump = "نقز"
+help_slide = "زحلق"
+help_throw = "ضرب بالبلغة"
+help_pause = "وقف"
+metres = "متر"
+points = "نقطة"
+to_left = "على ليسر"
+to_right = "على ليمن"
+baraka = "البركة"
+baraka_full = "البركة عامرة!"
+stuck = "هادي ما كتحركش!"
+shame = "حشومة! دوز حداهم!"
+round_two = "الشوط الثاني: الطرومبية"
+round_three = "الشوط الثالث: ماسا"
+round_four = "الشوط الرابع: روندا"
+near = "ناري! سلكتي!"
+empty = "سالاو البلاغي!"
+found = "لقيتي بلغة!"
+five = "خمسة دراهم!"
+ten = "عشرة دراهم! بالصحة!"
+combo = "معلم!"
+hit = "آي!"

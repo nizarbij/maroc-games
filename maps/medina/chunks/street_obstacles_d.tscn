@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_chunk.gd" id="s"]
+[ext_resource type="PackedScene" path="res://maps/medina/models/street_b.glb" id="1"]
+[ext_resource type="PackedScene" path="res://props/habits/low_rug_c.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://props/habits/low_rug_a.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://props/habits/overflow_right.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://props/habits/gossip_left.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://props/habits/terrace_middle.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://props/habits/sweeper_right.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://characters/people/seller.glb" id="who_seller"]
+[ext_resource type="PackedScene" path="res://characters/people/elder.glb" id="who_elder"]
+
+[node name="StreetObstaclesD" type="Node3D"]
+script = ExtResource("s")
+turn = 0
+
+[node name="Street" parent="." instance=ExtResource("1")]
+
+[node name="LowRugC1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
+
+[node name="LowRugA2" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="Overflow3" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+
+[node name="Gossip4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -19)
+
+[node name="Terrace5" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19)
+
+[node name="Sweeper6" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -19)
+
+[node name="Passer1" parent="." instance=ExtResource("who_seller")]
+transform = Transform3D(-0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, -0.34202, -3.8, 0, -21)
+
+[node name="Passer2" parent="." instance=ExtResource("who_elder")]
+transform = Transform3D(0.17365, 0, -0.98481, 0, 1, 0, 0.98481, 0, 0.17365, 3.7, 0, -8)

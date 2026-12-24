@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://props/habits/rubble.glb" id="m0"]
+
+[node name="Rubble" type="Node3D"]
+script = ExtResource("1")
+habit = 5
+settles_at = 7.0
+way_past = 1
+pass_height = 0.4
+half_length = 0.45
+cleared_by_special = false
+touched = 1
+words_height = 2.6
+says = PackedStringArray("رد بالك من الفوق!")
+answers = PackedStringArray()
+cleared_reach = 0.4
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.0, 0.0, 0.0)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+looks_ahead = false
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

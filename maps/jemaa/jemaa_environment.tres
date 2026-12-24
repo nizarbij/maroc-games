@@ -1,0 +1,32 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Texture2D" path="res://maps/shared/sky_dusk.hdr" id="1"]
+[ext_resource type="Shader" path="res://maps/jemaa/dusk.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="sky_mat"]
+shader = ExtResource("2")
+shader_parameter/panorama = ExtResource("1")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+radiance_size = 2
+
+[resource]
+background_mode = 2
+sky = SubResource("sky")
+sky_rotation = Vector3(0, -1.62, 0)
+ambient_light_source = 3
+ambient_light_energy = 0.95
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.12
+fog_enabled = true
+fog_mode = 1
+fog_sky_affect = 0.0
+fog_light_energy = 0.5
+fog_light_color = Color(0.50, 0.33, 0.36, 1)
+fog_depth_begin = 25.0
+fog_depth_end = 420.0

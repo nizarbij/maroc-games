@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://maps/massa/textures/stains.png" id="1"]
+
+[resource]
+resource_name = "stains"
+transparency = 1
+albedo_texture = ExtResource("1")
+roughness = 0.8
+texture_filter = 5

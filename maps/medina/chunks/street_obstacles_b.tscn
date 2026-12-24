@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_chunk.gd" id="s"]
+[ext_resource type="PackedScene" path="res://maps/medina/models/street_b.glb" id="1"]
+[ext_resource type="PackedScene" path="res://props/habits/litter_left.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://props/habits/terrace_middle.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://props/habits/litter_right.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://props/habits/low_rug_a.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://props/habits/low_rug_b.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://props/habits/low_rug_c.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="who_gossip"]
+[ext_resource type="PackedScene" path="res://characters/people/porter.glb" id="who_porter"]
+
+[node name="StreetObstaclesB" type="Node3D"]
+script = ExtResource("s")
+turn = 0
+
+[node name="Street" parent="." instance=ExtResource("1")]
+
+[node name="Litter1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -11)
+
+[node name="Terrace2" parent="." instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
+
+[node name="Litter3" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -11)
+
+[node name="LowRugA4" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -28)
+
+[node name="LowRugB5" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
+
+[node name="LowRugC6" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -28)
+
+[node name="Passer1" parent="." instance=ExtResource("who_gossip")]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, -3.75, 0, -9)
+
+[node name="Passer2" parent="." instance=ExtResource("who_porter")]
+transform = Transform3D(-0.08716, 0, -0.99619, 0, 1, 0, 0.99619, 0, -0.08716, 3.7, 0, -24.5)

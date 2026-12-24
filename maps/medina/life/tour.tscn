@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/house_group.gd" id="house"]
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/guide.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://characters/people/tourist.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://characters/people/tourist_b.glb" id="m2"]
+[ext_resource type="PackedScene" path="res://characters/people/tourist_c.glb" id="m3"]
+[ext_resource type="PackedScene" path="res://characters/people/tourist_d.glb" id="m4"]
+
+[node name="Tour" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 2
+half_length = 1.2
+says = PackedStringArray("هنا يا سيادي، دار ديال القرن الرابع عشر!", "شوفو الزليج! كلشي مخدوم بليد!")
+answers = PackedStringArray("سمح لينا أ خويا!")
+cleared_reach = 0.4
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, -0.55, 0.0, 0.35)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.31
+run_stride = 3.7
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, -0.86603, 0, 1, 0, 0.86603, 0, 0.5, 0.55, 0.0, -0.55)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.5
+run_stride = 4.26
+
+[node name="Model1" parent="Part2" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Part3" type="Node3D" parent="."]
+transform = Transform3D(0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.93969, 0.02, 0.0, -1.2)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.14
+run_stride = 3.26
+
+[node name="Model1" parent="Part3" instance=ExtResource("m2")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Part4" type="Node3D" parent="."]
+transform = Transform3D(0.08716, 0, -0.99619, 0, 1, 0, 0.99619, 0, 0.08716, 0.98, 0.0, 0.45)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.5
+run_stride = 4.26
+
+[node name="Model1" parent="Part4" instance=ExtResource("m3")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Part5" type="Node3D" parent="."]
+transform = Transform3D(0.90631, 0, -0.42262, 0, 1, 0, 0.42262, 0, 0.90631, 0.78, 0.0, -1.45)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.14
+run_stride = 3.26
+
+[node name="Model1" parent="Part5" instance=ExtResource("m4")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="House" type="Node3D" parent="." node_paths=PackedStringArray("members")]
+script = ExtResource("house")
+members = [NodePath("../Part1"), NodePath("../Part2"), NodePath("../Part3"), NodePath("../Part4"), NodePath("../Part5")]

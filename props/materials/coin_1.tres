@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://props/coins/coin_1.png" id="1"]
+[ext_resource type="Texture2D" path="res://props/coins/coin_1_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://props/coins/coin_1_rough.png" id="3"]
+
+[resource]
+albedo_texture = ExtResource("1")
+metallic = 0.85
+metallic_specular = 0.7
+roughness = 1.0
+roughness_texture = ExtResource("3")
+emission_enabled = true
+emission_texture = ExtResource("1")
+emission_energy_multiplier = 0.32
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("2")

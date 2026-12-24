@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/elder.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="m1"]
+
+[node name="Jaywalkers" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 1
+way_past = 0
+half_length = 0.4
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.25882, 0, 0.96593, 0, 1, 0, -0.96593, 0, 0.25882, -0.45, 0.0, 0)
+script = ExtResource("2")
+move_by = Vector3(-6.5, 0, 0.4)
+turn_by = 0.0
+duration = 1.5
+hop = 0.0
+delay = 0.1
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(0.25882, 0, -0.96593, 0, 1, 0, 0.96593, 0, 0.25882, 0.45, 0.0, 0.1)
+script = ExtResource("2")
+move_by = Vector3(-7.3, 0, -0.5)
+turn_by = 0.0
+duration = 1.5
+hop = 0.0
+delay = 0.0
+
+[node name="Model1" parent="Part2" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0)

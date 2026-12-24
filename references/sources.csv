@@ -1,0 +1,25 @@
+file,chunk,place,date_taken,author,url,licence,allowed_use,game_files
+medina/01_bab_boujloud/01.jpg,medina/01,Bab Boujloud,2026-09-26,Morgan Sand,https://commons.wikimedia.org/wiki/File:Fes_bab_boujloud.jpg,CC0,texture,medina/zellige_arabesque.png;medina/zellige_trim.png
+medina/01_bab_boujloud/02.jpg,medina/01,Bab Boujloud,2025-11-03,"This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page, for my information. Please contact me before commercial use. Please do not upload an edited image here without consulting me. I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved.Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract.",https://commons.wikimedia.org/wiki/File:Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg,CC BY-SA 4.0,look only,
+medina/01_bab_boujloud/03.jpg,medina/01,Bab Boujloud,2025-10-25,Ideophagous,"https://commons.wikimedia.org/wiki/File:Bab_Boujloud,_Fes.jpg",CC BY-SA 4.0,look only,
+medina/01_bab_boujloud/04.jpg,medina/01,Bab Boujloud,2025-10-25,Ideophagous,https://commons.wikimedia.org/wiki/File:Bab_Boujeloud.jpg,CC BY-SA 4.0,look only,
+medina/01_bab_boujloud/05.jpg,medina/01,Bab Boujloud,2024-04-03,Petar Milošević,"https://commons.wikimedia.org/wiki/File:Bab_Bou_Jeloud_(Fes,_Marocco).jpg",CC BY-SA 4.0,look only,
+medina/01_bab_boujloud/06.jpg,medina/01,Bab Boujloud,2024-12-27,Jorge Franganillo,https://commons.wikimedia.org/wiki/File:Fez_Bab_Bou_Jeloud_(54252643270).jpg,CC BY 2.0,look only,
+medina/01_bab_boujloud/07.jpg,medina/01,Bab Boujloud,2024-12-26,Jorge Franganillo,https://commons.wikimedia.org/wiki/File:Fez_Bab_Bou_Jeloud_(54241860404).jpg,CC BY 2.0,look only,
+medina/01_bab_boujloud/08.jpg,medina/01,Bab Boujloud,2024-04-11,Cesar.mx22,https://commons.wikimedia.org/wiki/File:Bab_Bou_Jeloud_Fes.jpg,CC BY-SA 4.0,look only,
+polyhaven/grey_plaster_03_Diffuse.jpg + _nor_gl.jpg,medina/all,generic surface,,Poly Haven,https://polyhaven.com/a/grey_plaster_03,CC0,texture,medina/plaster.png;medina/plaster_normal.png
+polyhaven/brown_planks_03_Diffuse.jpg + _nor_gl.jpg,medina/all,generic surface,,Poly Haven,https://polyhaven.com/a/brown_planks_03,CC0,texture,medina/wood.png;medina/wood_normal.png
+polyhaven/concrete_pavement_Diffuse.jpg + _nor_gl.jpg,medina/all,generic surface,,Poly Haven,https://polyhaven.com/a/concrete_pavement,CC0,texture,medina/paving.png;medina/paving_normal.png
+polyhaven/brick_wall_003_Diffuse.jpg + _nor_gl.jpg,medina/all,generic surface,,Poly Haven,https://polyhaven.com/a/brick_wall_003,CC0,texture,medina/brick.png;medina/brick_normal.png
+polyhaven/asphalt_02,,Casablanca road,,Poly Haven,https://polyhaven.com/a/asphalt_02,CC0,texture,casablanca/asphalt.png;casablanca/asphalt_normal.png
+polyhaven/pavement_04,,Casablanca pavement,,Poly Haven,https://polyhaven.com/a/pavement_04,CC0,texture,casablanca/sidewalk.png;casablanca/sidewalk_normal.png
+polyhaven/painted_metal_shutter,,Shop shutters,,Poly Haven,https://polyhaven.com/a/painted_metal_shutter,CC0,texture,casablanca/shutter.png;casablanca/shutter_normal.png
+tools/art/make_cloth_textures.py,,Rugs and awnings,,BABOUCH project,,original,texture,medina/cloth.png;medina/cloth_normal.png
+youtube/igHKIs0Kb-4,,"Fez medina, preview frames only",,Sof Travels,https://www.youtube.com/shorts/igHKIs0Kb-4,"YouTube, all rights reserved",look only,
+youtube/R215CDuS3A0,,"Casablanca, preview frames only",,The Cruiser,https://www.youtube.com/watch?v=R215CDuS3A0,"YouTube, all rights reserved",look only,
+tools/art/make_detail_textures.py,,"Weathered walls, carved plaster, towers, windows, billboards, leaves",,BABOUCH project,,original,texture,medina/weather.png;medina/carved.png;medina/carved_normal.png;casablanca/weather.png;casablanca/perforated.png;casablanca/perforated_normal.png;casablanca/office.png;casablanca/office_normal.png;casablanca/window.png;casablanca/billboards.png;casablanca/leaves.png
+babouch/README and pictures,,"Pictures of the medina and of Casablanca supplied by the owner; goods, cloth and signs cut from them",,Project owner,,"Supplied by the project owner, rights to be confirmed before a release",texture,medina/wares.png;casablanca/wares_casa.png;casablanca/glass_tower.png
+tools/art/make_football.py,,Old street football wrapped round a sphere,,BABOUCH project,,original,texture,massa/ball.png
+tools/art/make_chalk_line.py,,Side line drawn with chalk,,BABOUCH project,,original,texture,massa/chalk_line.png
+tools/art/build_massa.py,,Oil and water stains of the garage street,,BABOUCH project,,original,texture,massa/stains.png
+tools/art/make_cards.py,,"Spanish pattern cards for the ronda, drawn for the game",,BABOUCH project,,original,texture,jemaa/cards.png

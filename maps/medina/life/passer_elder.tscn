@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/passer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://characters/people/elder.glb" id="2"]
+
+[node name="Passer" type="Node3D"]
+script = ExtResource("1")
+walks = 0.0
+half_width = 0.26
+keeps_straight = false
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.15
+run_stride = 3.23
+
+[node name="Model" parent="." instance=ExtResource("2")]

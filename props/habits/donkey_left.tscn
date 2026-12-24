@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://props/animals/donkey.glb" id="m0"]
+
+[node name="Donkey" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 1
+half_length = 0.95
+dodges_at = 5.0
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.78801, 0, 0.61566, 0, 1, 0, -0.61566, 0, 0.78801, 0, 0, 0)
+script = ExtResource("2")
+move_by = Vector3(-1.30, 0, 0)
+turn_by = 0
+duration = 0.9
+hop = 0
+delay = 0
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]

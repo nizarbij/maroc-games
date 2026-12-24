@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_chunk.gd" id="s"]
+[ext_resource type="PackedScene" path="res://maps/medina/models/square.glb" id="1"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/worker_smith.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/worker_tea_a.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/worker_tea_b.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://props/animals/pigeon.glb" id="5"]
+[ext_resource type="PackedScene" path="res://props/animals/cat.glb" id="6"]
+
+[node name="Square" type="Node3D"]
+script = ExtResource("s")
+turn = 0
+half_width = 0.0
+door_at = 0.0
+free_left = PackedFloat32Array(2.26, 2.27, 2.37, 2.28, 2.32, 2.32, 2.28, 1.66, 1.84, 2.26, 2.37, 3.22, 2.91, 3.14, 5.98, 5.98, 3.29, 2.82, 2.9, 3.25, 5.78, 5.78, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 3.8, 3.7, 3.7, 3.7, 3.8, 3.8, 3.8, 5.91, 5.91, 3.57, 2.96, 2.89, 3.15, 5.98, 5.98, 5.98, 5.78, 4.82, 4.71, 2.4, 2.26, 2.27, 2.38, 2.38, 2.38, 2.38, 2.38, 2.38, 2.38, 2.26)
+free_right = PackedFloat32Array(2.38, 2.38, 2.38, 2.38, 2.38, 2.38, 2.38, 2.38, 2.27, 2.26, 2.38, 3.18, 3.02, 3.1, 5.98, 5.98, 3.02, 2.83, 2.89, 3.29, 5.98, 5.91, 5.91, 6.0, 5.99, 5.86, 5.99, 5.36, 5.36, 5.36, 5.36, 5.36, 5.36, 3.49, 3.35, 3.64, 4.28, 4.35, 5.93, 3.37, 2.91, 2.78, 3.02, 6.0, 3.37, 3.24, 3.3, 4.23, 4.3, 2.4, 2.26, 1.74, 1.78, 2.4, 2.9, 2.9, 2.4, 2.34, 2.27, 2.26)
+doors_left = PackedFloat32Array()
+doors_right = PackedFloat32Array()
+
+[node name="Street" parent="." instance=ExtResource("1")]
+
+[node name="Worker1" parent="." instance=ExtResource("2")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -6.42, 0.3, -8.3)
+
+[node name="Worker2" parent="." instance=ExtResource("2")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -6.42, 0.3, -21.3)
+
+[node name="Worker3" parent="." instance=ExtResource("3")]
+transform = Transform3D(0.40992, 0, -0.91212, 0, 1, 0, 0.91212, 0, 0.40992, 6.62, 0.0, -22.32)
+
+[node name="Worker4" parent="." instance=ExtResource("4")]
+transform = Transform3D(-0.40992, 0, -0.91212, 0, 1, 0, 0.91212, 0, -0.40992, 6.62, 0.0, -21.08)
+
+[node name="Worker5" parent="." instance=ExtResource("2")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 6.42, 0.3, -8.7)
+
+[node name="Animal1" parent="." instance=ExtResource("5")]
+transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, 3.0, 0, -12.0)
+
+[node name="Animal2" parent="." instance=ExtResource("5")]
+transform = Transform3D(-0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, -0.98481, 3.6, 0, -12.6)
+
+[node name="Animal3" parent="." instance=ExtResource("5")]
+transform = Transform3D(0.76604, 0, -0.64279, 0, 1, 0, 0.64279, 0, 0.76604, -3.0, 0, -15.4)
+
+[node name="Animal4" parent="." instance=ExtResource("6")]
+transform = Transform3D(-0.17365, 0, 0.98481, 0, 1, 0, -0.98481, 0, -0.17365, -4.9, 0, -11.2)

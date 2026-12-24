@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ErrandConfig" format=3]
+
+[ext_resource type="Script" path="res://data/errand_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://maps/shared/marker_medina.tscn" id="m"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/customer_haj.tscn" id="c0"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/customer_lady_c.tscn" id="c1"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/customer_guide.tscn" id="c2"]
+
+[resource]
+script = ExtResource("1")
+marker = ExtResource("m")
+customers = Array[PackedScene]([ExtResource("c0"), ExtResource("c1"), ExtResource("c2")])
+first_stop = 140.0
+stop_gap = 165.0
+stop_count = 6
+points = 30
+start_seconds = 38.0
+seconds_per_stop = 20.0
+seconds_when_missed = 12.0
+reach = 0.6
+customer_x = 1.95
+customer_height = 0.0
+seen_from = 70.0
+intro = "عرس زينب هاد الليلة، وباقي ناقص كلشي!
+جري فأسواق فاس، جيب الطلبات،
+واربح جبادور جديد!"
+orders = PackedStringArray("القفاطن، من سوق الثوب", "الصينية، من الصفارين", "بلغة العريس، من سوق الجلد", "الزعفران والنعناع، من العطارين", "الخبز السخون، من فران الحومة", "العروسة كتسنى! للرياض!")
+thanks = PackedStringArray("هاك، جري!", "ها هي، طير!", "معلم أ سيمو!")
+missed = PackedStringArray("فلتات ليك الحانوت!")
+late_title = "تعطلتي!"
+late = "العرس مشى بلا بيك.
+لالة فاطنة كتسناك بالهضرة!"
+won_title = "مبروك!"
+won = "نقذتي العرس!
+وهاد الجبادور ديالك، لبسو بالصحة!"

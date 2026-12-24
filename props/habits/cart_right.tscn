@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/porter.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://props/habits/cart.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://props/habits/cart_load.glb" id="m2"]
+
+[node name="Cart" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 1
+half_length = 1.7
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+script = ExtResource("2")
+move_by = Vector3(1.35, 0, 0)
+turn_by = 0
+duration = 0.9
+hop = 0
+delay = 0
+looks_ahead = false
+
+[node name="Model1" parent="Part1" instance=ExtResource("m1")]
+
+[node name="Model2" parent="Part1" instance=ExtResource("m2")]
+
+[node name="Model3" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0)

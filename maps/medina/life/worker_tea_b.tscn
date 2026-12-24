@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/passer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://characters/people/tea_b.glb" id="m0"]
+
+[node name="Passer" type="Node3D"]
+script = ExtResource("1")
+clip = &"act"
+walks = 0.0
+walk_strides = PackedFloat32Array(0.0)
+run_strides = PackedFloat32Array(0.0)
+half_width = 0.26
+half_long = 0.0
+keeps_straight = false
+
+[node name="Model1" parent="." instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.0, 0.0)

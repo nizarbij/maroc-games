@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_chunk.gd" id="s"]
+[ext_resource type="PackedScene" path="res://maps/medina/models/derb_c.glb" id="1"]
+[ext_resource type="PackedScene" path="res://props/animals/cat.glb" id="2"]
+
+[node name="NarrowC" type="Node3D"]
+script = ExtResource("s")
+turn = 0
+half_width = 2.05
+door_at = 0.0
+free_left = PackedFloat32Array(2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.05, 2.05, 2.05, 6.0, 6.0, 6.0, 2.05, 2.05, 2.05, 1.91, 2.02, 2.02, 2.02, 2.02, 1.93, 1.93, 1.96, 1.93, 1.93, 2.02, 2.02, 2.02, 1.91, 1.91, 1.91, 1.99, 2.05, 2.55, 2.55, 2.05, 1.99, 2.02, 1.91, 2.02, 2.05, 2.05, 2.05, 2.05, 2.05, 6.0, 6.0, 2.05, 2.05, 2.05, 2.05, 2.05, 1.91)
+free_right = PackedFloat32Array(2.02, 2.02, 2.02, 1.93, 1.96, 1.96, 1.93, 2.02, 2.02, 2.02, 1.91, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 1.91, 1.91, 1.91, 2.05, 2.05, 2.05, 6.0, 6.0, 6.0, 2.05, 2.05, 2.05, 2.03, 1.91, 2.02, 2.02, 2.02, 1.93, 1.93, 1.96, 1.93, 1.93, 2.02, 2.02, 2.02, 2.02, 1.91, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03, 2.03)
+doors_left = PackedFloat32Array(14.75)
+doors_right = PackedFloat32Array(20.75)
+
+[node name="Street" parent="." instance=ExtResource("1")]
+
+[node name="Animal1" parent="." instance=ExtResource("2")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 1.75, 0, -12.6)

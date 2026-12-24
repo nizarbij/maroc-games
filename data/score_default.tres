@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ScoreConfig" format=3]
+
+[ext_resource type="Script" path="res://data/score_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+start_score = 100
+hit_penalty = 35
+corrected_bonus = 15
+metres_per_point = 10.0
+restart_delay = 0.7

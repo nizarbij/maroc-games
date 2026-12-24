@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://props/market/crates.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://props/vehicles/pickup.glb" id="m1"]
+
+[node name="Pickup" type="Node3D"]
+script = ExtResource("1")
+pace = 0.36
+half_length = 2.6
+words_height = 2.2
+says = PackedStringArray("Les tomates arrivent !")
+answers = PackedStringArray("Mes tomates !")
+cleared_reach = 1.75
+touched = 2
+is_vehicle = true
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.0, 0.0, 0.0)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 1.0
+hop = 0.0
+delay = 0.0
+clip = &"act"
+looks_ahead = false
+
+[node name="Model1" parent="Part1" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Model2" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 0, 0.62, 1.55)

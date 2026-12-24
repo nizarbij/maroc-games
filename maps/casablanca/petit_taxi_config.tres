@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="VehicleConfig" format=3]
+
+[ext_resource type="Script" path="res://data/vehicle_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+wheel_radius = 0.29
+yaw_degrees = 9.0
+front_wheel_degrees = 16.0
+brake_dive_degrees = 3.5
+hop_pitch_degrees = 6.0
+pitch_response = 12.0
+flash_seconds = 0.6
+recoil_degrees = 7.0
+shake_height = 0.006
+shake_rate = 24.0
+lane_change_duration = 0.28
+lane_ease_power = 2.0
+lean_degrees = -4.5
+lean_response = 14.0
+jump_height = 0.9
+jump_air_time = 0.55
+slam_speed = 18.0
+slide_duration = 0.8
+slide_height_ratio = 1.0
+body_half_length = 1.95
+side_margin = 0.05
+bump_back_distance = 4.5
+bump_back_time = 0.45
+bump_recover_time = 1.6
+body_height = 1.5

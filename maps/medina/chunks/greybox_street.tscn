@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="ground"]
+albedo_color = Color(0.62, 0.58, 0.52, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="line"]
+albedo_color = Color(0.8, 0.77, 0.7, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="ochre"]
+albedo_color = Color(0.85, 0.68, 0.45, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="cream"]
+albedo_color = Color(0.93, 0.87, 0.74, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="door"]
+albedo_color = Color(0.2, 0.45, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="floor"]
+material = SubResource("ground")
+size = Vector3(10, 0.2, 30)
+
+[sub_resource type="BoxMesh" id="lane_line"]
+material = SubResource("line")
+size = Vector3(0.07, 0.02, 30)
+
+[sub_resource type="BoxMesh" id="stripe"]
+material = SubResource("line")
+size = Vector3(6, 0.02, 0.12)
+
+[sub_resource type="BoxMesh" id="wall_a"]
+material = SubResource("ochre")
+size = Vector3(1, 5, 10)
+
+[sub_resource type="BoxMesh" id="wall_b"]
+material = SubResource("cream")
+size = Vector3(1, 6.2, 10)
+
+[sub_resource type="BoxMesh" id="wall_c"]
+material = SubResource("ochre")
+size = Vector3(1, 4.4, 10)
+
+[sub_resource type="BoxMesh" id="door_mesh"]
+material = SubResource("door")
+size = Vector3(0.1, 2.4, 1.4)
+
+[node name="GreyboxStreet" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -15)
+mesh = SubResource("floor")
+
+[node name="LaneLineLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -15)
+mesh = SubResource("lane_line")
+
+[node name="LaneLineRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -15)
+mesh = SubResource("lane_line")
+
+[node name="Stripe1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+mesh = SubResource("stripe")
+
+[node name="Stripe2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+mesh = SubResource("stripe")
+
+[node name="Stripe3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+mesh = SubResource("stripe")
+
+[node name="WallLeft1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.5, -5)
+mesh = SubResource("wall_a")
+
+[node name="DoorLeft1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.2, -3)
+mesh = SubResource("door_mesh")
+
+[node name="WallLeft2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.1, -15)
+mesh = SubResource("wall_b")
+
+[node name="DoorLeft2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.2, -13)
+mesh = SubResource("door_mesh")
+
+[node name="WallLeft3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.2, -25)
+mesh = SubResource("wall_c")
+
+[node name="DoorLeft3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.2, -23)
+mesh = SubResource("door_mesh")
+
+[node name="WallRight1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.1, -5)
+mesh = SubResource("wall_b")
+
+[node name="DoorRight1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 1.2, -7)
+mesh = SubResource("door_mesh")
+
+[node name="WallRight2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.2, -15)
+mesh = SubResource("wall_c")
+
+[node name="DoorRight2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 1.2, -17)
+mesh = SubResource("door_mesh")
+
+[node name="WallRight3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.5, -25)
+mesh = SubResource("wall_a")
+
+[node name="DoorRight3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 1.2, -27)
+mesh = SubResource("door_mesh")

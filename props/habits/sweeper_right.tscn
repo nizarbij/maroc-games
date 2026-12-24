@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/sweeper.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://props/habits/bucket.glb" id="m1"]
+
+[node name="Sweeper" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 1
+half_length = 0.5
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.1, 0, 0)
+script = ExtResource("2")
+move_by = Vector3(1.50, 0, 0)
+turn_by = 0
+duration = 0.6
+hop = 0
+delay = 0
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -0.65, 0, 0.35)
+script = ExtResource("2")
+move_by = Vector3(2.25, 0, 0)
+turn_by = 0
+duration = 0.5
+hop = 0.2
+delay = 0
+
+[node name="Model1" parent="Part2" instance=ExtResource("m1")]

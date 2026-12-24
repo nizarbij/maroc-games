@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://props/habits/terrace.glb" id="m0"]
+
+[node name="Terrace" type="Node3D"]
+script = ExtResource("1")
+lanes_wide = 1
+half_length = 0.6
+way_past = 1
+pass_height = 0.6
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+script = ExtResource("2")
+move_by = Vector3(3.50, 0, 0)
+turn_by = -90
+duration = 0.45
+hop = 0.3
+delay = 0
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]

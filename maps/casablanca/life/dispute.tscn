@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_a.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_b.glb" id="m1"]
+
+[node name="Dispute" type="Node3D"]
+script = ExtResource("1")
+half_length = 0.5
+says = PackedStringArray("Descends de ta voiture !", "Tu sais qui je suis ?")
+answers = PackedStringArray("Ça va, ça va, on est frères !")
+cleared_reach = 0.4
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -0.62, 0.0, 0)
+script = ExtResource("2")
+move_by = Vector3(0, 0.16, 0.0)
+wall_gap = -1.0
+turn_by = 0.0
+duration = 1.3
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.21
+run_stride = 3.4
+
+[node name="Model1" parent="Part1" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 0.62, 0.0, 0.1)
+script = ExtResource("2")
+move_by = Vector3(0, 0.16, -0.7)
+wall_gap = -1.0
+turn_by = 0.0
+duration = 1.5
+hop = 0.0
+delay = 0.0
+clip = &"act"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.35
+run_stride = 3.81
+
+[node name="Model1" parent="Part2" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

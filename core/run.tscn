@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/picture_quality.gd" id="pq"]
+[ext_resource type="Resource" path="res://data/quality_default.tres" id="pqc"]
+[ext_resource type="Resource" path="res://data/score_default.tres" id="score"]
+[ext_resource type="Script" path="res://core/run_controller.gd" id="1"]
+[ext_resource type="Resource" path="res://maps/medina/medina_config.tres" id="2"]
+[ext_resource type="Resource" path="res://characters/simo_config.tres" id="3"]
+[ext_resource type="Resource" path="res://data/input_default.tres" id="4"]
+[ext_resource type="Script" path="res://maps/medina/greybox_track.gd" id="5"]
+[ext_resource type="PackedScene" path="res://maps/medina/chunks/greybox_street.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://maps/medina/chunks/greybox_obstacles_a.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://maps/medina/chunks/greybox_obstacles_b.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://maps/medina/chunks/greybox_obstacles_c.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://maps/medina/chunks/greybox_obstacles_d.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://characters/player.tscn" id="11"]
+[ext_resource type="Script" path="res://core/chase_camera.gd" id="12"]
+[ext_resource type="Script" path="res://core/player_input.gd" id="13"]
+[ext_resource type="PackedScene" path="res://ui/run_hud.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="15"]
+
+[ext_resource type="Script" path="res://core/babouche_thrower.gd" id="16"]
+[ext_resource type="Resource" path="res://data/babouche_default.tres" id="17"]
+[ext_resource type="PackedScene" path="res://props/babouche/babouche.glb" id="18"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_mode = 1
+fog_sky_affect = 1.0
+fog_depth_begin = 30.0
+fog_depth_end = 120.0
+
+[node name="Run" type="Node3D"]
+script = ExtResource("1")
+map_config = ExtResource("2")
+character_config = ExtResource("3")
+input_config = ExtResource("4")
+score_config = ExtResource("score")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_edit_mode = 0
+rotation = Vector3(-0.96, -0.6, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 50.0
+
+[node name="Track" type="Node3D" parent="."]
+script = ExtResource("5")
+chunk_scenes = Array[PackedScene]([ExtResource("6"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10")])
+
+[node name="Player" parent="." instance=ExtResource("11")]
+
+[node name="Special" type="Node3D" parent="."]
+script = ExtResource("16")
+config = ExtResource("17")
+slipper_scene = ExtResource("18")
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+current = true
+script = ExtResource("12")
+
+[node name="PlayerInput" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("13")
+config = ExtResource("4")
+
+[node name="RunHud" parent="." instance=ExtResource("14")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("15")]
+
+[node name="PictureQuality" type="Node" parent="." node_paths=PackedStringArray("sun", "world")]
+script = ExtResource("pq")
+config = ExtResource("pqc")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")

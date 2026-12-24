@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_sounds.gd" id="s"]
+[ext_resource type="Resource" path="res://maps/shared/darija_voices.tres" id="v"]
+[ext_resource type="AudioStream" path="res://audio/bump_person_a.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://audio/bump_person_b.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://audio/bump_thing_a.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://audio/bump_thing_b.wav" id="a3"]
+[ext_resource type="AudioStream" path="res://audio/slap_a.wav" id="a4"]
+[ext_resource type="AudioStream" path="res://audio/slap_b.wav" id="a5"]
+[ext_resource type="AudioStream" path="res://audio/cash_1.wav" id="a6"]
+[ext_resource type="AudioStream" path="res://audio/cash_5.wav" id="a7"]
+[ext_resource type="AudioStream" path="res://audio/cash_10.wav" id="a8"]
+[ext_resource type="AudioStream" path="res://audio/casa_street.ogg" id="a12"]
+[ext_resource type="AudioStream" path="res://audio/qraqeb.ogg" id="a14"]
+[ext_resource type="AudioStream" path="res://audio/whoosh.wav" id="a15"]
+[ext_resource type="AudioStream" path="res://audio/served.wav" id="a16"]
+[ext_resource type="AudioStream" path="res://audio/baraka.wav" id="a17"]
+[ext_resource type="AudioStream" path="res://audio/found.wav" id="a18"]
+[ext_resource type="AudioStream" path="res://audio/start.wav" id="a19"]
+[ext_resource type="AudioStream" path="res://audio/moped.wav" id="a20"]
+[ext_resource type="AudioStream" path="res://audio/lost.wav" id="a21"]
+[ext_resource type="AudioStream" path="res://audio/won.wav" id="a22"]
+
+[node name="Sounds" type="Node"]
+process_mode = 3
+script = ExtResource("s")
+person = Array[AudioStream]([ExtResource("a0"), ExtResource("a1")])
+thing = Array[AudioStream]([ExtResource("a2"), ExtResource("a3")])
+vehicle = Array[AudioStream]([ExtResource("a2"), ExtResource("a3")])
+corrected = Array[AudioStream]([ExtResource("a4"), ExtResource("a5")])
+coins = Array[AudioStream]([ExtResource("a6"), ExtResource("a7"), ExtResource("a8")])
+ambience = ExtResource("a12")
+music = "res://audio/andalusi_fes.ogg"
+castanets = ExtResource("a14")
+near_miss = ExtResource("a15")
+served = ExtResource("a16")
+baraka = ExtResource("a17")
+found = ExtResource("a18")
+start = ExtResource("a19")
+warning = ExtResource("a20")
+lost = ExtResource("a21")
+won = ExtResource("a22")
+speech = ExtResource("v")
+ambience_db = -5.0

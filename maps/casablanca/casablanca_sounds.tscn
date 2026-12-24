@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_sounds.gd" id="s"]
+[ext_resource type="AudioStream" path="res://audio/brakes_a.wav" id="a0"]
+[ext_resource type="AudioStream" path="res://audio/brakes_b.wav" id="a1"]
+[ext_resource type="AudioStream" path="res://audio/bump_thing_a.wav" id="a2"]
+[ext_resource type="AudioStream" path="res://audio/bump_thing_b.wav" id="a3"]
+[ext_resource type="AudioStream" path="res://audio/crash_a.wav" id="a4"]
+[ext_resource type="AudioStream" path="res://audio/crash_b.wav" id="a5"]
+[ext_resource type="AudioStream" path="res://audio/crash_c.wav" id="a6"]
+[ext_resource type="AudioStream" path="res://audio/casablanca_ambience.ogg" id="a7"]
+[ext_resource type="AudioStream" path="res://audio/cash_1.wav" id="a8"]
+[ext_resource type="AudioStream" path="res://audio/whoosh.wav" id="a9"]
+[ext_resource type="AudioStream" path="res://audio/served.wav" id="a10"]
+[ext_resource type="AudioStream" path="res://audio/baraka.wav" id="a11"]
+[ext_resource type="AudioStream" path="res://audio/moped.wav" id="a12"]
+[ext_resource type="AudioStream" path="res://audio/lost.wav" id="a13"]
+[ext_resource type="AudioStream" path="res://audio/won.wav" id="a14"]
+
+[node name="Sounds" type="Node"]
+process_mode = 3
+script = ExtResource("s")
+person = Array[AudioStream]([ExtResource("a0"), ExtResource("a1")])
+thing = Array[AudioStream]([ExtResource("a2"), ExtResource("a3")])
+vehicle = Array[AudioStream]([ExtResource("a4"), ExtResource("a5"), ExtResource("a6")])
+ambience = ExtResource("a7")
+coins = Array[AudioStream]([ExtResource("a8")])
+near_miss = ExtResource("a9")
+served = ExtResource("a10")
+baraka = ExtResource("a11")
+warning = ExtResource("a12")
+lost = ExtResource("a13")
+won = ExtResource("a14")
+ambience_db = -7.0

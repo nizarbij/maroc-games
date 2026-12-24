@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/obstacle.gd" id="1"]
+[ext_resource type="PackedScene" path="res://props/habits/low_rug_c.glb" id="2"]
+
+[node name="LowRug" type="Node3D"]
+script = ExtResource("1")
+way_past = 2
+pass_height = 1.15
+half_length = 0.12
+cleared_by_special = false
+
+[node name="Model" parent="." instance=ExtResource("2")]

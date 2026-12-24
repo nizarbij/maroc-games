@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="RondaWords" format=3]
+
+[ext_resource type="Script" path="res://data/ronda_words.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ronda_title = "روندا"
+ronda_subtitle = "طرح ديال الكارطة فجامع الفنا"
+ronda_intro = "سبق الحاج للنقط ودي الفلوس!"
+ronda_rule = "الورقة كتاكل بحالها واللي من وراها: 5 كتاكل 5 و6 و7"
+ronda_short = "21 نقطة: 20 درهم"
+ronda_long = "41 نقطة: 40 درهم"
+ronda_you = "سيمو"
+ronda_rival = "الحاج"
+ronda_turn = "نوبتك، لعب!"
+ronda_waits = "الحاج كيخمم..."
+ronda_call = "روندا!"
+ronda_tringla = "ترينكا!"
+ronda_hit = "بونت!"
+ronda_five = "خمسة!"
+ronda_ten = "عشرة!"
+ronda_missa = "ميسة!"
+ronda_count = "نحسبو الكارطة"
+ronda_cards = "ورقة"
+ronda_won_title = "ربحتي!"
+ronda_won = "غلبتي الحاج فجامع الفنا أ المعلم!"
+ronda_lost_title = "خسرتي!"
+ronda_lost = "الحاج واعر فالكارطة، عاود معاه الطرح!"
+ronda_help_choose = "ختار الورقة"
+ronda_help_play = "لعبها"
+ronda_help_touch = "ولا ورك عليها"
+again = "عاود لعب"
+top_back = "رجع للمدينة"
+pause = "وقفة"
+help_pause = "وقف"

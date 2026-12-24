@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
+[ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/haj.glb" id="m0"]
+[ext_resource type="PackedScene" path="res://props/animals/donkey.glb" id="m1"]
+[ext_resource type="AudioStream" path="res://audio/bray.wav" id="voice"]
+
+[node name="DonkeyStops" type="Node3D"]
+script = ExtResource("1")
+half_length = 1.1
+dodges_at = 5.0
+says = PackedStringArray("ميمون ما بغاش يزيد!", "زيد أ ميمون، زيد!")
+answers = PackedStringArray("هاهو تحرك!")
+cleared_reach = 0.2
+voice = ExtResource("voice")
+
+[node name="Part1" type="Node3D" parent="."]
+transform = Transform3D(0.90631, 0, 0.42262, 0, 1, 0, -0.42262, 0, 0.90631, 0.0, 0.0, 0.1)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.62
+turn_by = 0.0
+duration = 0.8
+hop = 0.0
+delay = 0.0
+clip = &"idle"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 0.92
+run_stride = 2.6
+
+[node name="Model1" parent="Part1" instance=ExtResource("m1")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Part2" type="Node3D" parent="."]
+transform = Transform3D(-0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.93969, 0.35, 0.0, 1.0)
+script = ExtResource("2")
+move_by = Vector3(0, 0.0, 0.0)
+wall_gap = 0.4
+turn_by = 0.0
+duration = 0.6
+hop = 0.0
+delay = 0.0
+clip = &"idle"
+rest_time = 0.0
+walk_clip = &"walk"
+walk_stride = 1.18
+run_stride = 3.34
+
+[node name="Model1" parent="Part2" instance=ExtResource("m0")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

@@ -1,0 +1,1177 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/massa_hud.gd" id="1"]
+[ext_resource type="Resource" path="res://maps/massa/massa_words.tres" id="words"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://ui/shot_gauge.gd" id="gauge"]
+[ext_resource type="FontFile" path="res://ui/fonts/Cairo.ttf" id="cairo"]
+[ext_resource type="PackedScene" path="res://ui/wallet_box.tscn" id="wallet"]
+[ext_resource type="Texture2D" path="res://ui/art/coin_10.png" id="coin"]
+
+[sub_resource type="StyleBoxFlat" id="round"]
+bg_color = Color(0.62, 0.12, 0.08, 1)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="red"]
+bg_color = Color(0.72, 0.13, 0.09, 0.82)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="green"]
+bg_color = Color(0.05, 0.42, 0.27, 0.82)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="gold"]
+bg_color = Color(0.62, 0.40, 0.08, 0.85)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="stick"]
+bg_color = Color(0.08, 0.05, 0.04, 0.35)
+border_color = Color(1, 0.96, 0.87, 0.55)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="knob"]
+bg_color = Color(1, 0.96, 0.87, 0.65)
+border_color = Color(1, 0.96, 0.87, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="home"]
+bg_color = Color(0.72, 0.10, 0.09, 0.92)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="away"]
+bg_color = Color(0.93, 0.93, 0.88, 0.94)
+border_color = Color(0.05, 0.42, 0.27, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="goals"]
+bg_color = Color(0.10, 0.06, 0.05, 0.92)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="cap"]
+bg_color = Color(0.97, 0.95, 0.90, 1)
+border_color = Color(0.55, 0.50, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="keys"]
+bg_color = Color(0.08, 0.05, 0.04, 0.55)
+border_color = Color(0.9, 0.67, 0.28, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="way"]
+bg_color = Color(0.05, 0.42, 0.27, 0.92)
+border_color = Color(0.55, 1, 0.6, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[node name="MassaHud" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1")
+words = ExtResource("words")
+
+[node name="GamePanel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Score" type="HBoxContainer" parent="GamePanel"]
+alignment = 1
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -330
+offset_top = 14
+offset_right = 330
+offset_bottom = 74
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlateLeft" type="PanelContainer" parent="GamePanel/Score"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("home")
+
+[node name="NameLeft" type="Label" parent="GamePanel/Score/PlateLeft"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 0.96, 0.87, 1)
+
+[node name="BoxLeft" type="PanelContainer" parent="GamePanel/Score"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 60)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("goals")
+
+[node name="GoalsLeft" type="Label" parent="GamePanel/Score/BoxLeft"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 42
+text = "0"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+vertical_alignment = 1
+
+[node name="BoxRight" type="PanelContainer" parent="GamePanel/Score"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 60)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("goals")
+
+[node name="GoalsRight" type="Label" parent="GamePanel/Score/BoxRight"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 42
+text = "0"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+vertical_alignment = 1
+
+[node name="PlateRight" type="PanelContainer" parent="GamePanel/Score"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("away")
+
+[node name="NameRight" type="Label" parent="GamePanel/Score/PlateRight"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.03, 0.30, 0.19, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0)
+
+[node name="Toast" type="Label" parent="GamePanel"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 60
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 15
+mouse_filter = 2
+text_direction = 2
+visible = false
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 92
+offset_right = 0
+offset_bottom = 176
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Combo" type="Label" parent="GamePanel"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 46
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 11
+mouse_filter = 2
+text_direction = 2
+visible = false
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 170
+offset_right = 0
+offset_bottom = 236
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gauge" type="Control" parent="GamePanel"]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("gauge")
+mouse_filter = 2
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 16.0
+
+[node name="ShootPad" type="Panel" parent="GamePanel"]
+unique_name_in_owner = true
+theme_override_styles/panel = SubResource("red")
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -176
+offset_top = -176
+offset_right = -26
+offset_bottom = -26
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShootWord" type="Label" parent="GamePanel/ShootPad"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 46
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 11
+mouse_filter = 2
+text_direction = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -14
+offset_right = 0
+offset_bottom = -26
+grow_horizontal = 2
+grow_vertical = 2
+vertical_alignment = 1
+
+[node name="Key" type="PanelContainer" parent="GamePanel/ShootPad"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -40
+offset_top = -52
+offset_right = 40
+offset_bottom = -14
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Text" type="Label" parent="GamePanel/ShootPad/Key"]
+theme_override_font_sizes/font_size = 20
+text = "Space"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="PassPad" type="Panel" parent="GamePanel"]
+unique_name_in_owner = true
+theme_override_styles/panel = SubResource("green")
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -316
+offset_top = -142
+offset_right = -200
+offset_bottom = -26
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PassWord" type="Label" parent="GamePanel/PassPad"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 36
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 9
+mouse_filter = 2
+text_direction = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -14
+offset_right = 0
+offset_bottom = -26
+grow_horizontal = 2
+grow_vertical = 2
+vertical_alignment = 1
+
+[node name="Key" type="PanelContainer" parent="GamePanel/PassPad"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -26
+offset_top = -52
+offset_right = 26
+offset_bottom = -14
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Text" type="Label" parent="GamePanel/PassPad/Key"]
+theme_override_font_sizes/font_size = 22
+text = "E"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="TrickPad" type="Panel" parent="GamePanel"]
+unique_name_in_owner = true
+theme_override_styles/panel = SubResource("gold")
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -306
+offset_top = -276
+offset_right = -190
+offset_bottom = -160
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TrickWord" type="Label" parent="GamePanel/TrickPad"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 34
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 8
+mouse_filter = 2
+text_direction = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -14
+offset_right = 0
+offset_bottom = -26
+grow_horizontal = 2
+grow_vertical = 2
+vertical_alignment = 1
+
+[node name="Key" type="PanelContainer" parent="GamePanel/TrickPad"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -40
+offset_top = -52
+offset_right = 40
+offset_bottom = -14
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Text" type="Label" parent="GamePanel/TrickPad/Key"]
+theme_override_font_sizes/font_size = 20
+text = "Shift"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="Keys" type="PanelContainer" parent="GamePanel"]
+unique_name_in_owner = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("keys")
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+offset_left = 20
+offset_top = -206
+offset_right = 372
+offset_bottom = -22
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rows" type="VBoxContainer" parent="GamePanel/Keys"]
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="RowMove" type="HBoxContainer" parent="GamePanel/Keys/Rows"]
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="GamePanel/Keys/Rows/RowMove"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(104, 36)
+
+[node name="Text" type="Label" parent="GamePanel/Keys/Rows/RowMove/Cap"]
+theme_override_font_sizes/font_size = 20
+text = "← ↑ ↓ →"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="KeyMove" type="Label" parent="GamePanel/Keys/Rows/RowMove"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="RowShoot" type="HBoxContainer" parent="GamePanel/Keys/Rows"]
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="GamePanel/Keys/Rows/RowShoot"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(104, 36)
+
+[node name="Text" type="Label" parent="GamePanel/Keys/Rows/RowShoot/Cap"]
+theme_override_font_sizes/font_size = 20
+text = "Space"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="KeyShoot" type="Label" parent="GamePanel/Keys/Rows/RowShoot"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="RowPass" type="HBoxContainer" parent="GamePanel/Keys/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="GamePanel/Keys/Rows/RowPass"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(104, 36)
+
+[node name="Text" type="Label" parent="GamePanel/Keys/Rows/RowPass/Cap"]
+theme_override_font_sizes/font_size = 20
+text = "E"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="KeyPass" type="Label" parent="GamePanel/Keys/Rows/RowPass"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="RowTrick" type="HBoxContainer" parent="GamePanel/Keys/Rows"]
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="GamePanel/Keys/Rows/RowTrick"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(104, 36)
+
+[node name="Text" type="Label" parent="GamePanel/Keys/Rows/RowTrick/Cap"]
+theme_override_font_sizes/font_size = 20
+text = "Shift"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="KeyTrick" type="Label" parent="GamePanel/Keys/Rows/RowTrick"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="PassWay" type="PanelContainer" parent="GamePanel"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("way")
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 50.0
+
+[node name="Row" type="HBoxContainer" parent="GamePanel/PassWay"]
+alignment = 1
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Cap" type="PanelContainer" parent="GamePanel/PassWay/Row"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(38, 38)
+
+[node name="Text" type="Label" parent="GamePanel/PassWay/Row/Cap"]
+theme_override_font_sizes/font_size = 24
+text = "E"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="PassWayWord" type="Label" parent="GamePanel/PassWay/Row"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="StickBase" type="Panel" parent="GamePanel"]
+unique_name_in_owner = true
+visible = false
+theme_override_styles/panel = SubResource("stick")
+mouse_filter = 2
+anchors_preset = 0
+offset_right = 170.0
+offset_bottom = 170.0
+
+[node name="StickKnob" type="Panel" parent="GamePanel/StickBase"]
+unique_name_in_owner = true
+theme_override_styles/panel = SubResource("knob")
+mouse_filter = 2
+anchors_preset = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 120.0
+offset_bottom = 120.0
+
+[node name="PauseButton" type="Button" parent="GamePanel"]
+unique_name_in_owner = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("cairo")
+text = "II"
+theme_override_styles/normal = SubResource("round")
+theme_override_styles/hover = SubResource("round")
+theme_override_styles/pressed = SubResource("round")
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 20
+offset_top = 16
+offset_right = 88
+offset_bottom = 84
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleScreen" type="Control" parent="."]
+unique_name_in_owner = true
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="TitleScreen"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 150
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 37
+mouse_filter = 2
+text_direction = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 20
+offset_right = 0
+offset_bottom = 200
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Subtitle" type="Label" parent="TitleScreen"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 42
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+text_direction = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 190
+offset_right = 0
+offset_bottom = 246
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IntroBox" type="PanelContainer" parent="TitleScreen"]
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -400
+offset_top = -312
+offset_right = 400
+offset_bottom = -168
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Intro" type="Label" parent="TitleScreen/IntroBox"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 27
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Modes" type="HBoxContainer" parent="TitleScreen"]
+alignment = 1
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 26
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -340
+offset_top = -150
+offset_right = 340
+offset_bottom = -62
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OneButton" type="Button" parent="TitleScreen/Modes"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 42
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(310, 88)
+
+[node name="TwoButton" type="Button" parent="TitleScreen/Modes"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 42
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(310, 88)
+
+[node name="HomeButton" type="Button" parent="TitleScreen"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 26
+text = ""
+focus_mode = 0
+text_direction = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 20
+offset_top = 16
+offset_right = 270
+offset_bottom = 78
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Help" type="HBoxContainer" parent="TitleScreen"]
+alignment = 1
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 22
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 20
+offset_top = -46
+offset_right = -20
+offset_bottom = -10
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Move" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Move"]
+theme_override_font_sizes/font_size = 20
+text = "← ↑ ↓ →"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="HelpMove" type="Label" parent="TitleScreen/Help/Move"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="Shoot" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Shoot"]
+theme_override_font_sizes/font_size = 20
+text = "Space"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="HelpShoot" type="Label" parent="TitleScreen/Help/Shoot"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="Pass" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Pass"]
+theme_override_font_sizes/font_size = 20
+text = "E"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="HelpPass" type="Label" parent="TitleScreen/Help/Pass"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="Trick" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Trick"]
+theme_override_font_sizes/font_size = 20
+text = "Shift"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="HelpTrick" type="Label" parent="TitleScreen/Help/Trick"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="Pause" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Pause"]
+theme_override_font_sizes/font_size = 20
+text = "Esc"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="HelpPause" type="Label" parent="TitleScreen/Help/Pause"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="EndScreen" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="EndScreen"]
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -620
+offset_top = -250
+offset_right = -60
+offset_bottom = 250
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lines" type="VBoxContainer" parent="EndScreen/Card"]
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="EndTitle" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 80
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 20
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="EndReason" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="Prize" type="HBoxContainer" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Coin" type="TextureRect" parent="EndScreen/Card/Lines/Prize"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+mouse_filter = 2
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PrizeNumber" type="Label" parent="EndScreen/Card/Lines/Prize"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 54
+text = "+20"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 13
+mouse_filter = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="NextButton" type="Button" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 36
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 76)
+
+[node name="AgainButton" type="Button" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 46
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(300, 84)
+
+[node name="BackButton" type="Button" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 26
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 60)
+
+[node name="WalletBox" parent="." instance=ExtResource("wallet")]
+
+[node name="PauseLabel" type="Label" parent="."]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 92
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 23
+mouse_filter = 2
+text_direction = 2
+visible = false
+theme = ExtResource("theme")
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = 0
+offset_top = -70
+offset_right = 0
+offset_bottom = 70
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Curtain" type="ColorRect" parent="."]
+unique_name_in_owner = true
+z_index = 5
+color = Color(0.06, 0.045, 0.035, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

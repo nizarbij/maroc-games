@@ -1,0 +1,523 @@
+[gd_resource type="Resource" script_class="StreetLifeConfig" format=3]
+
+[ext_resource type="Script" path="res://data/street_life_config.gd" id="1"]
+[ext_resource type="Script" path="res://data/encounter.gd" id="2"]
+[ext_resource type="PackedScene" path="res://maps/shared/coin_1_medina.tscn" id="coin1"]
+[ext_resource type="PackedScene" path="res://maps/shared/coin_5_medina.tscn" id="coin5"]
+[ext_resource type="PackedScene" path="res://maps/shared/coin_10_medina.tscn" id="coin10"]
+[ext_resource type="PackedScene" path="res://maps/shared/lost_babouches.tscn" id="lost"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/donkey.tscn" id="s_donkey"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/donkey_stops.tscn" id="s_donkey_stops"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/cart_sacks.tscn" id="s_cart_sacks"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/cart_bales.tscn" id="s_cart_bales"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/cart_bottles.tscn" id="s_cart_bottles"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/rug_seller.tscn" id="s_rug_seller"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/guerrab.tscn" id="s_guerrab"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/photo.tscn" id="s_photo"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/selfie.tscn" id="s_selfie"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/quarrel.tscn" id="s_quarrel"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/gossip.tscn" id="s_gossip"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/texting.tscn" id="s_texting"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/sweeper.tscn" id="s_sweeper"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/shopper.tscn" id="s_shopper"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/bags.tscn" id="s_bags"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/bags_man.tscn" id="s_bags_man"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/sack.tscn" id="s_sack"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/hides.tscn" id="s_hides"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/bread.tscn" id="s_bread"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/boxes.tscn" id="s_boxes"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/crossing.tscn" id="s_crossing"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/kids.tscn" id="s_kids"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/tour.tscn" id="s_tour"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/crowd.tscn" id="s_crowd"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/ball.tscn" id="s_ball"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/litter.tscn" id="s_litter"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/crates.tscn" id="s_crates"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/terrace.tscn" id="s_terrace"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/overflow.tscn" id="s_overflow"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/rug_a.tscn" id="s_rug_a"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/rug_b.tscn" id="s_rug_b"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/rug_c.tscn" id="s_rug_c"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/rubble.tscn" id="s_rubble"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/moped.tscn" id="s_moped"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/moped_red.tscn" id="s_moped_red"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/polite.tscn" id="s_polite"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_shopper_a.tscn" id="p0"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_shopper_b.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_shopper_c.tscn" id="p2"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_shopper_d.tscn" id="p3"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_lady_a.tscn" id="p4"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_sackman.tscn" id="p5"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_tanner.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_breadman.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_boxman.tscn" id="p8"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_friends.tscn" id="p9"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_walkers.tscn" id="p10"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_elders.tscn" id="p11"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_lady_c.tscn" id="p12"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_worker_f.tscn" id="p13"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_kid_a.tscn" id="p14"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_men.tscn" id="p15"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_women.tscn" id="p16"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_mixed.tscn" id="p17"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_youth.tscn" id="p18"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_tourist_b.tscn" id="p19"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_rugman.tscn" id="p20"]
+
+[sub_resource type="Resource" id="e_donkey"]
+script = ExtResource("2")
+scene = ExtResource("s_donkey")
+weight = 1.5
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_donkey_stops"]
+script = ExtResource("2")
+scene = ExtResource("s_donkey_stops")
+weight = 1.0
+copies = 2
+from_metre = 120.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_cart_sacks"]
+script = ExtResource("2")
+scene = ExtResource("s_cart_sacks")
+weight = 1.2
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_cart_bales"]
+script = ExtResource("2")
+scene = ExtResource("s_cart_bales")
+weight = 1.2
+copies = 1
+from_metre = 60.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_cart_bottles"]
+script = ExtResource("2")
+scene = ExtResource("s_cart_bottles")
+weight = 1.0
+copies = 1
+from_metre = 100.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_rug_seller"]
+script = ExtResource("2")
+scene = ExtResource("s_rug_seller")
+weight = 1.3
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_guerrab"]
+script = ExtResource("2")
+scene = ExtResource("s_guerrab")
+weight = 1.2
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_photo"]
+script = ExtResource("2")
+scene = ExtResource("s_photo")
+weight = 1.2
+copies = 2
+from_metre = 30.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_selfie"]
+script = ExtResource("2")
+scene = ExtResource("s_selfie")
+weight = 0.9
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_quarrel"]
+script = ExtResource("2")
+scene = ExtResource("s_quarrel")
+weight = 1.3
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_gossip"]
+script = ExtResource("2")
+scene = ExtResource("s_gossip")
+weight = 1.2
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_texting"]
+script = ExtResource("2")
+scene = ExtResource("s_texting")
+weight = 1.2
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_sweeper"]
+script = ExtResource("2")
+scene = ExtResource("s_sweeper")
+weight = 0.8
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_shopper"]
+script = ExtResource("2")
+scene = ExtResource("s_shopper")
+weight = 0.8
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_bags"]
+script = ExtResource("2")
+scene = ExtResource("s_bags")
+weight = 1.0
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_bags_man"]
+script = ExtResource("2")
+scene = ExtResource("s_bags_man")
+weight = 1.0
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_sack"]
+script = ExtResource("2")
+scene = ExtResource("s_sack")
+weight = 1.0
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_hides"]
+script = ExtResource("2")
+scene = ExtResource("s_hides")
+weight = 1.0
+copies = 2
+from_metre = 40.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_bread"]
+script = ExtResource("2")
+scene = ExtResource("s_bread")
+weight = 1.2
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_boxes"]
+script = ExtResource("2")
+scene = ExtResource("s_boxes")
+weight = 1.4
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_crossing"]
+script = ExtResource("2")
+scene = ExtResource("s_crossing")
+weight = 1.1
+copies = 2
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_kids"]
+script = ExtResource("2")
+scene = ExtResource("s_kids")
+weight = 1.2
+copies = 2
+from_metre = 60.0
+alone = true
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_tour"]
+script = ExtResource("2")
+scene = ExtResource("s_tour")
+weight = 4.0
+copies = 1
+from_metre = 30.0
+alone = true
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = true
+
+[sub_resource type="Resource" id="e_crowd"]
+script = ExtResource("2")
+scene = ExtResource("s_crowd")
+weight = 1.0
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = false
+from_door = true
+from_house = false
+
+[sub_resource type="Resource" id="e_ball"]
+script = ExtResource("2")
+scene = ExtResource("s_ball")
+weight = 0.8
+copies = 1
+from_metre = 60.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_litter"]
+script = ExtResource("2")
+scene = ExtResource("s_litter")
+weight = 1.0
+copies = 2
+from_metre = 0.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_crates"]
+script = ExtResource("2")
+scene = ExtResource("s_crates")
+weight = 1.0
+copies = 2
+from_metre = 0.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_terrace"]
+script = ExtResource("2")
+scene = ExtResource("s_terrace")
+weight = 0.8
+copies = 1
+from_metre = 0.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_overflow"]
+script = ExtResource("2")
+scene = ExtResource("s_overflow")
+weight = 0.8
+copies = 1
+from_metre = 0.0
+alone = false
+passable = false
+outer_lanes_only = true
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_rug_a"]
+script = ExtResource("2")
+scene = ExtResource("s_rug_a")
+weight = 1.0
+copies = 1
+from_metre = 0.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_rug_b"]
+script = ExtResource("2")
+scene = ExtResource("s_rug_b")
+weight = 1.0
+copies = 1
+from_metre = 0.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_rug_c"]
+script = ExtResource("2")
+scene = ExtResource("s_rug_c")
+weight = 1.0
+copies = 1
+from_metre = 0.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_rubble"]
+script = ExtResource("2")
+scene = ExtResource("s_rubble")
+weight = 1.0
+copies = 2
+from_metre = 80.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_moped"]
+script = ExtResource("2")
+scene = ExtResource("s_moped")
+weight = 1.5
+copies = 2
+from_metre = 90.0
+alone = true
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_moped_red"]
+script = ExtResource("2")
+scene = ExtResource("s_moped_red")
+weight = 1.2
+copies = 1
+from_metre = 240.0
+alone = true
+passable = false
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[sub_resource type="Resource" id="e_polite"]
+script = ExtResource("2")
+scene = ExtResource("s_polite")
+weight = 1.0
+copies = 2
+from_metre = 0.0
+alone = false
+passable = true
+outer_lanes_only = false
+from_door = false
+from_house = false
+
+[resource]
+script = ExtResource("1")
+encounters = Array[ExtResource("2")]([SubResource("e_donkey"), SubResource("e_donkey_stops"), SubResource("e_cart_sacks"), SubResource("e_cart_bales"), SubResource("e_cart_bottles"), SubResource("e_rug_seller"), SubResource("e_guerrab"), SubResource("e_photo"), SubResource("e_selfie"), SubResource("e_quarrel"), SubResource("e_gossip"), SubResource("e_texting"), SubResource("e_sweeper"), SubResource("e_shopper"), SubResource("e_bags"), SubResource("e_bags_man"), SubResource("e_sack"), SubResource("e_hides"), SubResource("e_bread"), SubResource("e_boxes"), SubResource("e_crossing"), SubResource("e_kids"), SubResource("e_tour"), SubResource("e_crowd"), SubResource("e_ball"), SubResource("e_litter"), SubResource("e_crates"), SubResource("e_terrace"), SubResource("e_overflow"), SubResource("e_rug_a"), SubResource("e_rug_b"), SubResource("e_rug_c"), SubResource("e_rubble"), SubResource("e_moped"), SubResource("e_moped_red"), SubResource("e_polite")])
+passers = Array[PackedScene]([ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p3"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6"), ExtResource("p7"), ExtResource("p8"), ExtResource("p9"), ExtResource("p10"), ExtResource("p11"), ExtResource("p12"), ExtResource("p13"), ExtResource("p14"), ExtResource("p15"), ExtResource("p16"), ExtResource("p17"), ExtResource("p18"), ExtResource("p19"), ExtResource("p20")])
+coin_scenes = Array[PackedScene]([ExtResource("coin1"), ExtResource("coin5"), ExtResource("coin10")])
+coin_worths = PackedInt32Array(1, 5, 10)
+babouche_scene = ExtResource("lost")
+quiet_seconds = 5.0
+gap_seconds_start = 1.25
+gap_seconds_worst = 0.92
+smallest_gap = 7.5
+worst_after = 700.0
+tight_start = 0.35
+tight_worst = 0.8
+passable_chance = 0.5
+seen_from = 62.0
+stop_clearance = 7.0
+after_bend = 2.5
+half_width = 2.4
+warning_seconds = 1.2
+passer_gap = 2.6
+passer_x = 2.08
+passer_view = 48.0
+passer_copies = 2
+coin_reach = 0.75

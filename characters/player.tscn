@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/player.gd" id="1"]
+[ext_resource type="PackedScene" path="res://props/babouche/babouche_worn.glb" id="2"]
+[ext_resource type="PackedScene" path="res://characters/people/simo.glb" id="3"]
+
+[ext_resource type="PackedScene" path="res://characters/people/simo_jabador.glb" id="4"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+vertex_color_use_as_albedo = true
+cull_mode = 2
+roughness = 0.6
+
+[sub_resource type="QuadMesh" id="scrap"]
+material = SubResource("paper")
+size = Vector2(0.06, 0.036)
+
+[sub_resource type="Gradient" id="party"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.95, 0.72, 0.22, 1, 0.78, 0.12, 0.1, 1, 0.06, 0.45, 0.3, 1, 0.96, 0.92, 0.82, 1)
+
+[sub_resource type="GradientTexture1D" id="party_tex"]
+gradient = SubResource("party")
+
+[sub_resource type="ParticleProcessMaterial" id="shower"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(1.8, 0.1, 1.6)
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+angular_velocity_min = -260.0
+angular_velocity_max = 260.0
+angle_min = 0.0
+angle_max = 360.0
+gravity = Vector3(0, -1.1, 0)
+damping_min = 0.4
+damping_max = 0.8
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+color_initial_ramp = SubResource("party_tex")
+
+[sub_resource type="Gradient" id="soft"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="puff"]
+gradient = SubResource("soft")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="dust_mat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.78, 0.7, 0.58, 1)
+albedo_texture = SubResource("puff")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="dust_quad"]
+material = SubResource("dust_mat")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.3, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="fade_tex"]
+gradient = SubResource("fade")
+
+[sub_resource type="Curve" id="grow"]
+_data = [Vector2(0, 0.35), 0.0, 1.4, 0, 0, Vector2(1, 1), 0.4, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="grow_tex"]
+curve = SubResource("grow")
+
+[sub_resource type="ParticleProcessMaterial" id="dust"]
+emission_shape = 3
+emission_box_extents = Vector3(0.45, 0.03, 0.15)
+direction = Vector3(0, 0.25, 1)
+spread = 28.0
+initial_velocity_min = 2.5
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0.6, 0)
+scale_min = 0.7
+scale_max = 1.6
+scale_curve = SubResource("grow_tex")
+color_ramp = SubResource("fade_tex")
+
+[node name="Player" type="Node3D"]
+script = ExtResource("1")
+slipper = ExtResource("2")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Model" parent="Body" instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Prize" parent="Body" instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+visible = false
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.1)
+emitting = false
+amount = 48
+lifetime = 0.55
+local_coords = true
+cast_shadow = 0
+process_material = SubResource("dust")
+draw_pass_1 = SubResource("dust_quad")
+
+[node name="Confetti" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 3.1, 0.2)
+emitting = false
+amount = 220
+lifetime = 4.0
+cast_shadow = 0
+process_material = SubResource("shower")
+draw_pass_1 = SubResource("scrap")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]

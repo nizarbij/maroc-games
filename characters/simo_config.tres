@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CharacterConfig" format=3]
+
+[ext_resource type="Script" path="res://data/character_config.gd" id="1"]
+
+[ext_resource type="Material" path="res://props/materials/babouche_black.tres" id="black"]
+
+[resource]
+script = ExtResource("1")
+lane_change_duration = 0.18
+lane_ease_power = 2.0
+lean_degrees = 14.0
+lean_response = 25.0
+jump_height = 1.6
+jump_air_time = 0.65
+slam_speed = 25.0
+slide_duration = 0.7
+slide_height_ratio = 0.5
+body_half_length = 0.3
+side_margin = 0.12
+bump_back_distance = 2.4
+bump_back_time = 0.32
+bump_recover_time = 1.1
+body_height = 1.7
+pose_blend = 0.1
+stride_length = 4.2
+stride_length_fast = 6.6
+fast_speed = 18.0
+shoe_scale = 1.15
+shoe_forward = 0.07
+prize_leather = ExtResource("black")
