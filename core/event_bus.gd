@@ -14,7 +14,6 @@ signal pause_requested
 # Run status, for UI and later systems.
 signal run_state_changed(state: RunController.State)
 signal run_progressed(distance: float, speed: float)
-signal pause_changed(paused: bool)
 signal active_chunks_changed(count: int)
 
 # The Special button: babouches on foot, horn and headlights in the taxi.

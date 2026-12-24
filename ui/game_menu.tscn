@@ -1,0 +1,1189 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/game_menu.gd" id="1"]
+[ext_resource type="Resource" path="res://ui/menu_words.tres" id="words"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="theme"]
+[ext_resource type="FontFile" path="res://ui/fonts/Cairo.ttf" id="cairo"]
+[ext_resource type="Texture2D" path="res://ui/art/knob.svg" id="knob"]
+[ext_resource type="Texture2D" path="res://ui/art/game_medina.jpg" id="pic0"]
+[ext_resource type="Texture2D" path="res://ui/art/game_rooftop.jpg" id="pic1"]
+[ext_resource type="Texture2D" path="res://ui/art/game_massa.jpg" id="pic2"]
+[ext_resource type="Texture2D" path="res://ui/art/game_jemaa.jpg" id="pic3"]
+[ext_resource type="Texture2D" path="res://ui/art/game_derb.jpg" id="pic4"]
+[ext_resource type="Texture2D" path="res://ui/art/game_hanout.jpg" id="pic5"]
+
+[sub_resource type="StyleBoxFlat" id="round"]
+bg_color = Color(0.62, 0.12, 0.08, 1)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="red"]
+bg_color = Color(0.72, 0.13, 0.09, 0.82)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="green"]
+bg_color = Color(0.05, 0.42, 0.27, 0.82)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="gold"]
+bg_color = Color(0.62, 0.40, 0.08, 0.85)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="stick"]
+bg_color = Color(0.08, 0.05, 0.04, 0.35)
+border_color = Color(1, 0.96, 0.87, 0.55)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="knob"]
+bg_color = Color(1, 0.96, 0.87, 0.65)
+border_color = Color(1, 0.96, 0.87, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="home"]
+bg_color = Color(0.72, 0.10, 0.09, 0.92)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="away"]
+bg_color = Color(0.93, 0.93, 0.88, 0.94)
+border_color = Color(0.05, 0.42, 0.27, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="goals"]
+bg_color = Color(0.10, 0.06, 0.05, 0.92)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="cap"]
+bg_color = Color(0.97, 0.95, 0.90, 1)
+border_color = Color(0.55, 0.50, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="keys"]
+bg_color = Color(0.08, 0.05, 0.04, 0.55)
+border_color = Color(0.9, 0.67, 0.28, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="way"]
+bg_color = Color(0.05, 0.42, 0.27, 0.92)
+border_color = Color(0.55, 1, 0.6, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="rail"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+bg_color = Color(0.05, 0.03, 0.03, 1)
+border_color = Color(0.9, 0.67, 0.28, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="railon"]
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+bg_color = Color(0.72, 0.13, 0.09, 1)
+border_color = Color(0.9, 0.67, 0.28, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(0.10, 0.06, 0.05, 0.96)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(1, 0.92, 0.6, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="game"]
+bg_color = Color(0.16, 0.10, 0.08, 1)
+border_color = Color(0.9, 0.67, 0.28, 0.7)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="gameon"]
+bg_color = Color(0.30, 0.18, 0.10, 1)
+border_color = Color(1, 0.92, 0.6, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[node name="GameMenu" type="CanvasLayer"]
+layer = 20
+process_mode = 3
+script = ExtResource("1")
+words = ExtResource("words")
+
+[node name="OpenButton" type="Button" parent="."]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+focus_mode = 0
+text_direction = 2
+theme = ExtResource("theme")
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 20
+offset_top = 86
+offset_right = 190
+offset_bottom = 140
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Shade" type="ColorRect" parent="Panel"]
+color = Color(0.03, 0.02, 0.02, 0.72)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Panel"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("card")
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430
+offset_top = -335
+offset_right = 430
+offset_bottom = 335
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lines" type="VBoxContainer" parent="Panel/Card"]
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Panel/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 58
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 14
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
+
+[node name="MainPage" type="VBoxContainer" parent="Panel/Card/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="ResumeButton" type="Button" parent="Panel/Card/Lines/MainPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(460, 66)
+
+[node name="ManualButton" type="Button" parent="Panel/Card/Lines/MainPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(460, 66)
+
+[node name="LevelButton" type="Button" parent="Panel/Card/Lines/MainPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(460, 66)
+
+[node name="SoundButton" type="Button" parent="Panel/Card/Lines/MainPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(460, 66)
+
+[node name="GamesButton" type="Button" parent="Panel/Card/Lines/MainPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(460, 66)
+
+[node name="RestartButton" type="Button" parent="Panel/Card/Lines/MainPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(460, 66)
+
+[node name="QuitButton" type="Button" parent="Panel/Card/Lines/MainPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 31
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(460, 66)
+
+[node name="ManualPage" type="VBoxContainer" parent="Panel/Card/Lines"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Which" type="HBoxContainer" parent="Panel/Card/Lines/ManualPage"]
+layout_mode = 2
+layout_direction = 2
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="PreviousButton" type="Button" parent="Panel/Card/Lines/ManualPage/Which"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(64, 60)
+text = "<"
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("round")
+theme_override_styles/hover = SubResource("round")
+theme_override_styles/pressed = SubResource("round")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="ManualName" type="Label" parent="Panel/Card/Lines/ManualPage/Which"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 40
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 10
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="Panel/Card/Lines/ManualPage/Which"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(64, 60)
+text = ">"
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("round")
+theme_override_styles/hover = SubResource("round")
+theme_override_styles/pressed = SubResource("round")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="ManualRules" type="Label" parent="Panel/Card/Lines/ManualPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(780, 0)
+autowrap_mode = 2
+
+[node name="Rows" type="GridContainer" parent="Panel/Card/Lines/ManualPage"]
+columns = 2
+layout_mode = 2
+size_flags_horizontal = 4
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 26
+theme_override_constants/v_separation = 8
+
+[node name="Row0" type="HBoxContainer" parent="Panel/Card/Lines/ManualPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="Panel/Card/Lines/ManualPage/Rows/Row0"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(130, 38)
+
+[node name="Text" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row0/Cap"]
+theme_override_font_sizes/font_size = 19
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="Word" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row0"]
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+vertical_alignment = 1
+
+[node name="Row1" type="HBoxContainer" parent="Panel/Card/Lines/ManualPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="Panel/Card/Lines/ManualPage/Rows/Row1"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(130, 38)
+
+[node name="Text" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row1/Cap"]
+theme_override_font_sizes/font_size = 19
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="Word" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row1"]
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+vertical_alignment = 1
+
+[node name="Row2" type="HBoxContainer" parent="Panel/Card/Lines/ManualPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="Panel/Card/Lines/ManualPage/Rows/Row2"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(130, 38)
+
+[node name="Text" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row2/Cap"]
+theme_override_font_sizes/font_size = 19
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="Word" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row2"]
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+vertical_alignment = 1
+
+[node name="Row3" type="HBoxContainer" parent="Panel/Card/Lines/ManualPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="Panel/Card/Lines/ManualPage/Rows/Row3"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(130, 38)
+
+[node name="Text" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row3/Cap"]
+theme_override_font_sizes/font_size = 19
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="Word" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row3"]
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+vertical_alignment = 1
+
+[node name="Row4" type="HBoxContainer" parent="Panel/Card/Lines/ManualPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="Panel/Card/Lines/ManualPage/Rows/Row4"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(130, 38)
+
+[node name="Text" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row4/Cap"]
+theme_override_font_sizes/font_size = 19
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="Word" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row4"]
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+vertical_alignment = 1
+
+[node name="Row5" type="HBoxContainer" parent="Panel/Card/Lines/ManualPage/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="Panel/Card/Lines/ManualPage/Rows/Row5"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(130, 38)
+
+[node name="Text" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row5/Cap"]
+theme_override_font_sizes/font_size = 19
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="Word" type="Label" parent="Panel/Card/Lines/ManualPage/Rows/Row5"]
+theme_override_font_sizes/font_size = 23
+text = ""
+horizontal_alignment = 0
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+vertical_alignment = 1
+
+[node name="LevelPage" type="VBoxContainer" parent="Panel/Card/Lines"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="EasyButton" type="Button" parent="Panel/Card/Lines/LevelPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 40
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 84)
+
+[node name="NormalButton" type="Button" parent="Panel/Card/Lines/LevelPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 40
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 84)
+
+[node name="HardButton" type="Button" parent="Panel/Card/Lines/LevelPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 40
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 84)
+
+[node name="LevelNote" type="Label" parent="Panel/Card/Lines/LevelPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="LevelRestarts" type="Label" parent="Panel/Card/Lines/LevelPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="SoundPage" type="VBoxContainer" parent="Panel/Card/Lines"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="MusicWord" type="Label" parent="Panel/Card/Lines/SoundPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 34
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 8
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="Panel/Card/Lines/SoundPage"]
+layout_mode = 2
+layout_direction = 2
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="MusicSlider" type="HSlider" parent="Panel/Card/Lines/SoundPage/MusicRow"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+size_flags_vertical = 4
+focus_mode = 2
+custom_minimum_size = Vector2(520, 56)
+max_value = 1.0
+step = 0.05
+theme_override_icons/grabber = ExtResource("knob")
+theme_override_icons/grabber_highlight = ExtResource("knob")
+theme_override_styles/slider = SubResource("rail")
+theme_override_styles/grabber_area = SubResource("railon")
+theme_override_styles/grabber_area_highlight = SubResource("railon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="MusicShare" type="Label" parent="Panel/Card/Lines/SoundPage/MusicRow"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="CrowdWord" type="Label" parent="Panel/Card/Lines/SoundPage"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 34
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 8
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="CrowdRow" type="HBoxContainer" parent="Panel/Card/Lines/SoundPage"]
+layout_mode = 2
+layout_direction = 2
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 22
+
+[node name="CrowdSlider" type="HSlider" parent="Panel/Card/Lines/SoundPage/CrowdRow"]
+unique_name_in_owner = true
+layout_mode = 2
+layout_direction = 2
+size_flags_vertical = 4
+focus_mode = 2
+custom_minimum_size = Vector2(520, 56)
+max_value = 1.0
+step = 0.05
+theme_override_icons/grabber = ExtResource("knob")
+theme_override_icons/grabber_highlight = ExtResource("knob")
+theme_override_styles/slider = SubResource("rail")
+theme_override_styles/grabber_area = SubResource("railon")
+theme_override_styles/grabber_area_highlight = SubResource("railon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="CrowdShare" type="Label" parent="Panel/Card/Lines/SoundPage/CrowdRow"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+layout_mode = 2
+custom_minimum_size = Vector2(100, 0)
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="GamesPage" type="GridContainer" parent="Panel/Card/Lines"]
+unique_name_in_owner = true
+visible = false
+columns = 3
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+
+[node name="Game0" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 196)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game0"]
+texture = ExtResource("pic0")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 144
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game0"]
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -50
+offset_right = -4
+offset_bottom = -4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game1" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 196)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game1"]
+texture = ExtResource("pic1")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 144
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game1"]
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -50
+offset_right = -4
+offset_bottom = -4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game2" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 196)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game2"]
+texture = ExtResource("pic2")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 144
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game2"]
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -50
+offset_right = -4
+offset_bottom = -4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game3" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 196)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game3"]
+texture = ExtResource("pic3")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 144
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game3"]
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -50
+offset_right = -4
+offset_bottom = -4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game4" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 196)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game4"]
+texture = ExtResource("pic4")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 144
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game4"]
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -50
+offset_right = -4
+offset_bottom = -4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game5" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 196)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game5"]
+texture = ExtResource("pic5")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 144
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game5"]
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -50
+offset_right = -4
+offset_bottom = -4
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="Panel/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 28
+text = ""
+focus_mode = 2
+text_direction = 2
+theme_override_styles/focus = SubResource("focus")
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(280, 62)
+
+[node name="Curtain" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+color = Color(0.06, 0.045, 0.035, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0

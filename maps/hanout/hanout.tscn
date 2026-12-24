@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/song_box.tscn" id="radio"]
+[ext_resource type="Script" path="res://core/shop_controller.gd" id="c"]
+[ext_resource type="Resource" path="res://maps/hanout/shop_config.tres" id="cfg"]
+[ext_resource type="AnimationLibrary" path="res://characters/clips/grocer.res" id="clips"]
+[ext_resource type="PackedScene" path="res://maps/hanout/models/hanout.glb" id="room"]
+[ext_resource type="PackedScene" path="res://maps/hanout/models/products.glb" id="goods"]
+[ext_resource type="PackedScene" path="res://characters/people/grocer.glb" id="grocer"]
+[ext_resource type="Environment" path="res://maps/hanout/hanout_environment.tres" id="env"]
+[ext_resource type="PackedScene" path="res://ui/shop_hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://core/grocery_bag.gd" id="bag"]
+[ext_resource type="Script" path="res://core/picture_quality.gd" id="pq"]
+[ext_resource type="Resource" path="res://data/quality_default.tres" id="pqc"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="dbg"]
+[ext_resource type="AudioStream" path="res://audio/casa_street.ogg" id="amb"]
+
+[node name="Hanout" type="Node3D"]
+script = ExtResource("c")
+config = ExtResource("cfg")
+home = "res://maps/derb/home.tscn"
+games = "res://maps/medina/look_test.tscn"
+clips = ExtResource("clips")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.72, 0.38, 0)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 0.85
+shadow_enabled = true
+shadow_blur = 1.6
+directional_shadow_mode = 0
+directional_shadow_max_distance = 7.0
+
+[node name="Tube" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.55, -1.15)
+light_color = Color(1, 0.88, 0.70, 1)
+light_energy = 0.8
+omni_range = 3.2
+
+[node name="Room" parent="." instance=ExtResource("room")]
+
+[node name="Goods" parent="." instance=ExtResource("goods")]
+
+[node name="Bag" type="Node3D" parent="."]
+script = ExtResource("bag")
+
+[node name="Grocer" parent="." instance=ExtResource("grocer")]
+position = Vector3(0.06, 0, -1.22)
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 1.76, 1.8)
+current = true
+near = 0.05
+far = 30.0
+
+[node name="StreetSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("amb")
+bus = &"Ambience"
+
+[node name="ShopHud" parent="." instance=ExtResource("hud")]
+
+[node name="PictureQuality" type="Node" parent="." node_paths=PackedStringArray("sun", "world")]
+script = ExtResource("pq")
+config = ExtResource("pqc")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("dbg")]
+
+[node name="SongBox" parent="." instance=ExtResource("radio")]

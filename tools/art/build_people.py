@@ -52,6 +52,8 @@ PEOPLE = {
     "simo_floor": dict(age=0.42, muscle=0.6, weight=0.42, height=0.58, skin="young_caucasian_male", tone=(0.93, 0.86, 0.78), hair=None, clothes={}, face="Male_Adult_08", jabador=((0.012, 0.012, 0.014), (0.80, 0.64, 0.36), 0.0), clips="player", cards=True, floor=True),
     "hamza_floor": dict(avatar="Male_Adult_17", tone=(1, 0.97, 0.93), clips="player", cards=True, floor=True),
     "yassine_floor": dict(avatar="Male_Child_02", tone=(1.35, 1.2, 1.08), dye=[], size=1.0, clips="player", cards=True, floor=True),
+    # The grocer: blue T-shirt, grey hair, behind his counter.
+    "grocer": dict(avatar="Male_Adult_06", face="Male_Adult_03", tone=(0.86, 0.80, 0.70), dye=[(0.985, 0.045, (0.36, 0.56, 0.68), 0.55)], clips="player"),
     # The other player of the second round.
     "hamza": dict(avatar="Male_Adult_17", tone=(1, 0.97, 0.93), clips="player", tops=True),
     # The third round: two in the red shirt, two in the white one.
@@ -72,6 +74,10 @@ PEOPLE = {
     "lady_a": dict(avatar="Female_Adult_06", tone=(0.96, 0.92, 0.86), dye=[(0.13, 0.09, (0.42, 0.12, 0.24), 0.18)], props=["basket"], clips="walk"),
     "lady_b": dict(avatar="Female_Adult_06", tone=(0.96, 0.92, 0.86), clips=[("18_08", 7.0)]),
     "lady_c": dict(avatar="Female_Adult_10", tone=(1, 1, 1), clips="walk"),
+    # Not every Moroccan wears a djellaba or a scarf: these women dress as most do in town.
+    "woman_a": dict(avatar="Female_Adult_14", tone=(0.93, 0.84, 0.75), clips=[("18_08", 7.0)]),
+    "woman_b": dict(avatar="Female_Adult_05", tone=(0.92, 0.82, 0.72), dye=[(0.97, 0.07, (0.08, 0.34, 0.38), 0.08)], clips="clap"),
+    "woman_c": dict(avatar="Female_Adult_08", tone=(0.92, 0.82, 0.72), clips="walk"),
     "walker": dict(avatar="Male_Adult_07", tone=(1, 1, 1), clips=[("18_08", 7.0)]),
     # Back from the market, with full bags.
     "shopper_a": dict(avatar="Female_Adult_06", tone=(0.93, 0.86, 0.78), dye=[(0.13, 0.09, (0.10, 0.34, 0.36), 0.18), (None, 0, (0.80, 0.50, 0.46), 0, True)], props=["bag_right_plaid", "bag_left_blue"], clips="bags"),

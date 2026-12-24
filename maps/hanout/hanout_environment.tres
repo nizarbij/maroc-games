@@ -1,0 +1,24 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Texture2D" path="res://maps/shared/sky_day.hdr" id="1"]
+
+[sub_resource type="PanoramaSkyMaterial" id="sky_mat"]
+panorama = ExtResource("1")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+radiance_size = 2
+
+[resource]
+background_mode = 1
+background_color = Color(0.05, 0.04, 0.03, 1)
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.94, 0.85, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.35
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.1

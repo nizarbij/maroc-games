@@ -7,7 +7,6 @@ signal play_pressed(each: int)
 signal again_pressed
 signal back_pressed
 signal next_pressed
-signal pause_pressed
 signal shoot_down
 signal shoot_up
 signal pass_pressed
@@ -45,7 +44,6 @@ var _shoot_from: Vector2 = Vector2.ZERO
 @onready var _toast: Label = %Toast
 @onready var _end: Control = %EndScreen
 @onready var _end_title: Label = %EndTitle
-@onready var _pause: Label = %PauseLabel
 @onready var _curtain: ColorRect = %Curtain
 @onready var _shoot: Control = %ShootPad
 @onready var _pass: Control = %PassPad
@@ -75,7 +73,6 @@ func _ready() -> void:
 	(%HelpPass as Label).text = words.massa_help_pass
 	(%HelpTrick as Label).text = words.massa_help_trick
 	(%HelpPause as Label).text = words.help_pause
-	_pause.text = words.pause
 	(%KeyMove as Label).text = words.massa_help_move
 	(%KeyShoot as Label).text = words.massa_shoot
 	(%KeyPass as Label).text = words.massa_help_pass
@@ -88,7 +85,7 @@ func _ready() -> void:
 	(%AgainButton as Button).pressed.connect(again_pressed.emit)
 	(%HomeButton as Button).pressed.connect(back_pressed.emit)
 	(%BackButton as Button).pressed.connect(back_pressed.emit)
-	(%PauseButton as Button).pressed.connect(pause_pressed.emit)
+	(%PauseButton as Button).pressed.connect(Menu.toggle)
 	_title.visible = true
 	_panel.visible = false
 	_end.visible = false
@@ -248,10 +245,6 @@ func show_charge(shown: bool, at: Vector2, charge: float, too_much: float, most:
 	if shown:
 		_gauge.global_position = at - Vector2(_gauge.size.x * 0.5, _gauge.size.y)
 		_gauge.show_charge(charge, too_much, most, power_color(power))
-
-
-func show_pause(paused: bool) -> void:
-	_pause.visible = paused
 
 
 ## Black before another place is shown.

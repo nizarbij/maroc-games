@@ -37,7 +37,6 @@ extends Resource
 @export var massa_help_pass: String
 @export var massa_help_trick: String
 @export var help_pause: String
-@export var pause: String
 @export var again: String
 @export var top_back: String
 @export var round_four: String

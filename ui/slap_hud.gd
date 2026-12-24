@@ -11,7 +11,8 @@ signal gesture_pressed
 signal stop_pressed
 signal again_pressed
 signal back_pressed
-signal pause_pressed
+## To the grocer's, with the money.
+signal shop_pressed
 
 const LOSS_COLOR: Color = Color(1.0, 0.42, 0.32)
 const GOLD_COLOR: Color = Color(1.0, 0.84, 0.4)
@@ -33,7 +34,6 @@ var _shown: Array[int] = [0, 0, 0]
 @onready var _gauge: SlapGauge = %Gauge
 @onready var _end: Control = %EndScreen
 @onready var _end_title: Label = %EndTitle
-@onready var _pause: Label = %PauseLabel
 @onready var _curtain: ColorRect = %Curtain
 @onready var _points: Array[Label] = [%Points0, %Points1, %Points2]
 @onready var _plates: Array[Control] = [%Plate0, %Plate1, %Plate2]
@@ -49,6 +49,7 @@ func _ready() -> void:
 	(%HomeButton as Button).text = words.top_back
 	(%BackButton as Button).text = words.top_back
 	(%AgainButton as Button).text = words.again
+	(%NextButton as Button).text = words.round_shop
 	(%LessButton as Button).text = "−"
 	(%MoreButton as Button).text = "+"
 	(%HitWord as Label).text = words.slap_hit
@@ -58,10 +59,11 @@ func _ready() -> void:
 		(get_node("%" + help) as Label).text = words.slap_help_move
 	for help: String in ["HelpHit", "KeyHit"]:
 		(get_node("%" + help) as Label).text = words.slap_help_hit
+	for help: String in ["HelpEffect", "KeyEffect"]:
+		(get_node("%" + help) as Label).text = words.slap_help_effect
 	for help: String in ["HelpChange", "KeyChange"]:
 		(get_node("%" + help) as Label).text = words.slap_help_change
 	(%HelpPause as Label).text = words.help_pause
-	_pause.text = words.pause
 	(%StartButton as Button).pressed.connect(play_pressed.emit)
 	(%LayButton as Button).pressed.connect(lay_pressed.emit)
 	(%StopButton as Button).pressed.connect(stop_pressed.emit)
@@ -69,9 +71,10 @@ func _ready() -> void:
 	(%LessButton as Button).pressed.connect(more_pressed.emit.bind(-1))
 	(%GestureButton as Button).pressed.connect(gesture_pressed.emit)
 	(%AgainButton as Button).pressed.connect(again_pressed.emit)
+	(%NextButton as Button).pressed.connect(shop_pressed.emit)
 	(%HomeButton as Button).pressed.connect(back_pressed.emit)
 	(%BackButton as Button).pressed.connect(back_pressed.emit)
-	(%PauseButton as Button).pressed.connect(pause_pressed.emit)
+	(%PauseButton as Button).pressed.connect(Menu.toggle)
 	# A telephone has no keys. Many laptops have a touch screen too: they still show them.
 	(%Keys as Control).visible = not OS.has_feature("mobile")
 	_title.visible = true
@@ -145,10 +148,10 @@ func show_gesture(hollow: bool) -> void:
 
 
 ## The bar beside the hand while the force is being chosen.
-func show_force(at: Vector2, force: float, good: Vector2) -> void:
+func show_force(at: Vector2, force: float, good: Vector2, works: bool) -> void:
 	_gauge.visible = true
 	_gauge.position = (at + Vector2(74.0, -_gauge.size.y * 0.5)).clamp(Vector2(20.0, 90.0), _panel.size - _gauge.size - Vector2(20.0, 20.0))
-	_gauge.show_force(force, good)
+	_gauge.show_force(force, good, works)
 
 
 func hide_force() -> void:
@@ -169,10 +172,6 @@ func show_end(title: String, reason: String, prize: int, won: bool) -> void:
 	(%EndReason as Label).text = reason
 	(%Prize as Control).visible = prize > 0
 	(%PrizeNumber as Label).text = "+%d" % prize
-
-
-func show_pause(paused: bool) -> void:
-	_pause.visible = paused
 
 
 ## Black before another place is shown.

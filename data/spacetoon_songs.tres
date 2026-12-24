@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SongList" format=3]
+
+[ext_resource type="Script" path="res://data/song_list.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+titles = PackedStringArray("عهد الأصدقاء", "القناص", "ريمي", "بليزينغ تيم", "أبطال الكرة ج 2", "أنا وأختي", "الكابتن ماجد ج 3", "النمر المقنع", "الحديقة السرية", "باتمان", "المقاتل النبيل", "سندريلا", "دراغون بول", "سلام دانك", "دروبي مع دو ري مي", "سابق ولاحق", "هزيم الرعد", "أنا وأخي", "شوت", "توم سوير")
+files = PackedStringArray("res://audio/spacetoon/01.mp3", "res://audio/spacetoon/02.mp3", "res://audio/spacetoon/03.mp3", "res://audio/spacetoon/04.mp3", "res://audio/spacetoon/05.mp3", "res://audio/spacetoon/06.mp3", "res://audio/spacetoon/07.mp3", "res://audio/spacetoon/08.mp3", "res://audio/spacetoon/09.mp3", "res://audio/spacetoon/10.mp3", "res://audio/spacetoon/11.mp3", "res://audio/spacetoon/12.mp3", "res://audio/spacetoon/13.mp3", "res://audio/spacetoon/14.mp3", "res://audio/spacetoon/15.mp3", "res://audio/spacetoon/16.mp3", "res://audio/spacetoon/17.mp3", "res://audio/spacetoon/18.mp3", "res://audio/spacetoon/19.mp3", "res://audio/spacetoon/20.mp3")
+gains = PackedFloat32Array(-1.6, -0.5, 2.1, -0.7, -1.1, -1.6, 4.4, 6.9, 0.0, 0.4, 0.6, 0.4, -0.7, -0.4, -2.5, -0.3, -1.9, -0.6, 0.2, -0.8)

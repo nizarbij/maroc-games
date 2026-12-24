@@ -661,6 +661,25 @@ text = ""
 focus_mode = 0
 text_direction = 2
 
+[node name="ShopTitle" type="Button" parent="TitleScreen"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -430.0
+offset_top = -404.0
+offset_right = -30.0
+offset_bottom = -340.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = ""
+focus_mode = 0
+text_direction = 2
+
 [node name="WalletBox" parent="TitleScreen" instance=ExtResource("wallet")]
 
 [node name="Help" type="HBoxContainer" parent="TitleScreen"]
@@ -923,28 +942,6 @@ theme_override_font_sizes/font_size = 46
 text = ""
 focus_mode = 0
 text_direction = 2
-
-[node name="PauseLabel" type="Label" parent="."]
-unique_name_in_owner = true
-anchors_preset = -1
-anchor_left = 0
-anchor_top = 0.5
-anchor_right = 1
-anchor_bottom = 0.5
-offset_left = 0.0
-offset_top = -70.0
-offset_right = 0.0
-offset_bottom = 70.0
-grow_horizontal = 2
-grow_vertical = 2
-visible = false
-text_direction = 2
-theme = ExtResource("theme")
-theme_override_font_sizes/font_size = 92
-text = ""
-horizontal_alignment = 1
-theme_override_constants/outline_size = 24
-mouse_filter = 2
 
 [node name="PauseButton" type="Button" parent="RunPanel"]
 unique_name_in_owner = true

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
 [ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
 [ext_resource type="PackedScene" path="res://characters/people/elder.glb" id="m0"]
-[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_b.glb" id="m1"]
 
 [node name="Gossip" type="Node3D"]
 script = ExtResource("1")
@@ -42,8 +42,8 @@ delay = 0.0
 clip = &"act"
 rest_time = 0.0
 walk_clip = &"walk"
-walk_stride = 1.2
-run_stride = 3.38
+walk_stride = 1.35
+run_stride = 3.81
 
 [node name="Model1" parent="Part2" instance=ExtResource("m1")]
 transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

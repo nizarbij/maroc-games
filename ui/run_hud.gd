@@ -26,6 +26,8 @@ const REASON_AFTER: float = 1.3
 @export_file("*.tscn") var third_round: String
 @export_file("*.tscn") var fourth_round: String
 @export_file("*.tscn") var fifth_round: String
+## Where the money is spent.
+@export_file("*.tscn") var shop: String
 @export_range(0.1, 2.0, 0.1) var leave_seconds: float = 0.3
 
 var _distance: float = 0.0
@@ -49,7 +51,6 @@ var _opening: Tween
 @onready var _intro: Label = %Intro
 @onready var _floating: Array[Node] = %Floating.get_children()
 @onready var _run_panel: Control = %RunPanel
-@onready var _pause_label: Label = %PauseLabel
 @onready var _pause_button: Button = %PauseButton
 @onready var _special_label: Label = %SpecialLabel
 @onready var _babouche_box: Control = %BaboucheBox
@@ -80,12 +81,12 @@ var _opening: Tween
 @onready var _third_title_button: Button = %RoundThreeTitle
 @onready var _fourth_title_button: Button = %RoundFourTitle
 @onready var _fifth_title_button: Button = %RoundFiveTitle
+@onready var _shop_title_button: Button = %ShopTitle
 
 
 func _ready() -> void:
 	EventBus.run_state_changed.connect(_on_run_state_changed)
 	EventBus.run_ended.connect(_on_run_ended)
-	EventBus.pause_changed.connect(_on_pause_changed)
 	EventBus.special_status_changed.connect(_on_special_status_changed)
 	EventBus.babouches_changed.connect(_on_babouches_changed)
 	EventBus.babouches_empty.connect(func() -> void: _tell(words.empty, LOSS_COLOR, true))
@@ -114,10 +115,11 @@ func _ready() -> void:
 	_fourth_title_button.visible = fourth_round != ""
 	_fifth_title_button.pressed.connect(_leave_for.bind(fifth_round))
 	_fifth_title_button.visible = fifth_round != ""
+	_shop_title_button.pressed.connect(_leave_for.bind(shop))
+	_shop_title_button.visible = shop != ""
 	_next_title_button.visible = next_round != ""
 	_write_words()
 	_on_run_state_changed(RunController.State.READY)
-	_on_pause_changed(false)
 	_curtain.visible = true
 	_opening = create_tween()
 	_opening.tween_interval(curtain_seconds)
@@ -135,7 +137,7 @@ func _write_words() -> void:
 	_third_title_button.text = words.round_three
 	_fourth_title_button.text = words.round_four
 	_fifth_title_button.text = words.round_five
-	_pause_label.text = words.pause
+	_shop_title_button.text = words.round_shop
 	(%HelpLane as Label).text = words.help_lane
 	(%HelpJump as Label).text = words.help_jump
 	(%HelpSlide as Label).text = words.help_slide
@@ -335,7 +337,3 @@ func _on_warned(lane_x: float, line: String) -> void:
 	_warning_label.offset_left = shift
 	_warning_label.offset_right = shift
 	_warning_left = WARNING_SECONDS
-
-
-func _on_pause_changed(paused: bool) -> void:
-	_pause_label.visible = paused

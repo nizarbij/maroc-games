@@ -4,15 +4,18 @@ extends Node3D
 ## SlapMatch holds the rules. This node asks it what happens and shows it: the stickers, the
 ## three players around them, the camera. Simo is seen through his own eyes.
 
-signal slapped(at: Vector2, gesture: SlapMatch.Gesture, force: float)
+signal slapped(blow: SlapMatch.Blow)
 signal laid
 
 enum State { WAITING, CHOOSING, SHOWING, AIMING, CHARGING, THEIRS, OVER }
 
 const YOU: int = 0
+const NOT_YET: Color = Color(1.0, 0.55, 0.15, 0.9)
+const WELL: Color = Color(0.35, 1.0, 0.45, 0.95)
 
 @export var config: SlapConfig
 @export_file("*.tscn") var home: String
+@export_file("*.tscn") var shop: String
 ## Each match has its own luck. A test sets the seed.
 @export var luck: int = 0
 ## A test makes the waiting times shorter: 1 is normal.
@@ -32,6 +35,10 @@ var _spare: Array[MeshInstance3D] = []
 var _aim: Vector2 = Vector2.ZERO
 var _gesture: SlapMatch.Gesture = SlapMatch.Gesture.FLAT
 var _charged: float = 0.0
+## The sweep of the hand while the force grows.
+var _effect: Vector2 = Vector2.ZERO
+var _pressed_at: Vector2 = Vector2.ZERO
+var _arrow: MeshInstance3D
 var _stopped: bool = false
 var _time: float = 0.0
 var _over_since: float = 0.0
@@ -55,6 +62,7 @@ var _seats: Array[Transform3D] = []
 
 
 func _ready() -> void:
+	config = Settings.tuned(config) as SlapConfig
 	_words = _hud.words
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	if luck == 0:
@@ -79,8 +87,8 @@ func _ready() -> void:
 	_hud.more_pressed.connect(func(step: int) -> void: stake(_stake + step))
 	_hud.gesture_pressed.connect(change_gesture)
 	_hud.stop_pressed.connect(stop)
-	_hud.back_pressed.connect(_go_home)
-	_hud.pause_pressed.connect(_toggle_pause)
+	_hud.back_pressed.connect(_go_to.bind(home))
+	_hud.shop_pressed.connect(_go_to.bind(shop))
 	(_street.stream as AudioStreamOggVorbis).loop = true
 	_street.volume_db = config.street_db
 	_street.play()
@@ -92,6 +100,7 @@ func _ready() -> void:
 	_view_from = config.title_from
 	_view_at = config.title_at
 	_mark.visible = false
+	_make_arrow()
 	_show_waiting()
 	_place_camera(1.0)
 
@@ -233,14 +242,15 @@ func _your_turn() -> void:
 	aim(_aim)
 	_hud.show_gesture(_gesture == SlapMatch.Gesture.HOLLOW)
 	_mark.visible = true
-	var hit: Array = await slapped
+	var hit: SlapMatch.Blow = await slapped
 	state = State.SHOWING
 	_hud.hide_force()
 	_mark.visible = false
+	_arrow.visible = false
 	_light_up(false)
 	if _stopped:
 		return
-	await _show_slap(YOU, hit[0], hit[1], hit[2])
+	await _show_slap(YOU, hit)
 
 
 func _their_turn(who: int) -> void:
@@ -248,8 +258,7 @@ func _their_turn(who: int) -> void:
 	await _wait(lerpf(config.thinks_least, config.thinks_most, randf()))
 	if _stopped:
 		return
-	var way: Vector4 = game.choose(who)
-	await _show_slap(who, Vector2(way.x, way.y), int(way.w) as SlapMatch.Gesture, way.z)
+	await _show_slap(who, game.choose(who))
 
 
 func change_gesture() -> void:
@@ -266,7 +275,7 @@ func stop() -> void:
 	if state == State.CHOOSING:
 		laid.emit()
 	elif state == State.AIMING or state == State.CHARGING:
-		slapped.emit(Vector2.ZERO, SlapMatch.Gesture.FLAT, 0.0)
+		slapped.emit(null)
 
 
 ## The button goes down: the force grows, falls and grows again until it is let go.
@@ -274,12 +283,13 @@ func begin_charge() -> void:
 	if state == State.AIMING:
 		state = State.CHARGING
 		_charged = 0.0
+		_effect = Vector2.ZERO
 
 
 func let_go() -> void:
 	if state == State.CHARGING:
 		state = State.SHOWING
-		slapped.emit(_aim, _gesture, maxf(0.08, force()))
+		slapped.emit(SlapMatch.blow(_aim, _gesture, maxf(0.08, force()), _effect))
 
 
 func force() -> float:
@@ -287,9 +297,11 @@ func force() -> float:
 
 
 ## The hand goes up, comes down, and the stickers fly.
-func _show_slap(who: int, at: Vector2, gesture: SlapMatch.Gesture, power: float) -> void:
+func _show_slap(who: int, blow: SlapMatch.Blow) -> void:
+	var at: Vector2 = blow.at
+	var power: float = blow.force
 	var player: CardPlayer = _players[who]
-	player.set_hollow(_fingers(gesture))
+	player.set_hollow(_fingers(blow.gesture))
 	var up: float = 0.4 if who == YOU else 1.0
 	_come_near(who, at, config.raise_seconds * up)
 	var high: Transform3D = _hand_at(who, at, lerpf(config.hover, config.raised, power), -0.35)
@@ -302,13 +314,16 @@ func _show_slap(who: int, at: Vector2, gesture: SlapMatch.Gesture, power: float)
 	_dust.restart()
 	_slap_sound.play()
 	_shake = power
-	var done: Array[SlapMatch.Effect] = game.slap(at, gesture, power)
+	var done: Array[SlapMatch.Effect] = game.slap(blow)
 	var won: Array[SlapMatch.Sticker] = []
 	for effect: SlapMatch.Effect in done:
 		if effect.turns == 1:
 			won.append(effect.sticker)
 	for i: int in done.size():
-		_tumble(done[i], at, i, won.size())
+		_tumble(done[i], blow, i, won.size())
+	# The hand sweeps on.
+	var over: Transform3D = low.translated(Vector3(blow.effect.x, 0.0, blow.effect.y) * config.sweep)
+	player.move_hand(over, _bend_for(who, over, at), config.after_slap * 0.5 * pace, 0.0)
 	await _wait(config.after_slap * 0.5)
 	player.move_hand(_rest_hand(who, HandReach.RIGHT), config.lean_rest, config.raise_seconds * 1.5 * pace, 0.05)
 	_come_near(who, Vector2.INF, config.raise_seconds * 1.5)
@@ -458,14 +473,16 @@ func _fly(one: SlapMatch.Sticker, to: Transform3D, seconds: float, delay: float,
 		0.0, 1.0, maxf(0.01, seconds * pace)).set_delay(delay * pace).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
-## The wind of the hand lifts a sticker: it turns over, goes round, or only jumps. `at` is the
-## hand, `place` counts from the top of the pile, `many` fall beside it with their picture up.
-func _tumble(effect: SlapMatch.Effect, at: Vector2, place: int, many: int) -> void:
+## The wind of the hand lifts a sticker: it turns over, goes round, or only jumps. `place` counts from the top of the pile, `many` fall beside it with their picture up.
+func _tumble(effect: SlapMatch.Effect, blow: SlapMatch.Blow, place: int, many: int) -> void:
 	var one: SlapMatch.Sticker = effect.sticker
 	var body: MeshInstance3D = _body(one)
 	var from: Transform3D = body.transform
-	var away: Vector2 = Vector2(from.origin.x, from.origin.z) - at
+	var away: Vector2 = Vector2(from.origin.x, from.origin.z) - blow.at
 	away = Vector2.UP if away.length() < 0.02 else away.normalized()
+	# They fly the way of the sweep.
+	if blow.effect.length() > 0.3:
+		away = (away * 0.4 + blow.effect).normalized()
 	var to: Transform3D
 	if effect.turns == 1:
 		away = away.rotated((place - (many - 1) * 0.5) * minf(config.falls_apart, TAU * 0.8 / many))
@@ -543,6 +560,9 @@ func _physics_process(delta: float) -> void:
 			aim(_aim + way * config.hand_speed * delta)
 	if state == State.CHARGING:
 		_charged += delta
+		var sweep: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+		if sweep != Vector2.ZERO:
+			_effect = _effect.move_toward(sweep, config.sweep_speed * delta)
 	if state == State.AIMING or state == State.CHARGING:
 		_show_aim()
 
@@ -552,23 +572,54 @@ func aim(at: Vector2) -> void:
 	_aim = game.pile_place + (at - game.pile_place).limit_length(config.aim_far)
 
 
+## An arrow on the ground shows the sweep.
+func _make_arrow() -> void:
+	var points: PackedVector3Array = []
+	for p: Vector2 in [Vector2(-0.12, 0.0), Vector2(0.12, 0.0), Vector2(0.12, 0.62), Vector2(-0.12, 0.0), Vector2(0.12, 0.62), Vector2(-0.12, 0.62), Vector2(-0.30, 0.60), Vector2(0.30, 0.60), Vector2(0.0, 1.0)]:
+		points.append(Vector3(p.x, 0.0, p.y))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	var shape: ArrayMesh = ArrayMesh.new()
+	shape.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_arrow = MeshInstance3D.new()
+	_arrow.mesh = shape
+	var paint: StandardMaterial3D = (_mark.material_override as StandardMaterial3D).duplicate()
+	paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+	paint.no_depth_test = true
+	_arrow.material_override = paint
+	_arrow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_arrow.visible = false
+	add_child(_arrow)
+
+
+func _show_arrow(works: bool) -> void:
+	var long: float = _effect.length()
+	_arrow.visible = state == State.CHARGING and long > 0.12
+	if _arrow.visible:
+		_arrow.transform = Transform3D(Basis(Vector3.UP, atan2(_effect.x, _effect.y)).scaled_local(Vector3(0.11, 1.0, 0.13 * long)), Vector3(_aim.x, 0.05, _aim.y))
+		(_arrow.material_override as StandardMaterial3D).albedo_color = WELL if works else NOT_YET
+
+
 func _show_aim() -> void:
-	var good: Vector2 = game.good_force(_aim, _gesture)
-	_light_up(good.y > good.x)
+	var good: Vector2 = game.good_force(_aim, _gesture, _effect)
+	var works: bool = good.y > good.x
+	_light_up(works)
+	_show_arrow(works)
 	_mark.position = Vector3(_aim.x, 0.006, _aim.y)
 	var sure: float = clampf((good.y - good.x) * 2.6, 0.0, 1.0)
-	(_mark.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.35, 0.22, 0.85).lerp(Color(0.35, 1.0, 0.45, 0.95), sure)
+	(_mark.material_override as StandardMaterial3D).albedo_color = NOT_YET.lerp(WELL, sure)
 	_mark.scale = Vector3.ONE * (1.0 if _gesture == SlapMatch.Gesture.FLAT else 0.72)
 	# The hand waits a little behind, so that it does not hide the sticker.
 	var up: float = force() if state == State.CHARGING else 0.0
-	var behind: Vector2 = _aim + config.hand_waits * (1.0 - up * 0.35)
+	var behind: Vector2 = _aim + config.hand_waits * (1.0 - up * 0.35) - _effect * config.sweep * 0.5
 	_come_near(YOU, _aim, 0.12)
 	_players[YOU].set_hollow(_fingers(_gesture))
 	var hand: Transform3D = _hand_at(YOU, behind, config.hover + up * (config.raised - config.hover), -0.1 - 0.3 * up)
 	_players[YOU].put_hand(_players[YOU].right_hand().interpolate_with(hand, 0.35))
 	_players[YOU].set_lean(lerpf(_players[YOU].bent(), _bend_for(YOU, hand, _aim), 0.25))
 	if state == State.CHARGING:
-		_hud.show_force(_camera.unproject_position(Vector3(_aim.x, 0.0, _aim.y)), force(), good)
+		_hud.show_force(_camera.unproject_position(Vector3(_aim.x, 0.0, _aim.y)), force(), good if works else Vector2.ONE * game.best_force() + Vector2(-0.05, 0.05), works)
 
 
 ## The pile shines when a slap from here can turn it.
@@ -617,9 +668,7 @@ func _album_under(at: Vector2) -> int:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
-		_toggle_pause()
-	elif state == State.OVER:
+	if state == State.OVER:
 		if event.is_action_pressed(&"shoot") and _time - _over_since > 1.0:
 			start()
 	elif state == State.CHOOSING:
@@ -643,12 +692,17 @@ func _choosing_input(event: InputEvent) -> void:
 
 
 func _aiming_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and state == State.AIMING:
-		aim(ground_under((event as InputEventMouseMotion).position))
+	if event is InputEventMouseMotion:
+		var under: Vector2 = ground_under((event as InputEventMouseMotion).position)
+		if state == State.AIMING:
+			aim(under)
+		else:
+			_effect = ((under - _pressed_at) / config.sweep).limit_length(1.0)
 	elif event is InputEventMouseButton:
 		var click: InputEventMouseButton = event
 		if click.button_index == MOUSE_BUTTON_LEFT and click.pressed and state == State.AIMING:
-			aim(ground_under(click.position))
+			_pressed_at = ground_under(click.position)
+			aim(_pressed_at)
 			begin_charge()
 		elif click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
 			let_go()
@@ -662,13 +716,5 @@ func _aiming_input(event: InputEvent) -> void:
 		let_go()
 
 
-func _toggle_pause() -> void:
-	if state == State.WAITING or state == State.OVER:
-		return
-	get_tree().paused = not get_tree().paused
-	_hud.show_pause(get_tree().paused)
-
-
-func _go_home() -> void:
-	get_tree().paused = false
-	_hud.close_curtain().tween_callback(func() -> void: get_tree().change_scene_to_file(home))
+func _go_to(place: String) -> void:
+	_hud.close_curtain().tween_callback(func() -> void: get_tree().change_scene_to_file(place))

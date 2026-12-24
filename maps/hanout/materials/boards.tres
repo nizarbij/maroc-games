@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://maps/hanout/lit_room.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://maps/hanout/textures/light.png" id="2"]
+[ext_resource type="Texture2D" path="res://maps/medina/textures/wood.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/light = ExtResource("2")
+shader_parameter/picture = ExtResource("3")
+shader_parameter/light_range = 3.0
+shader_parameter/brightness = 1.0
+shader_parameter/gloss = 0.15

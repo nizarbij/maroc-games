@@ -59,6 +59,7 @@ var _over_since: float = 0.0
 
 
 func _ready() -> void:
+	config = Settings.tuned(config) as RondaConfig
 	_words = _hud.words
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	if luck == 0:
@@ -80,7 +81,6 @@ func _ready() -> void:
 	_hud.play_pressed.connect(start)
 	_hud.again_pressed.connect(func() -> void: start(_length))
 	_hud.back_pressed.connect(_go_home)
-	_hud.pause_pressed.connect(_toggle_pause)
 	(_square.stream as AudioStreamOggVorbis).loop = true
 	_square.volume_db = config.street_db
 	_square.play()
@@ -506,9 +506,7 @@ func card_under(at: Vector2) -> int:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
-		_toggle_pause()
-	elif state == State.OVER:
+	if state == State.OVER:
 		if event.is_action_pressed(&"shoot") and _time - _over_since > 1.0:
 			start(_length)
 	elif state != State.YOURS:
@@ -532,13 +530,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		if number >= 0 and number < 3:
 			_pick(number)
 			choose(number)
-
-
-func _toggle_pause() -> void:
-	if state == State.WAITING or state == State.OVER:
-		return
-	get_tree().paused = not get_tree().paused
-	_hud.show_pause(get_tree().paused)
 
 
 func _go_home() -> void:

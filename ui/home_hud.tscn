@@ -1,0 +1,331 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/home_hud.gd" id="1"]
+[ext_resource type="Resource" path="res://maps/hanout/shop_words.tres" id="words"]
+[ext_resource type="Theme" path="res://ui/theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://maps/hanout/textures/packs.png" id="sheet"]
+[ext_resource type="FontFile" path="res://ui/fonts/Cairo.ttf" id="cairo"]
+[ext_resource type="PackedScene" path="res://ui/wallet_box.tscn" id="wallet"]
+
+[sub_resource type="StyleBoxFlat" id="round"]
+bg_color = Color(0.62, 0.12, 0.08, 1)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="red"]
+bg_color = Color(0.72, 0.13, 0.09, 0.82)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="green"]
+bg_color = Color(0.05, 0.42, 0.27, 0.82)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="gold"]
+bg_color = Color(0.62, 0.40, 0.08, 0.85)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="stick"]
+bg_color = Color(0.08, 0.05, 0.04, 0.35)
+border_color = Color(1, 0.96, 0.87, 0.55)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="knob"]
+bg_color = Color(1, 0.96, 0.87, 0.65)
+border_color = Color(1, 0.96, 0.87, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 90
+corner_radius_top_right = 90
+corner_radius_bottom_right = 90
+corner_radius_bottom_left = 90
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="home"]
+bg_color = Color(0.72, 0.10, 0.09, 0.92)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="away"]
+bg_color = Color(0.93, 0.93, 0.88, 0.94)
+border_color = Color(0.05, 0.42, 0.27, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="goals"]
+bg_color = Color(0.10, 0.06, 0.05, 0.92)
+border_color = Color(0.9, 0.67, 0.28, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="cap"]
+bg_color = Color(0.97, 0.95, 0.90, 1)
+border_color = Color(0.55, 0.50, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="keys"]
+bg_color = Color(0.08, 0.05, 0.04, 0.55)
+border_color = Color(0.9, 0.67, 0.28, 0.55)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[sub_resource type="StyleBoxFlat" id="way"]
+bg_color = Color(0.05, 0.42, 0.27, 0.92)
+border_color = Color(0.55, 1, 0.6, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+corner_detail = 16
+anti_aliasing_size = 1.2
+
+[node name="HomeHud" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1")
+words = ExtResource("words")
+sheet = ExtResource("sheet")
+
+[node name="Said" type="Label" parent="."]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 44
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 11
+mouse_filter = 2
+text_direction = 2
+theme = ExtResource("theme")
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -110
+offset_right = 0
+offset_bottom = -30
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndScreen" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("theme")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="EndScreen"]
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0.5
+anchor_right = 1
+anchor_bottom = 0.5
+offset_left = -650
+offset_top = -262
+offset_right = -40
+offset_bottom = 300
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lines" type="VBoxContainer" parent="EndScreen/Card"]
+alignment = 1
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EndTitle" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 76
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 19
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="EndReason" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 25
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+columns = 5
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+
+[node name="Sample" type="Control" parent="EndScreen/Card/Lines/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(104, 52)
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="EndScreen/Card/Lines/Grid/Sample"]
+expand_mode = 1
+stretch_mode = 5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Many" type="Label" parent="EndScreen/Card/Lines/Grid/Sample"]
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 2
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("cairo")
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -34
+offset_right = -3
+offset_bottom = 2
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Spent" type="Label" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 7
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="AgainButton" type="Button" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 32
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 74)
+
+[node name="WalletBox" parent="." instance=ExtResource("wallet")]
+
+[node name="Curtain" type="ColorRect" parent="."]
+unique_name_in_owner = true
+z_index = 5
+color = Color(0.06, 0.045, 0.035, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

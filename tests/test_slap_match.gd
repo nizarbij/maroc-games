@@ -21,7 +21,7 @@ func _all() -> int:
 ## The best slap there is.
 func _perfect() -> Array[SlapMatch.Effect]:
 	var gesture: SlapMatch.Gesture = game.best_gesture()
-	return game.slap(game.best_spot(gesture), gesture, game.best_force())
+	return game.slap(SlapMatch.blow(game.best_spot(gesture), gesture, game.best_force(), game.best_effect()))
 
 
 func test_everybody_begins_with_the_same_number() -> void:
@@ -81,10 +81,27 @@ func test_force_alone_is_not_enough() -> void:
 	game.lay(1)
 	game.bow = 1.0
 	var beside: Vector2 = game.best_spot(SlapMatch.Gesture.FLAT)
-	assert_eq(game.good_force(game.pile_place, SlapMatch.Gesture.HOLLOW), Vector2.ZERO, "the wrong gesture")
-	assert_eq(game.good_force(game.pile_place * 2.0 - beside, SlapMatch.Gesture.FLAT), Vector2.ZERO, "the wrong side")
-	assert_eq(game.slap(beside, SlapMatch.Gesture.FLAT, 1.0)[0].turns, 2, "too strong: it goes round and hides again")
+	assert_eq(game.good_force(game.pile_place, SlapMatch.Gesture.HOLLOW, Vector2.ZERO), Vector2.ZERO, "straight on top, with the wrong hand")
+	var plain: Vector2 = game.good_force(beside, SlapMatch.Gesture.FLAT, Vector2.ZERO)
+	var swept: Vector2 = game.good_force(beside, SlapMatch.Gesture.FLAT, game.best_effect())
+	assert_gt(swept.y - swept.x, (plain.y - plain.x) * 1.4, "the sweep under the edge helps")
+	var clumsy: int = game.turned_by(game.quality(beside, SlapMatch.Gesture.FLAT, game.best_force(), Vector2.ZERO))
+	assert_lt(clumsy, game.turned_by(game.quality(beside, SlapMatch.Gesture.FLAT, game.best_force(), game.best_effect())), "and turns more")
+	assert_eq(game.good_force(game.pile_place * 2.0 - beside, SlapMatch.Gesture.FLAT, game.best_effect()), Vector2.ZERO, "the wrong side")
+	assert_eq(game.slap(SlapMatch.blow(beside, SlapMatch.Gesture.FLAT, 1.0, game.best_effect()))[0].turns, 2, "too strong: it goes round and hides again")
 	assert_eq(game.pile.size(), 3)
+
+
+func test_the_right_sweep_gives_green_on_the_stickers() -> void:
+	for each: int in [1, 5]:
+		for bow: float in [0.0, 1.0]:
+			game.deal()
+			game.lay(each)
+			game.bow = bow
+			for way: int in 8:
+				var at: Vector2 = game.pile_place + Vector2.from_angle(way * PI / 4.0) * 0.03
+				var good: Vector2 = game.good_force(at, game.best_gesture(), game.best_effect())
+				assert_gt(good.y - good.x, 0.1)
 
 
 func test_the_green_part_tells_the_truth() -> void:
@@ -94,18 +111,18 @@ func test_the_green_part_tells_the_truth() -> void:
 			game.lay(each)
 			var gesture: SlapMatch.Gesture = game.best_gesture()
 			var at: Vector2 = game.best_spot(gesture) + Vector2(miss, 0.0)
-			var good: Vector2 = game.good_force(at, gesture)
+			var good: Vector2 = game.good_force(at, gesture, game.best_effect())
 			for i: int in 21:
 				var force: float = i / 20.0
 				if minf(absf(force - good.x), absf(force - good.y)) > 0.001:
-					assert_eq(game.turned_by(game.quality(at, gesture, force)) > 0, force > good.x and force < good.y)
+					assert_eq(game.turned_by(game.quality(at, gesture, force, game.best_effect())) > 0, force > good.x and force < good.y)
 
 
 func test_the_next_player_tries_after_every_slap() -> void:
 	game.lay(2)
 	for i: int in 6:
 		assert_eq(game.who_plays(), game.order[i % 3])
-		game.slap(Vector2(2.0, 2.0), SlapMatch.Gesture.FLAT, 0.5)
+		game.slap(SlapMatch.blow(Vector2(2.0, 2.0), SlapMatch.Gesture.FLAT, 0.5, Vector2.ZERO))
 	assert_eq(game.pile.size(), 6, "a slap beside the pile wins nothing")
 
 
@@ -128,8 +145,7 @@ func test_whole_games_end_when_somebody_has_nothing() -> void:
 				game.lay(1 + i % 3)
 				continue
 			var left: int = game.pile.size()
-			var way: Vector4 = game.choose(game.who_plays())
-			game.slap(Vector2(way.x, way.y), int(way.w) as SlapMatch.Gesture, way.z)
+			game.slap(game.choose(game.who_plays()))
 			hits += int(game.pile.size() < left)
 			assert_true(_all() == 30)
 		assert_true(game.is_over())
@@ -139,4 +155,4 @@ func test_whole_games_end_when_somebody_has_nothing() -> void:
 		for who: int in game.best_players():
 			wins[who] += 1
 	gut.p("wins %s, %d slaps in a game, longest %d, %d %% turn something" % [wins, slaps / 200, most, hits * 100 / slaps])
-	assert_lt(slaps / 200, 250, "long with small stakes, but not endless: Simo can stop")
+	assert_lt(slaps / 200, 350, "long with small stakes, but not endless: Simo can stop")

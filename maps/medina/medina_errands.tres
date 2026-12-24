@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://data/errand_config.gd" id="1"]
 [ext_resource type="PackedScene" path="res://maps/shared/marker_medina.tscn" id="m"]
 [ext_resource type="PackedScene" path="res://maps/medina/life/customer_haj.tscn" id="c0"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/customer_lady_c.tscn" id="c1"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/customer_woman_c.tscn" id="c1"]
 [ext_resource type="PackedScene" path="res://maps/medina/life/customer_guide.tscn" id="c2"]
 
 [resource]

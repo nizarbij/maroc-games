@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://characters/people/woman_a.glb" id="p_woman_a"]
 [ext_resource type="Script" path="res://core/massa_controller.gd" id="c"]
 [ext_resource type="Resource" path="res://maps/massa/massa_config.tres" id="cfg"]
 [ext_resource type="PackedScene" path="res://maps/massa/models/street.glb" id="street"]
@@ -35,7 +36,6 @@
 [ext_resource type="PackedScene" path="res://characters/people/kid_j.glb" id="p_kid_j"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_k.glb" id="p_kid_k"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_l.glb" id="p_kid_l"]
-[ext_resource type="PackedScene" path="res://characters/people/shopper_c.glb" id="p_shopper_c"]
 [ext_resource type="PackedScene" path="res://characters/people/youth.glb" id="p_youth"]
 
 [sub_resource type="StandardMaterial3D" id="paper"]
@@ -507,7 +507,7 @@ metadata/clip = &"idle"
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 4.5, 0.13, -6.05)
 metadata/clip = &"idle"
 
-[node name="shopper_c_14" parent="Crowd" instance=ExtResource("p_shopper_c")]
+[node name="woman_a_14" parent="Crowd" instance=ExtResource("p_woman_a")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.2, 0, -15.6)
 metadata/clip = &"idle"
 
@@ -530,19 +530,15 @@ process_material = SubResource("shower")
 draw_pass_1 = SubResource("scrap")
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
-process_mode = 3
 bus = &"Music"
 
 [node name="SongLeft" type="AudioStreamPlayer" parent="."]
-process_mode = 3
 bus = &"SongLeft"
 
 [node name="SongRight" type="AudioStreamPlayer" parent="."]
-process_mode = 3
 bus = &"SongRight"
 
 [node name="Street" type="AudioStreamPlayer" parent="."]
-process_mode = 3
 stream = ExtResource("amb")
 volume_db = -5.0
 bus = &"Ambience"

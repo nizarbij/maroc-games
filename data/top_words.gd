@@ -10,7 +10,6 @@ extends Resource
 @export var again: String
 @export var top_back: String
 @export var round_three: String
-@export var pause: String
 @export var top_you: String
 @export var top_rival: String
 @export var top_wind: String

@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/home_controller.gd" id="c"]
+[ext_resource type="Resource" path="res://maps/hanout/shop_config.tres" id="shop"]
+[ext_resource type="PackedScene" path="res://maps/derb/models/derb.glb" id="derb"]
+[ext_resource type="Environment" path="res://maps/derb/derb_environment.tres" id="env"]
+[ext_resource type="PackedScene" path="res://characters/people/simo_jabador.glb" id="simo"]
+[ext_resource type="PackedScene" path="res://props/babouche/babouche_worn.glb" id="shoe"]
+[ext_resource type="Resource" path="res://characters/simo_config.tres" id="simoc"]
+[ext_resource type="AnimationLibrary" path="res://characters/clips/simo_jabador.res" id="clips"]
+[ext_resource type="PackedScene" path="res://maps/derb/blue_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://maps/derb/models/hall.glb" id="hall"]
+[ext_resource type="PackedScene" path="res://ui/home_hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://core/picture_quality.gd" id="pq"]
+[ext_resource type="Resource" path="res://data/quality_default.tres" id="pqc"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="dbg"]
+[ext_resource type="Script" path="res://core/optional_music.gd" id="om"]
+[ext_resource type="AudioStream" path="res://audio/casa_street.ogg" id="amb"]
+
+[node name="Home" type="Node3D"]
+script = ExtResource("c")
+shop = ExtResource("shop")
+slipper = ExtResource("shoe")
+shoes = ExtResource("simoc")
+simo_clips = ExtResource("clips")
+start_again = "res://maps/medina/look_test.tscn"
+music = "res://audio/andalusi_fes.ogg"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.92, 0.42, 0)
+light_color = Color(1, 0.84, 0.64, 1)
+light_energy = 2.2
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_mode = 0
+directional_shadow_max_distance = 13.0
+
+[node name="Place" parent="." instance=ExtResource("derb")]
+
+[node name="Door" parent="." instance=ExtResource("door")]
+position = Vector3(-1.85, 0.3, -2.51)
+
+[node name="Hall" parent="." instance=ExtResource("hall")]
+position = Vector3(-1.85, 0.3, -2.51)
+
+[node name="HallLight" type="OmniLight3D" parent="."]
+position = Vector3(-1.85, 2.35, -3.9)
+light_color = Color(1, 0.8, 0.55, 1)
+omni_range = 3.6
+shadow_enabled = true
+
+[node name="Simo" parent="." instance=ExtResource("simo")]
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 50.0
+near = 0.05
+far = 300.0
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0
+bus = &"Music"
+
+[node name="StreetSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("amb")
+volume_db = -16.0
+autoplay = true
+bus = &"Ambience"
+
+[node name="HomeHud" parent="." instance=ExtResource("hud")]
+
+[node name="PictureQuality" type="Node" parent="." node_paths=PackedStringArray("sun", "world")]
+script = ExtResource("pq")
+config = ExtResource("pqc")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("dbg")]

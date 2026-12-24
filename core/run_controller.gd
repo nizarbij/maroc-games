@@ -40,6 +40,8 @@ var _sun_rest: Basis
 
 
 func _ready() -> void:
+	map_config = Settings.tuned(map_config) as MapConfig
+	score_config = Settings.tuned(score_config) as ScoreConfig
 	mover = LaneMover.new(map_config, character_config, input_config)
 	score = RunScore.new(score_config)
 	score.changed.connect(EventBus.score_changed.emit)
@@ -80,7 +82,6 @@ func _ready() -> void:
 	EventBus.jump_requested.connect(_on_jump_requested)
 	EventBus.slide_requested.connect(_on_slide_requested)
 	EventBus.special_requested.connect(_on_special_requested)
-	EventBus.pause_requested.connect(_on_pause_requested)
 	_set_state(State.READY)
 
 
@@ -259,13 +260,6 @@ func _on_special_requested() -> void:
 		_start_run()
 	elif _accepts_moves() and not score.light_baraka():
 		_special.use()
-
-
-func _on_pause_requested() -> void:
-	if state != State.RUNNING:
-		return
-	get_tree().paused = not get_tree().paused
-	EventBus.pause_changed.emit(get_tree().paused)
 
 
 func _start_run() -> void:

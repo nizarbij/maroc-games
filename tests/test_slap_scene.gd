@@ -39,6 +39,7 @@ func _strike() -> void:
 		derb.change_gesture()
 	derb.aim(derb.game.best_spot(gesture))
 	derb.begin_charge()
+	derb._effect = derb.game.best_effect()
 	derb._charged = derb.game.best_force() * derb.config.charge_seconds
 	derb.let_go()
 
@@ -182,6 +183,27 @@ func test_the_others_strike_the_pile_or_just_beside_it() -> void:
 		if derb.game.pile.is_empty():
 			derb.game.deal()
 			derb.game.lay(2)
-		var way: Vector4 = derb.game.choose(1 + i % 2)
-		far = maxf(far, Vector2(way.x, way.y).distance_to(derb.game.pile_place))
+		var way: SlapMatch.Blow = derb.game.choose(1 + i % 2)
+		far = maxf(far, way.at.distance_to(derb.game.pile_place))
 	assert_lt(far, derb.config.card_size * 0.5 + derb.config.beside + derb.config.misses_most + 0.001)
+
+
+## Holding the button and moving the mouse makes the sweep.
+func test_the_mouse_makes_the_sweep() -> void:
+	derb.start()
+	await _choose()
+	await _until(SlapController.State.AIMING)
+	derb._inside = 1.0
+	derb._place_camera(1.0)
+	var click: InputEventMouseButton = InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.position = derb._camera.unproject_position(Vector3.ZERO)
+	derb._aiming_input(click)
+	assert_eq(derb.state, SlapController.State.CHARGING)
+	var move: InputEventMouseMotion = InputEventMouseMotion.new()
+	move.position = derb._camera.unproject_position(Vector3(-0.2, 0.0, 0.0))
+	derb._aiming_input(move)
+	assert_almost_eq(derb._effect, Vector2.LEFT, Vector2.ONE * 0.05)
+	derb._show_aim()
+	assert_true(derb._arrow.visible)

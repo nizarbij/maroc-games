@@ -5,7 +5,7 @@ extends RefCounted
 ## players strike the pile in turn with the hand: whatever turns over belongs to the striker.
 ## When the pile is gone a new one is laid, until somebody has nothing left or they stop. The
 ## most stickers win. Force alone is not enough: a pile with a raised edge wants the flat hand
-## just beside that edge, a flat one wants the hollow hand on top.
+## just beside that edge, sweeping under it; a flat one wants the hollow hand straight on top.
 
 enum Gesture { FLAT, HOLLOW }
 
@@ -22,6 +22,15 @@ class Sticker:
 	var from: int
 	var place: Vector2
 	var turn: float
+
+
+## A slap as somebody makes it. `effect` is the sweep of the hand over the ground, at most 1 long.
+class Blow:
+	extends RefCounted
+	var at: Vector2
+	var gesture: Gesture
+	var force: float
+	var effect: Vector2
 
 
 ## What one slap did to one sticker.
@@ -183,18 +192,32 @@ func best_force() -> float:
 ## 0 to 1: how well the palm lands there with this gesture.
 func fit(at: Vector2, gesture: Gesture) -> float:
 	var suits: float = bow if gesture == Gesture.FLAT else 1.0 - bow
-	return exp(-at.distance_squared_to(best_spot(gesture)) / (config.spread * config.spread)) * lerpf(config.wrong_gesture, 1.0, suits)
+	var well: float = exp(-at.distance_squared_to(best_spot(gesture)) / (config.spread * config.spread)) * lerpf(config.wrong_gesture, 1.0, suits)
+	var on_top: float = exp(-at.distance_squared_to(pile_place) / (config.on_top_spread * config.on_top_spread)) * config.on_top
+	return maxf(well, on_top)
 
 
-## 0 to 1: place, gesture and force together.
-func quality(at: Vector2, gesture: Gesture, force: float) -> float:
+## The sweep that suits how the pile lies.
+func best_effect() -> Vector2:
+	return -bow_dir() if bow > 0.4 else Vector2.ZERO
+
+
+## 0 to 1: place, gesture and sweep together. The force is still missing.
+func technique(at: Vector2, gesture: Gesture, effect: Vector2) -> float:
+	var off: float = effect.distance_to(best_effect()) / config.effect_width
+	return fit(at, gesture) * lerpf(config.no_effect, 1.0, exp(-off * off))
+
+
+## 0 to 1: everything together.
+func quality(at: Vector2, gesture: Gesture, force: float, effect: Vector2) -> float:
 	var off: float = (force - best_force()) / config.force_width
-	return fit(at, gesture) * exp(-off * off)
+	return technique(at, gesture, effect) * exp(-off * off)
 
 
-## The forces that turn something over, from here with this gesture: from x to y. Zero when none does.
-func good_force(at: Vector2, gesture: Gesture) -> Vector2:
-	var fits: float = fit(at, gesture)
+## The forces that turn something over, from here with this gesture and sweep: from x to y. Zero
+## when none does.
+func good_force(at: Vector2, gesture: Gesture, effect: Vector2) -> Vector2:
+	var fits: float = technique(at, gesture, effect)
 	if pile.is_empty() or fits <= config.turns_from:
 		return Vector2.ZERO
 	var half: float = sqrt(log(fits / config.turns_from)) * config.force_width
@@ -210,10 +233,12 @@ func turned_by(good: float) -> int:
 
 
 ## The hand comes down. Gives what happened to every sticker of the pile, from the top.
-func slap(at: Vector2, gesture: Gesture, force: float) -> Array[Effect]:
+func slap(blow: Blow) -> Array[Effect]:
 	var who: int = who_plays()
-	var fits: float = fit(at, gesture)
-	var good: float = quality(at, gesture, force)
+	var at: Vector2 = blow.at
+	var force: float = blow.force
+	var fits: float = technique(at, blow.gesture, blow.effect)
+	var good: float = quality(at, blow.gesture, force, blow.effect)
 	var turned: int = turned_by(good)
 	var too_much: bool = turned == 0 and fits > config.turns_from and force > best_force()
 	var done: Array[Effect] = []
@@ -240,12 +265,22 @@ func slap(at: Vector2, gesture: Gesture, force: float) -> Array[Effect]:
 
 # --- The others ---------------------------------------------------------------------------
 
-## What another player tries: x and y the place, z the force, w the gesture.
-func choose(who: int) -> Vector4:
+static func blow(at: Vector2, gesture: Gesture, force: float, effect: Vector2) -> Blow:
+	var made: Blow = Blow.new()
+	made.at = at
+	made.gesture = gesture
+	made.force = force
+	made.effect = effect.limit_length(1.0)
+	return made
+
+
+## What another player tries.
+func choose(who: int) -> Blow:
 	var skill: int = clampi(who - 1, 0, 1)
 	var gesture: Gesture = best_gesture()
 	if _rng.randf() < config.wrong_choice[skill]:
 		gesture = Gesture.HOLLOW if gesture == Gesture.FLAT else Gesture.FLAT
 	var miss: Vector2 = Vector2(_rng.randfn(), _rng.randfn()) * config.aim_error[skill]
 	var spot: Vector2 = best_spot(gesture) + miss.limit_length(config.misses_most)
-	return Vector4(spot.x, spot.y, clampf(best_force() + _rng.randfn() * config.force_error[skill], 0.15, 1.0), gesture)
+	var effect: Vector2 = best_effect() + Vector2(_rng.randfn(), _rng.randfn()) * config.effect_error[skill]
+	return blow(spot, gesture, clampf(best_force() + _rng.randfn() * config.force_error[skill], 0.15, 1.0), effect)

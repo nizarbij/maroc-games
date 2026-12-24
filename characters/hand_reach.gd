@@ -17,8 +17,13 @@ var from_hips: bool = false
 var twist: float = 0.0
 ## Degrees the fingers of each hand close: a hollow hand.
 var hollow: Array[float] = [0.0, 0.0]
+## Degrees of a hand closed around a handle: the palm, the fingers, and the thumb across them.
+## Zero: not closed.
+var grips: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 ## Seen through their own eyes: without the head, which would be in the way.
 var headless: bool = false
+## A hand that is left to the animation.
+var free_hand: Array[bool] = [false, false]
 ## Metres each hand stays away from its goal because the arm is too short.
 var missing: Array[float] = [0.0, 0.0]
 
@@ -60,6 +65,13 @@ func setup(skeleton: Skeleton3D) -> void:
 		_palms.append(rest.basis.inverse() * (fingers.cross(thumb) * (1.0 if side == "Left" else -1.0)).normalized())
 
 
+## The palm as it really looks, straight away from the knuckles. The rounds with cards keep the older
+## measure, half turned to the thumb: their hands were placed with it.
+func palms_from_knuckles() -> void:
+	for side: int in 2:
+		_palms[side] = Vector3.RIGHT if side == LEFT else Vector3.LEFT
+
+
 ## The goals move with the steps of the physics, like the cards; pictures come in between.
 func _physics_process(_delta: float) -> void:
 	_before = goals.duplicate()
@@ -73,9 +85,13 @@ func _process_modification_with_delta(_delta: float) -> void:
 		_shoulders[side] = skeleton.get_bone_global_pose(_bones[side][0]).origin
 	_bend(skeleton, lerpf(_lean_before, lean, share))
 	for side: int in 2:
+		if free_hand[side]:
+			continue
 		_reach(skeleton, skeleton.global_transform.affine_inverse() * _before[side].interpolate_with(goals[side], share), side)
 		if hollow[side] != 0.0:
-			_close(skeleton, side)
+			_close(skeleton, side, Vector3.ONE * hollow[side], 0.0)
+		elif grips[side] != Vector3.ZERO:
+			_close(skeleton, side, Vector3(grips[side].x, grips[side].y, 0.0), grips[side].z)
 	if headless:
 		skeleton.set_bone_pose_scale(_neck, Vector3.ONE * 0.001)
 
@@ -111,13 +127,16 @@ func lean_to(place: Vector3, side: int, least: float, most: float) -> float:
 
 
 ## Bends the fingers towards the palm.
-func _close(skeleton: Skeleton3D, side: int) -> void:
+func _close(skeleton: Skeleton3D, side: int, degrees: Vector3, thumb: float) -> void:
 	var hand: Basis = skeleton.get_bone_global_pose(_bones[side][2]).basis.orthonormalized()
 	var across: Vector3 = hand.y.cross(hand * _palms[side]).normalized()
-	for bone: int in _fingers[side]:
+	for i: int in 3:
+		var bone: int = _fingers[side][i]
 		if bone >= 0:
 			var pose: Transform3D = skeleton.get_bone_global_pose(bone)
-			pose.basis = Basis(across, deg_to_rad(hollow[side])) * pose.basis
+			pose.basis = Basis(across, deg_to_rad(degrees[i])) * pose.basis
+			if i == 2 and thumb != 0.0:
+				pose.basis = Basis(across.cross(hand * _palms[side]).normalized(), deg_to_rad(thumb)) * pose.basis
 			skeleton.set_bone_global_pose(bone, pose)
 
 
@@ -150,7 +169,7 @@ func _reach(skeleton: Skeleton3D, goal: Transform3D, side: int) -> void:
 	_point(skeleton, arm[0], arm[1], bend)
 	_point(skeleton, arm[1], arm[2], shoulder + way)
 	var hand: Transform3D = skeleton.get_bone_global_pose(arm[2])
-	hand.basis = goal.basis.orthonormalized() * _frame(hand.basis.y, hand.basis * palm).inverse() * hand.basis
+	hand.basis = goal.basis.orthonormalized() * frame(hand.basis.y, hand.basis * palm).inverse() * hand.basis
 	skeleton.set_bone_global_pose(arm[2], hand)
 
 
@@ -163,7 +182,7 @@ func _point(skeleton: Skeleton3D, bone: int, next: int, place: Vector3) -> void:
 
 
 ## A hand: y along the fingers, z out of the palm.
-static func _frame(fingers: Vector3, palm: Vector3) -> Basis:
+static func frame(fingers: Vector3, palm: Vector3) -> Basis:
 	var y: Vector3 = fingers.normalized()
 	var z: Vector3 = palm.slide(y).normalized()
 	return Basis(y.cross(z), y, z)
@@ -171,4 +190,4 @@ static func _frame(fingers: Vector3, palm: Vector3) -> Basis:
 
 ## A hand on the table: the wrist, the way of the fingers, and how far they point down.
 static func lying(wrist: Vector3, fingers: Vector2, down: float) -> Transform3D:
-	return Transform3D(_frame(Vector3(fingers.x, -down, fingers.y), Vector3.DOWN), wrist)
+	return Transform3D(frame(Vector3(fingers.x, -down, fingers.y), Vector3.DOWN), wrist)

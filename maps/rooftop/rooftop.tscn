@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://characters/people/woman_b.glb" id="p_woman_b"]
+[ext_resource type="PackedScene" path="res://characters/people/walker.glb" id="p_walker"]
 [ext_resource type="Script" path="res://core/trombia_controller.gd" id="c"]
 [ext_resource type="Resource" path="res://maps/rooftop/top_config.tres" id="cfg"]
 [ext_resource type="PackedScene" path="res://maps/rooftop/models/terrace.glb" id="terrace"]
@@ -48,8 +50,6 @@
 [ext_resource type="PackedScene" path="res://characters/people/kid_k.glb" id="p_kid_k"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_a.glb" id="p_kid_a"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_b.glb" id="p_kid_b"]
-[ext_resource type="PackedScene" path="res://characters/people/haj.glb" id="p_haj"]
-[ext_resource type="PackedScene" path="res://characters/people/lady_a.glb" id="p_lady_a"]
 [ext_resource type="PackedScene" path="res://characters/people/tea_a.glb" id="p_tea_a"]
 
 [sub_resource type="StandardMaterial3D" id="paper"]
@@ -245,7 +245,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 0, 0.75)
 metadata/clip = &"idle"
 metadata/hop = 0.24
 
-[node name="kid_m" parent="Crowd" instance=ExtResource("p_kid_g")]
+[node name="kid_m" parent="Crowd" instance=ExtResource("p_kid_c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0, -0.95)
 metadata/clip = &"act"
 
@@ -263,10 +263,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, -2.6)
 metadata/clip = &"act"
 metadata/hop = 0.18
 
-[node name="haj" parent="Crowd" instance=ExtResource("p_haj")]
+[node name="walker" parent="Crowd" instance=ExtResource("p_walker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0, -2.2)
 
-[node name="lady_a" parent="Crowd" instance=ExtResource("p_lady_a")]
+[node name="woman_b" parent="Crowd" instance=ExtResource("p_woman_b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, -3.3)
 
 [node name="tea_a" parent="Crowd" instance=ExtResource("p_tea_a")]

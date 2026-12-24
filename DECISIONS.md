@@ -82,6 +82,19 @@ Choices made where the build prompt was open. Newest milestone last.
 | Round 5, bodies | The others bend at the hips until the arm is long enough. Simo, seen through his own eyes, stays upright and his shoulder comes forward outside the picture | Bending hid the stickers |
 | Songs in the repository | Two songs without cleared rights stay on the owner's computer; the game runs without them | The repository is public |
 | Lights of the square | Stalls glow by a shader; one lamp with shadows, over the table | The first version drew the whole square six times for one shadow |
+| Round 5, the slap | A green zone on the force gauge, and an effect given by moving the hand while the key is held | Owner: a good slap must be difficult and ask for technique |
+| Round 5, sound | The slap is heard; the other effects stay muted | Owner's answer "OUI" |
+| Game menu | One menu for all scenes (Esc or the button): go on, manual, difficulty, change of game, restart, quit. The old pause screens are gone | Owner's request; one place to maintain |
+| Difficulty | Three levels that multiply values of the configurations (`data/difficulty.tres`) | No second set of rules to balance |
+| The grocer's | Goods, prices and places are in `maps/hanout/shop_config.tres`; the money is that of all the rounds | Owner's request, after their pictures |
+| Names of the goods | Real names on wrappers drawn for the game, no copied logo or picture | Owner's wish of 2026-12-24, against the first rule (no real brands). They belong to their makers: clear or replace them before a release |
+| Light of the shop | Computed once by Blender (Cycles) into `light.png`, shown by a shader | Godot cannot bake its lightmaps from a script. The game draws no lamp in the shop |
+| Borrowed animations | Clips of the Universal Animation Library, moved to our skeletons by `tools/animation/borrow_clips.gd` | Trial accepted by the owner |
+| Last scene | Simo walks home alone, pushes the blue door, goes in, the door closes, the end card | Owner: nobody waits for him |
+| Clothes of the crowd | Djellabas and jackets, scarves and bare heads side by side in every scene | Owner: Moroccans dress in both ways |
+| Songs of round 5 and the shop | 20 songs cut out of the owner's file; buttons, B and N change them; the shop goes on where round 5 stopped | Owner's request. Not in the public repository |
+| Volumes | A page in the menu for the music and for the noise of the people; start values in `data/sound.tres` (80 % and 30 %) | Owner: the crowd was louder than the music |
+| First scene | `core/boot.tscn` waits three pictures, then opens the medina | People created before the first picture came out torn on this graphics card |
 
 ## Open questions for the owner
 
@@ -92,3 +105,5 @@ Choices made where the build prompt was open. Newest milestone last.
 3. A 65 m tram blocks every lane. Proposed: it always clears before the player arrives. Needed by Milestone 4.
 4. Events from behind or the side break the "view distance" rule. Proposed: they get a minimum warning time instead. Needed by Milestone 3.
 5. Fès route: Bou Inania should come second, not fourth. See `references/medina/ROUTE.md`.
+| Licence of the code | MIT (`LICENSE`) | The simplest licence for an open project that welcomes contributions. Models, sounds and pictures keep the licences of `CREDITS.md` |
+| Pictures of the README | Folder `docs/`, with a `.gdignore` | Godot does not import them into the game |

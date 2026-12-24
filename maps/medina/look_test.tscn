@@ -42,6 +42,7 @@ next_round = "res://maps/rooftop/rooftop.tscn"
 third_round = "res://maps/massa/massa.tscn"
 fourth_round = "res://maps/jemaa/jemaa.tscn"
 fifth_round = "res://maps/derb/derb.tscn"
+shop = "res://maps/hanout/hanout.tscn"
 
 [node name="StreetLife" type="Node3D" parent="."]
 script = ExtResource("life")

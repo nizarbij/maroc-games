@@ -1143,28 +1143,6 @@ custom_minimum_size = Vector2(260, 60)
 
 [node name="WalletBox" parent="." instance=ExtResource("wallet")]
 
-[node name="PauseLabel" type="Label" parent="."]
-unique_name_in_owner = true
-theme_override_font_sizes/font_size = 92
-text = ""
-horizontal_alignment = 1
-theme_override_constants/outline_size = 23
-mouse_filter = 2
-text_direction = 2
-visible = false
-theme = ExtResource("theme")
-anchors_preset = -1
-anchor_left = 0
-anchor_top = 0.5
-anchor_right = 1
-anchor_bottom = 0.5
-offset_left = 0
-offset_top = -70
-offset_right = 0
-offset_bottom = 70
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="Curtain" type="ColorRect" parent="."]
 unique_name_in_owner = true
 z_index = 5

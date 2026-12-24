@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_a.glb" id="p_quarrel_a"]
+[ext_resource type="PackedScene" path="res://characters/people/woman_c.glb" id="p_woman_c"]
+[ext_resource type="PackedScene" path="res://characters/people/woman_a.glb" id="p_woman_a"]
 [ext_resource type="Script" path="res://core/ronda_controller.gd" id="c"]
 [ext_resource type="Resource" path="res://maps/jemaa/ronda_config.tres" id="cfg"]
 [ext_resource type="PackedScene" path="res://maps/jemaa/models/table.glb" id="table"]
@@ -28,17 +31,14 @@
 [ext_resource type="PackedScene" path="res://props/plants/palm.glb" id="palm"]
 [ext_resource type="Shader" path="res://maps/jemaa/far_people.gdshader" id="fps"]
 [ext_resource type="PackedScene" path="res://characters/people/breadman.glb" id="p_breadman"]
-[ext_resource type="PackedScene" path="res://characters/people/chat_a.glb" id="p_chat_a"]
 [ext_resource type="PackedScene" path="res://characters/people/chat_b.glb" id="p_chat_b"]
 [ext_resource type="PackedScene" path="res://characters/people/elder.glb" id="p_elder"]
-[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="p_gossip"]
 [ext_resource type="PackedScene" path="res://characters/people/guerrab.glb" id="p_guerrab"]
 [ext_resource type="PackedScene" path="res://characters/people/guide.glb" id="p_guide"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_a.glb" id="p_kid_a"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_c.glb" id="p_kid_c"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_d.glb" id="p_kid_d"]
 [ext_resource type="PackedScene" path="res://characters/people/lady_a.glb" id="p_lady_a"]
-[ext_resource type="PackedScene" path="res://characters/people/lady_c.glb" id="p_lady_c"]
 [ext_resource type="PackedScene" path="res://characters/people/office.glb" id="p_office"]
 [ext_resource type="PackedScene" path="res://characters/people/seller.glb" id="p_seller"]
 [ext_resource type="PackedScene" path="res://characters/people/shopper_a.glb" id="p_shopper_a"]
@@ -331,7 +331,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.55, 0
 metadata/clip = &"idle"
 metadata/hop = 0.15
 
-[node name="gossip_7" parent="Crowd" instance=ExtResource("p_gossip")]
+[node name="quarrel_a_7" parent="Crowd" instance=ExtResource("p_quarrel_a")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.9, 0, 0.45)
 metadata/clip = &"idle"
 metadata/hop = 0.06
@@ -360,7 +360,7 @@ transform = Transform3D(-0.9397, 0, -0.3420, 0, 1, 0, 0.3420, 0, -0.9397, 4.0, 0
 metadata/clip = &"idle"
 metadata/still = true
 
-[node name="busy_chat_a_4" parent="Crowd" instance=ExtResource("p_chat_a")]
+[node name="busy_woman_a_4" parent="Crowd" instance=ExtResource("p_woman_a")]
 transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -1.9, 0, -9.0)
 metadata/clip = &"act"
 metadata/still = true
@@ -403,7 +403,7 @@ metadata/from = Vector3(-5.2, 0, -14)
 metadata/to = Vector3(5.3, 0, -13)
 metadata/stride = 1.27
 
-[node name="lady_c_5" parent="Walkers" instance=ExtResource("p_lady_c")]
+[node name="woman_c_5" parent="Walkers" instance=ExtResource("p_woman_c")]
 metadata/from = Vector3(5.2, 0, -19)
 metadata/to = Vector3(-5.2, 0, -18)
 metadata/stride = 1.09
@@ -455,7 +455,6 @@ process_material = SubResource("shower")
 draw_pass_1 = SubResource("scrap")
 
 [node name="SquareSound" type="AudioStreamPlayer" parent="."]
-process_mode = 3
 stream = ExtResource("amb")
 bus = &"Ambience"
 

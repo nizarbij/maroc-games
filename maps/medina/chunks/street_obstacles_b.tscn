@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" path="res://props/habits/low_rug_a.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://props/habits/low_rug_b.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://props/habits/low_rug_c.tscn" id="7"]
-[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="who_gossip"]
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_b.glb" id="who_quarrel_b"]
 [ext_resource type="PackedScene" path="res://characters/people/porter.glb" id="who_porter"]
 
 [node name="StreetObstaclesB" type="Node3D"]
@@ -35,7 +35,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28)
 [node name="LowRugC6" parent="." instance=ExtResource("7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -28)
 
-[node name="Passer1" parent="." instance=ExtResource("who_gossip")]
+[node name="Passer1" parent="." instance=ExtResource("who_quarrel_b")]
 transform = Transform3D(0.5, 0, 0.86603, 0, 1, 0, -0.86603, 0, 0.5, -3.75, 0, -9)
 
 [node name="Passer2" parent="." instance=ExtResource("who_porter")]

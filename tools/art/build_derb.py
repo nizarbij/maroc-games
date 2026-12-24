@@ -45,19 +45,12 @@ def back_house(c):
     holes = [Rect(door, 0.52, 0.30, 2.45), Rect(garage, 1.15, 0, 2.35), Rect(2.35, 0.32, 1.25, 2.15)]
     f.wall("plaster", 0, w, 0, 3.3, CREAM, holes, 0.0, 0.7)
     M.dado(f, w, [Rect(door, 0.62, 0, 2.45), holes[1]], 1.05, "6f9aa6")
-    # Door with its painted frame and studs.
-    f.rect("wood", door - 0.52, door + 0.52, 0.30, 2.45, "2f6f8a", -0.16)
+    # The painted frame of the door. Its two leaves turn: they are models of their own.
     for u, across, out in ((door - 0.52, -f.n, 0), (door + 0.52, f.n, -0.16)):
         c.patch("plaster", f.at(u, 0.30, out), across * 0.16, Z * 2.15, "f3efe5", 9)
     M.lintel(f, door, 1.04, 2.45, 0.16, "f3efe5")
     for a, b, z0, z1 in ((door - 0.66, door - 0.52, 0.0, 2.6), (door + 0.52, door + 0.66, 0.0, 2.6), (door - 0.66, door + 0.66, 2.45, 2.6)):
         f.box("plaster", a, b, z0, z1, 0, 0.05, "f3efe5", 9, True)
-    f.box("wood", door - 0.015, door + 0.015, 0.30, 2.45, -0.16, -0.13, "1d4658")
-    for u in (-0.27, 0.27):
-        for z0, z1 in ((0.45, 1.20), (1.32, 2.30)):
-            f.box("wood", door + u - 0.17, door + u + 0.17, z0, z1, -0.16, -0.135, "387f9c", 9, True)
-    for u in (-0.08, 0.08):
-        M.kit.cylinder(c, f.at(door + u, 1.35, -0.13), 0.03, 0.03, 0.05, "d9a441", 10, "metal")
     for i, (out, high) in enumerate(((0.62, 0.15), (0.32, 0.30))):
         f.box("cement", door - 0.80 + 0.06 * i, door + 0.80 - 0.06 * i, 0, high, 0, out, "ddd6ca", 0.8, True)
     # A lamp over the door, its number plate without a number, the meter.
@@ -156,3 +149,38 @@ made = Chunk()
 for part in (ground, back_house, left_house, right_house, life):
     part(made)
 kit.export("derb", made, OUT)
+
+
+def leaf(c, side):
+    """Half of the blue door, on its hinge. Seen from the street: 1 on the left, -1 on the right."""
+    f = Frame(c, (0 if side > 0 else -0.52, 0, 0), X)
+    f.box("wood", 0, 0.52, 0, 2.15, -0.045, 0, "2f6f8a", 9, True)
+    Frame(c, (f.o.x + 0.52, 0.045, 0), -X).rect("wood", 0, 0.52, 0, 2.15, "2a6079")
+    seam = 0.505 if side > 0 else 0
+    f.box("wood", seam, seam + 0.015, 0, 2.15, 0, 0.03, "1d4658")
+    for z0, z1 in ((0.15, 0.90), (1.02, 2.00)):
+        f.box("wood", 0.08, 0.42, z0, z1, 0, 0.025, "387f9c", 9, True)
+    cylinder(c, f.at(0.44 if side > 0 else 0.08, 1.05, 0.03), 0.03, 0.03, 0.05, "d9a441", 10, "metal")
+
+
+def hall(c):
+    """What is seen of the house when the door opens: from the threshold, a corridor with a lamp."""
+    wide, deep, high = 0.75, 3.0, 2.55
+    c.patch("cement", Vector((-wide, 0, 0)), X * wide * 2, Y * deep, "d8b79a", 0.6)
+    c.patch("plaster", Vector((-wide, 0, high)), Y * deep, X * wide * 2, "f3efe5", 9)
+    for origin, along, w in (((-wide, 0, 0), Y, deep), ((wide, deep, 0), -Y, deep), ((-wide, deep, 0), X, wide * 2)):
+        f = Frame(c, origin, along)
+        f.rect("plaster", 0, w, 0, high, CREAM)
+        f.rect("plaster", 0, w, 0, 1.05, "4d8791", 0.006)
+        f.box("wood", 0, w, 1.05, 1.10, 0, 0.02, "7a4a2c", 9, True)
+    end = Frame(c, (-wide, deep, 0), X)
+    # A curtain at the end: the rest of the house is theirs.
+    for i in range(12):
+        end.box("cloth" if "cloth" in kit.TILE else "plaster", 0.27 + i * 0.08, 0.35 + i * 0.08, 0.04, 2.1, 0.02, 0.05 + 0.03 * (i % 2), ("a8322b", "8f2822")[i % 2], 9, True)
+    end.box("metal", 0.2, 1.3, 2.1, 2.13, 0.02, 0.07, "d9a441", 9, True)
+
+
+for name, build in (("door_left", lambda c: leaf(c, 1)), ("door_right", lambda c: leaf(c, -1)), ("hall", hall)):
+    made = Chunk()
+    build(made)
+    kit.export(name, made, OUT)

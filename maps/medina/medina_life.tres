@@ -55,14 +55,16 @@
 [ext_resource type="PackedScene" path="res://maps/medina/life/passer_walkers.tscn" id="p10"]
 [ext_resource type="PackedScene" path="res://maps/medina/life/passer_elders.tscn" id="p11"]
 [ext_resource type="PackedScene" path="res://maps/medina/life/passer_lady_c.tscn" id="p12"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_worker_f.tscn" id="p13"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_kid_a.tscn" id="p14"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_men.tscn" id="p15"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_women.tscn" id="p16"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_mixed.tscn" id="p17"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_youth.tscn" id="p18"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_tourist_b.tscn" id="p19"]
-[ext_resource type="PackedScene" path="res://maps/medina/life/passer_rugman.tscn" id="p20"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_woman_b.tscn" id="p13"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_woman_c.tscn" id="p14"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_worker_f.tscn" id="p15"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_kid_a.tscn" id="p16"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_men.tscn" id="p17"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_women.tscn" id="p18"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_chat_mixed.tscn" id="p19"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_youth.tscn" id="p20"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_tourist_b.tscn" id="p21"]
+[ext_resource type="PackedScene" path="res://maps/medina/life/passer_rugman.tscn" id="p22"]
 
 [sub_resource type="Resource" id="e_donkey"]
 script = ExtResource("2")
@@ -499,7 +501,7 @@ from_house = false
 [resource]
 script = ExtResource("1")
 encounters = Array[ExtResource("2")]([SubResource("e_donkey"), SubResource("e_donkey_stops"), SubResource("e_cart_sacks"), SubResource("e_cart_bales"), SubResource("e_cart_bottles"), SubResource("e_rug_seller"), SubResource("e_guerrab"), SubResource("e_photo"), SubResource("e_selfie"), SubResource("e_quarrel"), SubResource("e_gossip"), SubResource("e_texting"), SubResource("e_sweeper"), SubResource("e_shopper"), SubResource("e_bags"), SubResource("e_bags_man"), SubResource("e_sack"), SubResource("e_hides"), SubResource("e_bread"), SubResource("e_boxes"), SubResource("e_crossing"), SubResource("e_kids"), SubResource("e_tour"), SubResource("e_crowd"), SubResource("e_ball"), SubResource("e_litter"), SubResource("e_crates"), SubResource("e_terrace"), SubResource("e_overflow"), SubResource("e_rug_a"), SubResource("e_rug_b"), SubResource("e_rug_c"), SubResource("e_rubble"), SubResource("e_moped"), SubResource("e_moped_red"), SubResource("e_polite")])
-passers = Array[PackedScene]([ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p3"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6"), ExtResource("p7"), ExtResource("p8"), ExtResource("p9"), ExtResource("p10"), ExtResource("p11"), ExtResource("p12"), ExtResource("p13"), ExtResource("p14"), ExtResource("p15"), ExtResource("p16"), ExtResource("p17"), ExtResource("p18"), ExtResource("p19"), ExtResource("p20")])
+passers = Array[PackedScene]([ExtResource("p0"), ExtResource("p1"), ExtResource("p2"), ExtResource("p3"), ExtResource("p4"), ExtResource("p5"), ExtResource("p6"), ExtResource("p7"), ExtResource("p8"), ExtResource("p9"), ExtResource("p10"), ExtResource("p11"), ExtResource("p12"), ExtResource("p13"), ExtResource("p14"), ExtResource("p15"), ExtResource("p16"), ExtResource("p17"), ExtResource("p18"), ExtResource("p19"), ExtResource("p20"), ExtResource("p21"), ExtResource("p22")])
 coin_scenes = Array[PackedScene]([ExtResource("coin1"), ExtResource("coin5"), ExtResource("coin10")])
 coin_worths = PackedInt32Array(1, 5, 10)
 babouche_scene = ExtResource("lost")

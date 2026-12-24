@@ -79,7 +79,7 @@ MEDINA = {
     # People who block it without noticing.
     "quarrel": trouble([part(P % "quarrel_a", -0.62, 0, 90, gap=0.4), part(P % "quarrel_b", 0.62, 0.1, -90, gap=0.4, back=-0.9, duration=0.75, delay=0.1)],
                        say("quarrel_1", "quarrel_2", "quarrel_3"), say("quarrel_a1"), 1.3, 2, lanes_wide=2, half_length=0.5),
-    "gossip": trouble([part(P % "elder", -0.4, 0, 75, gap=0.4, delay=0.1), part(P % "gossip", 0.42, 0, -75, gap=0.4, back=-0.8, duration=0.6)],
+    "gossip": trouble([part(P % "elder", -0.4, 0, 75, gap=0.4, delay=0.1), part(P % "quarrel_b", 0.42, 0, -75, gap=0.4, back=-0.8, duration=0.6)],
                       say("gossip_1", "gossip_2"), say("gossip_a1"), 1.2, 2),
     "texting": trouble([part(P % "youth", clip="act")], say("texting_1", "texting_2"), say("texting_a1"), 1.2, 2),
     "sweeper": trouble([part(P % "sweeper", 0.1, 0, 0, gap=0.45), part(H % "bucket", -0.45, 0.35, gap=0.35, hop=0.2, looks=False)], say("sweeper_1"), say("sweeper_a1"), 0.8, 1, half_length=0.5),
@@ -91,7 +91,7 @@ MEDINA = {
     # People who cut your path.
     "bread": trouble([part(P % "breadman", clip="act", gap=0.4)], say("bread_1"), say("bread_a1"), 1.2, 2, alone=False, habit=CROSSES, sidestep=0.13),
     "boxes": trouble([part(P % "boxman", clip="act", gap=0.4)], say("boxes_1"), say("boxes_a1"), 1.4, 2, habit=CROSSES, sidestep=0.12),
-    "crossing": trouble([part(P % "lady_c", clip="walk", gap=0.4)], say("crossing_1"), say("crossing_a1"), 1.1, 2, habit=CROSSES, sidestep=0.13),
+    "crossing": trouble([part(P % "woman_c", clip="walk", gap=0.4)], say("crossing_1"), say("crossing_a1"), 1.1, 2, habit=CROSSES, sidestep=0.13),
     "kids": trouble([part(P % "kid_a", clip="run", gap=0.35), part(P % "kid_b", 0, 0.9, clip="run", gap=0.35, back=0.7)], say("kids_1", "kids_2"), say("kids_a1"), 1.2, 2, 60, True, habit=CROSSES, sidestep=0.3, half_length=0.5),
     # A guide in his best clothes brings his group out of a house, and explains the street to them.
     # They gather in front of the door and fill two lanes; the third stays free.
@@ -99,7 +99,7 @@ MEDINA = {
                      part(P % "tourist_c", 0.98, 0.45, -85, clip="act"), part(P % "tourist_d", 0.78, -1.45, -25, clip="act")],
                     say("tour_1", "tour_2"), say("tour_a1"), 4.0, 1, 30, True, house=True, lanes_wide=2, half_length=1.2),
     # People of the quarter who come out of the mosque, on their way home. One side stays free.
-    "crowd": trouble([part(P % "elder", -0.85, 0.5, 0, clip="walk"), part(P % "haj", -0.25, -0.3, 0, clip="walk"), part(P % "lady_b", 0.38, 0.4, 0, clip="walk"), part(P % "gossip", 0.95, -0.4, 0, clip="walk"), part(P % "lady_c", 0.1, -1.3, 0, clip="walk")],
+    "crowd": trouble([part(P % "elder", -0.85, 0.5, 0, clip="walk"), part(P % "haj", -0.25, -0.3, 0, clip="walk"), part(P % "lady_b", 0.38, 0.4, 0, clip="walk"), part(P % "walker", 0.95, -0.4, 0, clip="walk"), part(P % "lady_c", 0.1, -1.3, 0, clip="walk")],
                      say("crowd_1"), (), 1.0, 1, door=True, pace=-0.08, lanes_wide=2, half_length=1.2, cleared_by_special=True, respected=True),
     # Things in the way: jump, or slide.
     "ball": trouble([part([(H % "football", 0, 0, 0, 0.13)], gap=0.3, hop=0.5, looks=False)], say("ball_1"), say("ball_a1"), 0.8, 1, 60, passable=True, habit=CROSSES, sidestep=0.35, way_past=OVER, pass_height=0.35, half_length=0.2, touched=THING, turns_to_walk=False, words_height=0.9),
@@ -139,7 +139,7 @@ CASABLANCA = {
     "accident": trouble([car("wagon", x=-0.9, z=-2.2, turn=14), car("petit_taxi_b", x=0.9, z=1.6, turn=-24), walk_off("quarrel_a", -1.7, 1.5, 80), walk_off("quarrel_b", -0.45, 1.6, -95)],
                         ("Regarde ma portière !", "C'est toi qui as freiné !", "On fait un constat ?"), (), 1.2, 1, 60, lanes_wide=2, half_length=3.7, cleared_by_special=False, touched=VEHICLE),
     "dispute": trouble([walk_off("quarrel_a", -0.62, 0, 90), walk_off("quarrel_b", 0.62, 0.1, -90, duration=1.5, back=-0.7)], ("Descends de ta voiture !", "Tu sais qui je suis ?"), ("Ça va, ça va, on est frères !",), 1.2, 2, half_length=0.5),
-    "jaywalkers": trouble([walk_off("lady_b", -0.35, 0, 0, "walk"), walk_off("lady_c", 0.35, 0.8, 0, "walk", back=0.6)], ("Le passage piéton ? Plus loin !",), ("Aïe, aïe, aïe !",), 1.4, 2, habit=CROSSES, sidestep=0.1, half_length=0.6),
+    "jaywalkers": trouble([walk_off("lady_b", -0.35, 0, 0, "walk"), walk_off("woman_c", 0.35, 0.8, 0, "walk", back=0.6)], ("Le passage piéton ? Plus loin !",), ("Aïe, aïe, aïe !",), 1.4, 2, habit=CROSSES, sidestep=0.1, half_length=0.6),
     "businessman": trouble([walk_off("office")], ("Vends ! Non, achète !",), ("Mon costume !",), 1.2, 2, habit=CROSSES, sidestep=0.11),
     "worker": trouble([walk_off("worker_f")], ("Je suis en retard !",), ("Pardon !",), 1.0, 1, habit=CROSSES, sidestep=0.14),
     "ground_stall": trouble([part([(M % "ground_stall", 0, 0.3, 0, 0), (M % "crates", 0.9, -0.9, 12, 0)], gap=-1.2, looks=False, duration=0.7, hop=0.25, **KERB), walk_off("seller", -0.2, -1.0)],
@@ -227,16 +227,16 @@ PASSERS = {
         # At work.
         ("sackman", "sackman", "walk", -1.2), ("tanner", "tanner", "act", 1.1), ("breadman", "breadman", "act", -1.15), ("boxman", "boxman", "act", 1.1),
         # Taking a walk, alone or together.
-        ("friends", ("lady_b", "chat_a"), "walk", -1.0), ("walkers", ("walker", "quarrel_b"), "walk", 1.1), ("elders", ("haj", "gossip"), "walk", -0.9), ("lady_c", "lady_c", "walk", 1.0), ("worker_f", "worker_f", "walk", -1.2), ("kid_a", "kid_a", "walk", 1.3),
+        ("friends", ("lady_b", "woman_a"), "walk", -1.0), ("walkers", ("walker", "quarrel_b"), "walk", 1.1), ("elders", ("haj", "gossip"), "walk", -0.9), ("lady_c", "lady_c", "walk", 1.0), ("woman_b", "woman_b", "walk", -1.1), ("woman_c", "woman_c", "walk", 1.1), ("worker_f", "worker_f", "walk", -1.2), ("kid_a", "kid_a", "walk", 1.3),
         # Talking, with their hands.
-        ("chat_men", ("elder", "chat_b"), "act", 0.0), ("chat_women", ("chat_a", "lady_b"), "act", 0.0), ("chat_mixed", ("gossip", "walker"), "act", 0.0),
+        ("chat_men", ("chat_b", "quarrel_a"), "act", 0.0), ("chat_women", ("chat_a", "woman_a"), "act", 0.0), ("chat_mixed", ("gossip", "walker"), "act", 0.0),
         # Busy standing.
         ("youth", "youth", "act", 0.0), ("tourist_b", "tourist_b", "act", 0.0), ("rugman", "rugman", "act", 0.0)],
     "casablanca": [(n, n, c, w) for n, c, w in (("office", "act", 1.3), ("lady_a", "act", -1.0), ("worker_f", "walk", 1.3), ("walker", "walk", -1.3), ("lady_c", "walk", 1.1), ("youth", "act", 0.0), ("seller", "act", 0.0), ("elder", "act", 0.0),
                    ("gossip", "act", 0.0), ("lady_b", "walk", -0.9), ("kid_a", "run", 2.6), ("haj", "walk", 0.8), ("tourist", "act", 0.0), ("quarrel_a", "act", 0.0))],
 }
 # Those who wait by the golden ring.
-CUSTOMERS = {"medina": [("haj", "idle"), ("lady_c", "idle"), ("guide", "act")], "casablanca": [("lady_a", "idle"), ("guide", "act"), ("office", "idle")]}
+CUSTOMERS = {"medina": [("haj", "idle"), ("woman_c", "idle"), ("guide", "act")], "casablanca": [("lady_a", "idle"), ("guide", "act"), ("office", "idle")]}
 LIFE = {
     "medina": dict(quiet_seconds=5.0, gap_seconds_start=1.25, gap_seconds_worst=0.92, smallest_gap=7.5, worst_after=700.0, tight_start=0.35, tight_worst=0.8, passable_chance=0.5, seen_from=62.0, stop_clearance=7.0, after_bend=2.5,
                    half_width=2.4, warning_seconds=1.2, passer_gap=2.6, passer_x=2.08, passer_view=48.0, passer_copies=2, coin_reach=0.75),
@@ -415,6 +415,8 @@ write("maps/rooftop/top_words.tres", hud_words("data/top_words.gd", "TopWords"))
 write("maps/massa/massa_words.tres", hud_words("data/massa_words.gd", "MassaWords"))
 write("maps/jemaa/ronda_words.tres", hud_words("data/ronda_words.gd", "RondaWords"))
 write("maps/derb/slap_words.tres", hud_words("data/slap_words.gd", "SlapWords"))
+write("maps/hanout/shop_words.tres", hud_words("data/shop_words.gd", "ShopWords"))
+write("ui/menu_words.tres", hud_words("data/menu_words.gd", "MenuWords"))
 write("maps/medina/medina_errands.tres", errands())
 write("DARIJA_TO_REVIEW.md", review())
 print(len(MEDINA), "medina,", len(CASABLANCA), "Casablanca")

@@ -33,8 +33,9 @@ extends Resource
 @export var slap_even: String
 @export var slap_help_move: String
 @export var slap_help_hit: String
+@export var slap_help_effect: String
 @export var slap_help_change: String
+@export var round_shop: String
 @export var again: String
 @export var top_back: String
-@export var pause: String
 @export var help_pause: String

@@ -24,3 +24,5 @@ tools/art/make_chalk_line.py,,Side line drawn with chalk,,BABOUCH project,,origi
 tools/art/build_massa.py,,Oil and water stains of the garage street,,BABOUCH project,,original,texture,massa/stains.png
 tools/art/make_cards.py,,"Spanish pattern cards for the ronda, drawn for the game",,BABOUCH project,,original,texture,jemaa/cards.png
 tools/art/make_stickers.py + make_sticker_sheet.py,,"Invented creatures and gum wrappers of the stickers, and the cement of the derb",,BABOUCH project,,original,texture,derb/stickers.png;derb/cement.png;derb/cement_normal.png
+tools/art/make_packs.py,,"Wrappers of the grocer's goods, drawn for the game. The product names belong to their makers",,BABOUCH project,,original,texture,hanout/packs.png
+tools/art/build_hanout.py,,Light of the grocer's shop computed with Blender Cycles,,BABOUCH project,,original,texture,hanout/light.png

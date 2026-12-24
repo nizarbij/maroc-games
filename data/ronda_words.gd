@@ -31,5 +31,4 @@ extends Resource
 @export var round_five: String
 @export var again: String
 @export var top_back: String
-@export var pause: String
 @export var help_pause: String

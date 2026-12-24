@@ -5,7 +5,6 @@ extends CanvasLayer
 signal play_pressed
 signal back_pressed
 signal next_pressed
-signal pause_pressed
 
 const LOSS_COLOR: Color = Color(1.0, 0.42, 0.32)
 const GAIN_COLOR: Color = Color(0.66, 0.96, 0.58)
@@ -36,7 +35,6 @@ var _time: float = 0.0
 @onready var _end: Control = %EndScreen
 @onready var _end_title: Label = %EndTitle
 @onready var _end_reason: Label = %EndReason
-@onready var _pause: Label = %PauseLabel
 @onready var _curtain: ColorRect = %Curtain
 
 
@@ -49,7 +47,6 @@ func _ready() -> void:
 	(%HelpWind as Label).text = words.top_help_wind
 	(%HelpPush as Label).text = words.top_help_push
 	(%HelpPause as Label).text = words.help_pause
-	_pause.text = words.pause
 	_play.text = words.play
 	(%AgainButton as Button).text = words.again
 	(%BackButton as Button).text = words.top_back
@@ -60,7 +57,7 @@ func _ready() -> void:
 	(%HomeButton as Button).pressed.connect(back_pressed.emit)
 	(%NextButton as Button).text = words.round_three
 	(%NextButton as Button).pressed.connect(next_pressed.emit)
-	(%PauseButton as Button).pressed.connect(pause_pressed.emit)
+	(%PauseButton as Button).pressed.connect(Menu.toggle)
 	show_title()
 	_curtain.visible = true
 	_opening = create_tween()
@@ -136,10 +133,6 @@ func show_needle(needle: float, gold: float) -> void:
 
 func hide_gauge() -> void:
 	_gauge.visible = false
-
-
-func show_pause(paused: bool) -> void:
-	_pause.visible = paused
 
 
 ## Black before another place is shown.

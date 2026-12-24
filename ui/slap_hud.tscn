@@ -464,8 +464,8 @@ anchor_top = 1
 anchor_right = 0
 anchor_bottom = 1
 offset_left = 20
-offset_top = -168
-offset_right = 372
+offset_top = -208
+offset_right = 412
 offset_bottom = -22
 grow_horizontal = 2
 grow_vertical = 2
@@ -485,10 +485,10 @@ theme_override_constants/separation = 12
 mouse_filter = 2
 theme_override_styles/panel = SubResource("cap")
 layout_mode = 2
-custom_minimum_size = Vector2(104, 36)
+custom_minimum_size = Vector2(118, 36)
 
 [node name="Text" type="Label" parent="GamePanel/Pads/Keys/Rows/RowMove/Cap"]
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "← ↑ ↓ →"
 horizontal_alignment = 1
 theme_override_constants/outline_size = 0
@@ -519,10 +519,10 @@ theme_override_constants/separation = 12
 mouse_filter = 2
 theme_override_styles/panel = SubResource("cap")
 layout_mode = 2
-custom_minimum_size = Vector2(104, 36)
+custom_minimum_size = Vector2(118, 36)
 
 [node name="Text" type="Label" parent="GamePanel/Pads/Keys/Rows/RowHit/Cap"]
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "Space"
 horizontal_alignment = 1
 theme_override_constants/outline_size = 0
@@ -543,6 +543,40 @@ text_direction = 2
 layout_mode = 2
 vertical_alignment = 1
 
+[node name="RowEffect" type="HBoxContainer" parent="GamePanel/Pads/Keys/Rows"]
+layout_mode = 2
+layout_direction = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Cap" type="PanelContainer" parent="GamePanel/Pads/Keys/Rows/RowEffect"]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cap")
+layout_mode = 2
+custom_minimum_size = Vector2(118, 36)
+
+[node name="Text" type="Label" parent="GamePanel/Pads/Keys/Rows/RowEffect/Cap"]
+theme_override_font_sizes/font_size = 18
+text = "Space + ←→"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 0
+mouse_filter = 2
+layout_mode = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(0.10, 0.07, 0.05, 1)
+
+[node name="KeyEffect" type="Label" parent="GamePanel/Pads/Keys/Rows/RowEffect"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+vertical_alignment = 1
+
 [node name="RowChange" type="HBoxContainer" parent="GamePanel/Pads/Keys/Rows"]
 layout_mode = 2
 layout_direction = 2
@@ -553,10 +587,10 @@ theme_override_constants/separation = 12
 mouse_filter = 2
 theme_override_styles/panel = SubResource("cap")
 layout_mode = 2
-custom_minimum_size = Vector2(104, 36)
+custom_minimum_size = Vector2(118, 36)
 
 [node name="Text" type="Label" parent="GamePanel/Pads/Keys/Rows/RowChange/Cap"]
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "E"
 horizontal_alignment = 1
 theme_override_constants/outline_size = 0
@@ -948,6 +982,32 @@ mouse_filter = 2
 text_direction = 2
 layout_mode = 2
 
+[node name="Effect" type="HBoxContainer" parent="TitleScreen/Help"]
+layout_mode = 2
+layout_direction = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Key" type="Label" parent="TitleScreen/Help/Effect"]
+theme_override_font_sizes/font_size = 20
+text = "Space + ←→"
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+layout_mode = 2
+theme_override_fonts/font = ExtResource("cairo")
+theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
+
+[node name="HelpEffect" type="Label" parent="TitleScreen/Help/Effect"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+layout_mode = 2
+
 [node name="Change" type="HBoxContainer" parent="TitleScreen/Help"]
 layout_mode = 2
 layout_direction = 3
@@ -1076,6 +1136,16 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
 
+[node name="NextButton" type="Button" parent="EndScreen/Card/Lines"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 36
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(420, 76)
+
 [node name="AgainButton" type="Button" parent="EndScreen/Card/Lines"]
 unique_name_in_owner = true
 theme_override_font_sizes/font_size = 46
@@ -1097,28 +1167,6 @@ size_flags_horizontal = 4
 custom_minimum_size = Vector2(260, 60)
 
 [node name="WalletBox" parent="." instance=ExtResource("wallet")]
-
-[node name="PauseLabel" type="Label" parent="."]
-unique_name_in_owner = true
-theme_override_font_sizes/font_size = 92
-text = ""
-horizontal_alignment = 1
-theme_override_constants/outline_size = 23
-mouse_filter = 2
-text_direction = 2
-visible = false
-theme = ExtResource("theme")
-anchors_preset = -1
-anchor_left = 0
-anchor_top = 0.5
-anchor_right = 1
-anchor_bottom = 0.5
-offset_left = 0
-offset_top = -70
-offset_right = 0
-offset_bottom = 70
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Curtain" type="ColorRect" parent="."]
 unique_name_in_owner = true

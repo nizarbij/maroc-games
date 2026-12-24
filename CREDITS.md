@@ -13,6 +13,7 @@ The first two are **not in the public repository**. Put the files in `audio/` to
 |---|---|---|---|---|
 | Nawba al-Istihlal: instrumental passages (tawashi) of Bassit, Qaim wa nisf and Darj | Brihi Orchestra, Fes. Recorded by the Moroccan radio (RTM) in the 1960s, put online by the CompMusic project (Universitat Pompeu Fabra) | `audio/andalusi_fes.ogg`: cut, joined, evened | https://archive.org/details/BrihiOrchestra_RTM1960s_BassitIstihlal, https://archive.org/details/BrihiOrchestra_RTM1960s_QaimWaNisfIstihlal, https://archive.org/details/BrihiOrchestra_RTM1960s_DarjIstihlal | **NOT CLEARED: private tests only.** The pages of the recordings show no licence. The research corpus that lists them (https://zenodo.org/records/1291776) is CC BY-NC 4.0. Replace, or get permission, before the game is shared |
 | "Sir Sir" (loop in `audio/sir_sir.wav`) | Unknown, file supplied by the project owner | Music of round 3 | | **Rights not confirmed: to be cleared or replaced before a release** |
+| Spacetoon theme songs, 20 songs (`audio/spacetoon/*.mp3`, cut out of one file without encoding again) | Their composers, singers and Spacetoon; file supplied by the project owner | Music of round 5 and of the grocer's | | Rights confirmed by the project owner on 2026-12-24 (their statement; no licence document in the project). Not in the public repository so far |
 | Casablanca medina ambience, Jemaa el-Fnaa soundscape (freesound_community) | Files supplied by the project owner | Ambience of rounds 1, 3 and 4 | | To be confirmed by the owner before a release |
 
 ## Fonts of the screens
@@ -80,9 +81,14 @@ Other reference photos are for looking only and are not used in the game. They a
 | Kloofendal 48d Partly Cloudy | Poly Haven | Sky and light | https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky | CC0 |
 | Belfast Sunset (pure sky) | Poly Haven | Sky of round 4 | https://polyhaven.com/a/belfast_sunset_puresky | CC0 |
 | Microsoft Rocketbox avatars | Microsoft | Heads and hair of the realistic characters | https://github.com/microsoft/Microsoft-Rocketbox | MIT |
+| Universal Animation Library | Quaternius | Clips of the grocer and of Simo (`characters/clips/`) | https://store.godotengine.org/asset/quaternius/universal-animation-library/ | CC0 |
 | Asphalt 02, Pavement 04, Painted Metal Shutter | Poly Haven | Casablanca surfaces | https://polyhaven.com | CC0 |
 | Bebas Neue, Lobster | Google Fonts contributors | Lettering drawn on the shop signs | https://fonts.google.com | OFL 1.1 |
 
 The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
 **To settle before a commercial release:** the donkey is described by its author as reconstructed from 33 photos. If those photos show a toy, the toy maker may hold rights. Replace it or ask the author.
+
+## Names
+
+Names of the grocer's goods (Rialto, OK, Loco, Fakiat, Prince, 7up and others) belong to their makers, who have nothing to do with this game. The wrappers are drawn for the game. **To be cleared or replaced before a release.**

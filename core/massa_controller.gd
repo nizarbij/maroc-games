@@ -59,6 +59,7 @@ var _stood: Dictionary[Node3D, Vector3] = {}
 
 
 func _ready() -> void:
+	config = Settings.tuned(config) as MassaConfig
 	_words = _hud.words
 	_narrow = config
 	for thing: Node in [$Sign, $SignArabic, $Moped] + $Crowd.get_children():
@@ -85,7 +86,6 @@ func _ready() -> void:
 	_hud.again_pressed.connect(func() -> void: start(_each))
 	_hud.back_pressed.connect(_go_to.bind(home))
 	_hud.next_pressed.connect(_go_to.bind(next_round))
-	_hud.pause_pressed.connect(_toggle_pause)
 	_hud.shoot_down.connect(_begin_shot)
 	_hud.shoot_up.connect(_end_shot)
 	_hud.show_prize(config.prize_dirhams)
@@ -161,9 +161,7 @@ func _body(p: MassaPlayer) -> Footballer:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
-		_toggle_pause()
-	elif event.is_action_pressed(&"shoot"):
+	if event.is_action_pressed(&"shoot"):
 		if game.phase == MassaMatch.Phase.MATCH_OVER and game.phase_seconds() > 1.0:
 			start(_each)
 		_hud.press(MassaHud.Pad.SHOOT)
@@ -459,13 +457,6 @@ func _start_songs() -> void:
 func _set_songs(volume: float) -> void:
 	for singer: AudioStreamPlayer in [_music, _singers[0], _singers[1]]:
 		create_tween().tween_property(singer, "volume_db", volume, config.songs_seconds)
-
-
-func _toggle_pause() -> void:
-	if game.phase == MassaMatch.Phase.WAITING or game.phase == MassaMatch.Phase.MATCH_OVER:
-		return
-	get_tree().paused = not get_tree().paused
-	_hud.show_pause(get_tree().paused)
 
 
 func _go_to(place: String) -> void:

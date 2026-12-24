@@ -1,13 +1,13 @@
 extends GutTest
 ## The owner wants the Andalusian music, the soft sound of the dirhams, and the street recordings
-## they chose. Whatever else plays must be on a muted bus.
+## they chose (the songs of the radio are in test_songs.gd). Whatever else plays must be on a muted bus.
 
 const ROUNDS: Dictionary[String, Array] = {
 	"res://maps/medina/look_test.tscn": ["andalusi_fes.ogg", "casa_street.ogg"],
 	"res://maps/rooftop/rooftop.tscn": ["andalusi_fes.ogg"],
 	"res://maps/massa/massa.tscn": ["casa_street.ogg", "sir_sir.wav"],
 	"res://maps/jemaa/jemaa.tscn": ["jemaa_el_fna.ogg"],
-	"res://maps/derb/derb.tscn": ["casa_street.ogg"],
+	"res://maps/derb/derb.tscn": ["casa_street.ogg", "slap_a.wav"],
 }
 
 
@@ -19,7 +19,7 @@ func test_only_the_music_can_be_heard() -> void:
 		await wait_physics_frames(5)
 		var heard: Array[String] = []
 		for node: Node in _players(round_scene):
-			if node.get("bus") not in [&"Effects", &"Coins", &"SongLeft", &"SongRight"]:
+			if node.get("bus") not in [&"Effects", &"Coins", &"SongLeft", &"SongRight"] and node.get_parent() is not SongBox:
 				heard.append((node.get("stream") as AudioStream).resource_path.get_file())
 		heard.sort()
 		assert_eq(heard, Array(ROUNDS[path], TYPE_STRING, &"", null), path)

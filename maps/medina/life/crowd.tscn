@@ -3,10 +3,10 @@
 [ext_resource type="Script" path="res://core/street_actor.gd" id="1"]
 [ext_resource type="Script" path="res://core/step_aside.gd" id="2"]
 [ext_resource type="PackedScene" path="res://characters/people/elder.glb" id="m0"]
-[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="m1"]
-[ext_resource type="PackedScene" path="res://characters/people/haj.glb" id="m2"]
-[ext_resource type="PackedScene" path="res://characters/people/lady_b.glb" id="m3"]
-[ext_resource type="PackedScene" path="res://characters/people/lady_c.glb" id="m4"]
+[ext_resource type="PackedScene" path="res://characters/people/haj.glb" id="m1"]
+[ext_resource type="PackedScene" path="res://characters/people/lady_b.glb" id="m2"]
+[ext_resource type="PackedScene" path="res://characters/people/lady_c.glb" id="m3"]
+[ext_resource type="PackedScene" path="res://characters/people/walker.glb" id="m4"]
 
 [node name="Crowd" type="Node3D"]
 script = ExtResource("1")
@@ -53,7 +53,7 @@ walk_clip = &"walk"
 walk_stride = 1.18
 run_stride = 3.34
 
-[node name="Model1" parent="Part2" instance=ExtResource("m2")]
+[node name="Model1" parent="Part2" instance=ExtResource("m1")]
 transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
 
 [node name="Part3" type="Node3D" parent="."]
@@ -71,7 +71,7 @@ walk_clip = &"walk"
 walk_stride = 1.01
 run_stride = 2.88
 
-[node name="Model1" parent="Part3" instance=ExtResource("m3")]
+[node name="Model1" parent="Part3" instance=ExtResource("m2")]
 transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
 
 [node name="Part4" type="Node3D" parent="."]
@@ -86,10 +86,10 @@ delay = 0.0
 clip = &"idle"
 rest_time = 0.0
 walk_clip = &"walk"
-walk_stride = 1.2
-run_stride = 3.38
+walk_stride = 1.27
+run_stride = 3.58
 
-[node name="Model1" parent="Part4" instance=ExtResource("m1")]
+[node name="Model1" parent="Part4" instance=ExtResource("m4")]
 transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
 
 [node name="Part5" type="Node3D" parent="."]
@@ -107,5 +107,5 @@ walk_clip = &"walk"
 walk_stride = 1.09
 run_stride = 3.08
 
-[node name="Model1" parent="Part5" instance=ExtResource("m4")]
+[node name="Model1" parent="Part5" instance=ExtResource("m3")]
 transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)

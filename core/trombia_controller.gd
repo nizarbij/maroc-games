@@ -50,6 +50,7 @@ var _fallen: Array[bool] = [true, true]
 
 
 func _ready() -> void:
+	config = Settings.tuned(config) as TopConfig
 	_words = _hud.words
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	if luck == 0:
@@ -66,7 +67,6 @@ func _ready() -> void:
 	_hud.play_pressed.connect(start)
 	_hud.back_pressed.connect(_go_to.bind(home))
 	_hud.next_pressed.connect(_go_to.bind(next_round))
-	_hud.pause_pressed.connect(_toggle_pause)
 	_hand_top.position = config.hand_top_at
 	_hand_top.scale = Vector3.ONE * config.hand_top_scale
 	_camera.fov = config.field_of_view
@@ -96,9 +96,7 @@ func start() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
-		_toggle_pause()
-	elif event is InputEventScreenTouch:
+	if event is InputEventScreenTouch:
 		var touch: InputEventScreenTouch = event
 		if touch.index == 0:
 			_finger = touch.pressed
@@ -431,13 +429,6 @@ func _place_camera(share: float) -> void:
 	_shake = move_toward(_shake, 0.0, 0.07)
 	var jolt: Vector3 = Vector3(sin(_time * 71.0), cos(_time * 83.0), 0.0) * _shake * config.shake
 	_camera.look_at_from_position(_view_from + jolt, _view_at + jolt)
-
-
-func _toggle_pause() -> void:
-	if game.phase == TopMatch.Phase.WAITING or game.phase == TopMatch.Phase.MATCH_OVER:
-		return
-	get_tree().paused = not get_tree().paused
-	_hud.show_pause(get_tree().paused)
 
 
 func _go_to(place: String) -> void:

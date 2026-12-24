@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://maps/derb/blue_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://characters/people/woman_a.glb" id="p_woman_a"]
+[ext_resource type="PackedScene" path="res://ui/song_box.tscn" id="radio"]
 [ext_resource type="Script" path="res://core/slap_controller.gd" id="c"]
 [ext_resource type="Resource" path="res://maps/derb/slap_config.tres" id="cfg"]
 [ext_resource type="PackedScene" path="res://maps/derb/models/derb.glb" id="derb"]
@@ -20,7 +23,6 @@
 [ext_resource type="AudioStream" path="res://audio/casa_street.ogg" id="amb"]
 [ext_resource type="AudioStream" path="res://audio/slap_a.wav" id="slap"]
 [ext_resource type="PackedScene" path="res://characters/people/chat_b.glb" id="p_chat_b"]
-[ext_resource type="PackedScene" path="res://characters/people/gossip.glb" id="p_gossip"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_a.glb" id="p_kid_a"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_c.glb" id="p_kid_c"]
 [ext_resource type="PackedScene" path="res://characters/people/kid_d.glb" id="p_kid_d"]
@@ -136,6 +138,7 @@ color_ramp = SubResource("fade_tex")
 script = ExtResource("c")
 config = ExtResource("cfg")
 home = "res://maps/medina/look_test.tscn"
+shop = "res://maps/hanout/hanout.tscn"
 sticker_shader = SubResource("card")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -151,6 +154,9 @@ directional_shadow_mode = 0
 directional_shadow_max_distance = 9.0
 
 [node name="Place" parent="." instance=ExtResource("derb")]
+
+[node name="Door" parent="." instance=ExtResource("door")]
+position = Vector3(-1.85, 0.3, -2.51)
 
 [node name="Simo" type="Node3D" parent="."]
 transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, 0, 0, 0.78)
@@ -248,7 +254,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 1.75, 0,
 metadata/clip = &"idle"
 metadata/hop = 0.15
 
-[node name="busy_gossip_0" parent="Crowd" instance=ExtResource("p_gossip")]
+[node name="busy_woman_a_0" parent="Crowd" instance=ExtResource("p_woman_a")]
 transform = Transform3D(0.5000, 0, -0.8660, 0, 1, 0, 0.8660, 0, 0.5000, 3.9, 0, 1.2)
 metadata/clip = &"act"
 metadata/still = true
@@ -268,14 +274,13 @@ process_material = SubResource("shower")
 draw_pass_1 = SubResource("scrap")
 
 [node name="StreetSound" type="AudioStreamPlayer" parent="."]
-process_mode = 3
 stream = ExtResource("amb")
 bus = &"Ambience"
 
 [node name="SlapSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("slap")
 volume_db = -4.0
-bus = &"Effects"
+bus = &"Slaps"
 
 [node name="SlapHud" parent="." instance=ExtResource("hud")]
 
@@ -286,3 +291,5 @@ sun = NodePath("../Sun")
 world = NodePath("../WorldEnvironment")
 
 [node name="DebugOverlay" parent="." instance=ExtResource("dbg")]
+
+[node name="SongBox" parent="." instance=ExtResource("radio")]

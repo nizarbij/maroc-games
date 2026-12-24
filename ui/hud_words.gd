@@ -10,7 +10,6 @@ extends Resource
 @export var go: String
 @export var lost_title: String
 @export var lost: String
-@export var pause: String
 @export var help_lane: String
 @export var help_jump: String
 @export var help_slide: String
@@ -28,6 +27,7 @@ extends Resource
 @export var round_three: String
 @export var round_four: String
 @export var round_five: String
+@export var round_shop: String
 @export var near: String
 @export var empty: String
 @export var found: String

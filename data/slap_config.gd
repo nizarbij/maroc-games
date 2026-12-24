@@ -18,15 +18,23 @@ extends Resource
 @export var spread: float = 0.034
 ## The flat hand strikes this far outside the raised edge.
 @export var beside: float = 0.022
+## Any hand that comes down on the stickers themselves is at least this good: enough for one of
+## them, when the force is right.
+@export var on_top: float = 0.64
+@export var on_top_spread: float = 0.095
 ## What is left when the wrong gesture is used.
 @export var wrong_gesture: float = 0.30
 ## The right force for one sticker and for the thickest pile, and how far from it still works.
 @export var force_one: float = 0.45
 @export var force_thick: float = 0.82
-@export var force_width: float = 0.24
+@export var force_width: float = 0.19
+## The effect: the hand sweeps under a raised edge, and comes straight down on a flat pile. How
+## far from the right sweep still helps (a full sweep is 1), and what is left without it.
+@export var effect_width: float = 0.75
+@export var no_effect: float = 0.62
 ## A slap this good turns one sticker over. A perfect one turns this share of all the others too.
 @export var turns_from: float = 0.5
-@export var turns_share: float = 1.0
+@export var turns_share: float = 1.5
 ## The pile slides and lies differently afterwards.
 @export var slides: float = 0.03
 @export var feels_within: float = 0.16
@@ -55,14 +63,18 @@ extends Resource
 @export var aim_far: float = 0.12
 @export var hand_speed: float = 0.42
 ## Seconds from no force to all of it; then it goes down again.
-@export var charge_seconds: float = 0.80
+@export var charge_seconds: float = 0.65
+## A full sweep of the hand, in metres on the ground, and how fast the arrow keys make it.
+@export var sweep: float = 0.075
+@export var sweep_speed: float = 4.5
 
 @export_group("The others")
 ## How far they miss, in metres, and in force.
-@export var aim_error: Array[float] = [0.0120, 0.0138]
+@export var aim_error: Array[float] = [0.0142, 0.0150]
 ## Even a bad slap comes down on the pile or just beside it.
 @export var misses_most: float = 0.024
-@export var force_error: Array[float] = [0.10, 0.118]
+@export var force_error: Array[float] = [0.121, 0.130]
+@export var effect_error: Array[float] = [0.51, 0.57]
 @export var wrong_choice: Array[float] = [0.08, 0.12]
 @export var thinks_least: float = 0.45
 @export var thinks_most: float = 1.0

@@ -6,7 +6,6 @@ extends CanvasLayer
 signal play_pressed(points: int)
 signal again_pressed
 signal back_pressed
-signal pause_pressed
 
 const LOSS_COLOR: Color = Color(1.0, 0.42, 0.32)
 const GAIN_COLOR: Color = Color(0.66, 0.96, 0.58)
@@ -30,7 +29,6 @@ var _shown: Array[int] = [0, 0]
 @onready var _count: Control = %Count
 @onready var _end: Control = %EndScreen
 @onready var _end_title: Label = %EndTitle
-@onready var _pause: Label = %PauseLabel
 @onready var _curtain: ColorRect = %Curtain
 @onready var _points: Array[Label] = [%PointsLeft, %PointsRight]
 @onready var _taken: Array[Label] = [%CardsLeft, %CardsRight]
@@ -51,13 +49,12 @@ func _ready() -> void:
 	(%HelpPlay as Label).text = words.ronda_help_play
 	(%HelpTouch as Label).text = words.ronda_help_touch
 	(%HelpPause as Label).text = words.help_pause
-	_pause.text = words.pause
 	(%ShortButton as Button).pressed.connect(play_pressed.emit.bind(config.short_game))
 	(%LongButton as Button).pressed.connect(play_pressed.emit.bind(config.long_game))
 	(%AgainButton as Button).pressed.connect(again_pressed.emit)
 	(%HomeButton as Button).pressed.connect(back_pressed.emit)
 	(%BackButton as Button).pressed.connect(back_pressed.emit)
-	(%PauseButton as Button).pressed.connect(pause_pressed.emit)
+	(%PauseButton as Button).pressed.connect(Menu.toggle)
 	_title.visible = true
 	_panel.visible = false
 	_end.visible = false
@@ -129,10 +126,6 @@ func show_end(title: String, reason: String, prize: int) -> void:
 	(%EndReason as Label).text = reason
 	(%Prize as Control).visible = prize > 0
 	(%PrizeNumber as Label).text = "+%d" % prize
-
-
-func show_pause(paused: bool) -> void:
-	_pause.visible = paused
 
 
 ## Black before another place is shown.

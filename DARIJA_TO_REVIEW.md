@@ -199,7 +199,7 @@ Pour remplacer une voix, déposez votre enregistrement dans `audio/darija/own/<i
 | slap_title | طاق رباڭ | Ta9 Rba9 (cartes retournées à la main) | texte seul | TO REVIEW |
 | slap_subtitle | تصاور المسكة فقنت الدرب | Les images de chewing-gum au coin du derb | texte seul | TO REVIEW |
 | slap_intro | كلشي يحط قد قد. ضرب الكومة: اللي تقلبات ديالك! | Tout le monde met pareil. Frappe la pile : ce qui se retourne est à toi ! | texte seul | TO REVIEW |
-| slap_rule | الجنب طالع: يد مبسوطة حداه. راقدة: يد محفورة فوقها | Un bord relevé : main plate à côté. Bien à plat : main creuse dessus | texte seul | TO REVIEW |
+| slap_rule | الجنب طالع: يد مبسوطة حداه وجرها من تحتو. راقدة: يد محفورة، نيشان | Bord relevé : main plate à côté, balaye par-dessous. À plat : main creuse, tout droit | texte seul | TO REVIEW |
 | slap_start | يالاه نلعبو: 2 دراهم للتصويرة | Allez, on joue : 2 dirhams par image gagnée | texte seul | TO REVIEW |
 | slap_choose | شحال نحطو كل واحد؟ | Combien chacun en met ? | texte seul | TO REVIEW |
 | slap_lay | حطو! | Posez ! | texte seul | TO REVIEW |
@@ -226,6 +226,7 @@ Pour remplacer une voix, déposez votre enregistrement dans `audio/darija/own/<i
 | slap_even | ماكاين لا غالب لا مغلوب | Ni gagnant ni perdant | texte seul | TO REVIEW |
 | slap_help_move | وجه يدك | Déplace ta main | texte seul | TO REVIEW |
 | slap_help_hit | ورك، وطلق فالخضر | Appuie, et lâche dans le vert | texte seul | TO REVIEW |
+| slap_help_effect | لافي: حرك يدك وانت مورك | L'effet : bouge la main en gardant appuyé | texte seul | TO REVIEW |
 | slap_help_change | بدل اليد | Changer de geste | texte seul | TO REVIEW |
 | round_five | الشوط الخامس: طاق رباڭ | Cinquième round : Ta9 Rba9 | texte seul | TO REVIEW |
 | ronda_title | روندا | Ronda (jeu de cartes) | texte seul | TO REVIEW |
@@ -254,3 +255,90 @@ Pour remplacer une voix, déposez votre enregistrement dans `audio/darija/own/<i
 | ronda_help_play | لعبها | La jouer | texte seul | TO REVIEW |
 | ronda_help_touch | ولا ورك عليها | Ou clique dessus | texte seul | TO REVIEW |
 | top_kids | دور! دور! دور! | Tourne ! Tourne ! Tourne ! | kid | TO REVIEW |
+| menu_title | القائمة | Le menu | texte seul | TO REVIEW |
+| menu_resume | كمل اللعب | Reprendre | texte seul | TO REVIEW |
+| menu_manual | كيفاش كتلعب | Comment jouer (manuel) | texte seul | TO REVIEW |
+| menu_level | الصعوبة | Difficulté | texte seul | TO REVIEW |
+| menu_games | بدل اللعبة | Changer de jeu | texte seul | TO REVIEW |
+| menu_sound | الصوت | Le son | texte seul | TO REVIEW |
+| sound_music | الموسيقى | La musique | texte seul | TO REVIEW |
+| sound_crowd | صداع الناس والزنقة | Le bruit des gens et de la rue | texte seul | TO REVIEW |
+| menu_restart | عاود من الأول | Recommencer | texte seul | TO REVIEW |
+| menu_quit | خرج | Quitter | texte seul | TO REVIEW |
+| menu_back | رجع | Retour | texte seul | TO REVIEW |
+| level_easy | ساهلة | Facile | texte seul | TO REVIEW |
+| level_normal | عادية | Normale | texte seul | TO REVIEW |
+| level_hard | واعرة | Difficile | texte seul | TO REVIEW |
+| level_easy_note | عندك الوقت، والخصم كيغلط بزاف | Tu as le temps, l'adversaire se trompe souvent | texte seul | TO REVIEW |
+| level_normal_note | كيف ما كتلعب فالدرب | Comme on joue dans le derb | texte seul | TO REVIEW |
+| level_hard_note | الخصم ما كيرحمش! | L'adversaire est sans pitié ! | texte seul | TO REVIEW |
+| level_restarts | ملي كتبدل الصعوبة، اللعبة كتعاود من الأول | Changer la difficulté recommence la partie | texte seul | TO REVIEW |
+| game_medina | جري فالمدينة | La course dans la médina | texte seul | TO REVIEW |
+| game_rooftop | الطرومبية | La trombia | texte seul | TO REVIEW |
+| game_massa | ماسا | La massa | texte seul | TO REVIEW |
+| game_jemaa | روندا | La ronda | texte seul | TO REVIEW |
+| game_derb | طاق رباڭ | Ta9 Rba9 | texte seul | TO REVIEW |
+| game_hanout | عند مول الحانوت | Chez l'épicier | texte seul | TO REVIEW |
+| rules_medina | وصل السخرة قبل ما يسالي الوقت، جمع الدراهم، وما تخبط فحتى حاجة. إلا طاح السكور للصفر، خسرتي! | Livre les commandes avant la fin du temps, ramasse les dirhams, ne cogne rien. Score à zéro : perdu ! | texte seul | TO REVIEW |
+| rules_rooftop | لوي الخيط وطلقو فالوقت. من بعد جبد ملي الإبرة تكون فالوسط. اللي بقات طرومبيتو كدور ربح، ومن ربح جوج طروح دا الماتش. | Enroule et lâche au bon moment, tire quand l'aiguille est au milieu. La dernière toupie qui tourne gagne ; deux manches gagnent le match. | texte seul | TO REVIEW |
+| rules_massa | اللي سبق لـ 5 بيوت ربح 20 درهم. ورك على التيرة باش تزيد القوة، وبالسهم كدير لافي. فالطريق لمسة وحدة! | Premier à 5 buts : 20 dirhams. Garde appuyé pour la puissance, la flèche donne l'effet. Sur la route, une seule touche ! | texte seul | TO REVIEW |
+| rules_jemaa | الورقة كتاكل بحالها واللي من وراها: 5 كتاكل 5 و6 و7. جوج بحال بحال: روندا. تلاتة: ترينڭا. خويتي الطبلة: ميسة! | Une carte mange sa pareille et la suite. Deux pareilles : ronda. Trois : tringla. Table vidée : missa ! | texte seul | TO REVIEW |
+| rules_derb | كلشي يحط قد قد. الجنب طالع: يد مبسوطة حداه، وجرها من تحتو. الكومة راقدة: يد محفورة نيشان. طلق ملي الشريط يولي خضر، واللي تقلبات ديالك. | Tout le monde met pareil. Bord relevé : main plate à côté et balaye dessous. Pile à plat : main creuse, tout droit. Lâche quand la barre est verte, ce qui se retourne est à toi. | texte seul | TO REVIEW |
+| rules_hanout | شري شنو بغيتي بالدراهم اللي ربحتي فالألعاب. من بعد رجع للدار بالتقضية: هنا كتسالي اللعبة. | Achète ce que tu veux avec l'argent gagné, puis rentre à la maison : c'est la fin du jeu. | texte seul | TO REVIEW |
+| keys_medina | ← →|بدل الصف ↑ / Space|نقز ↓|زحلق E|ضرب بالبلغة Esc|القائمة | Touches de la course | texte seul | TO REVIEW |
+| keys_rooftop | Space|لوي وجبد ← ↑ ↓ →|دفع الطرومبية Esc|القائمة | Touches de la trombia | texte seul | TO REVIEW |
+| keys_massa | ← ↑ ↓ →|جري ووجه Space|تيري E|دوز ولا بدل اللاعب Shift|راوغ ولا قطع Esc|القائمة | Touches de la massa | texte seul | TO REVIEW |
+| keys_jemaa | ← →|ختار الورقة Space|لعبها 1 2 3|ورقة نيشان Esc|القائمة | Touches de la ronda | texte seul | TO REVIEW |
+| keys_derb | ← ↑ ↓ →|وجه يدك Space|ورك وطلق فالخضر Space + ←→|لافي E|بدل اليد Esc|القائمة | Touches de Ta9 Rba9 | texte seul | TO REVIEW |
+| keys_hanout | ← ↑ ↓ →|ختار السلعة Space|شري E|رجعها Esc|القائمة | Touches de l'épicerie | texte seul | TO REVIEW |
+| round_shop | الحانوت: صرف فلوسك | L'épicerie : dépense ton argent | texte seul | TO REVIEW |
+| shop_title | مول الحانوت | L'épicier | texte seul | TO REVIEW |
+| shop_subtitle | صرف الدراهم اللي ربحتي | Dépense les dirhams que tu as gagnés | texte seul | TO REVIEW |
+| shop_intro | البسكوي، العصير، الخبز والسكر... كلشي كاين! شري شنو بغيتي، ورجع بيه للدار. | Biscuits, jus, pain, sucre… il y a de tout ! Achète ce que tu veux et rentre avec. | texte seul | TO REVIEW |
+| shop_start | دخل للحانوت | Entrer | texte seul | TO REVIEW |
+| shop_hello | مرحبا آ سيمو! آش حب الخاطر؟ | Bienvenue Simo ! Qu'est-ce qui te ferait plaisir ? | texte seul | TO REVIEW |
+| shop_thanks_1 | بالصحة والراحة! | À ta santé ! | texte seul | TO REVIEW |
+| shop_thanks_2 | هاك آ وليدي | Tiens mon petit | texte seul | TO REVIEW |
+| shop_thanks_3 | ختيار ديال المعلم! | Un choix de maître ! | texte seul | TO REVIEW |
+| shop_returned | ماشي مشكل، ها فلوسك | Pas de souci, voilà ton argent | texte seul | TO REVIEW |
+| shop_no_money | فلوسك ما كافياش! | Tu n'as pas assez ! | texte seul | TO REVIEW |
+| shop_bye | بالسلامة! سلم على الواليدة | Au revoir ! Passe le bonjour à ta mère | texte seul | TO REVIEW |
+| shop_list | التقضية | Les courses | texte seul | TO REVIEW |
+| shop_empty | القفة مازال خاوية | Le panier est encore vide | texte seul | TO REVIEW |
+| shop_total | المجموع | Total | texte seul | TO REVIEW |
+| shop_dirhams | درهم | dirhams | texte seul | TO REVIEW |
+| shop_home | رجع للدار | Rentrer à la maison | texte seul | TO REVIEW |
+| shop_earn | لعب وربح الفلوس | Jouer pour gagner de l'argent | texte seul | TO REVIEW |
+| shop_help_choose | ختار السلعة | Choisir | texte seul | TO REVIEW |
+| shop_help_buy | شري | Acheter | texte seul | TO REVIEW |
+| shop_help_back | رجعها | La rendre | texte seul | TO REVIEW |
+| home_arrives | سيمو راجع للدار... | Simo rentre à la maison… | texte seul | TO REVIEW |
+| home_title | سالات اللعبة | Fin du jeu | texte seul | TO REVIEW |
+| home_full | نهار طويل: جري، طرومبية، ماسا، روندا وطاق رباڭ... وسيمو رجع للدار بالتقضية ديالو! | Une longue journée : course, trombia, massa, ronda, Ta9 Rba9… et Simo rentre avec ses courses ! | texte seul | TO REVIEW |
+| home_empty | سيمو رجع للدار بيديه خاويين... المرة الجاية يربح الفلوس ويشري! | Simo rentre les mains vides… La prochaine fois il gagnera de quoi acheter ! | texte seul | TO REVIEW |
+| home_spent | صرفتي %d درهم | Tu as dépensé %d dirhams | texte seul | TO REVIEW |
+| home_again | عاود اللعبة من الأول | Recommencer le jeu | texte seul | TO REVIEW |
+| good_0 | Biscuit Caramel | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_1 | Fusée | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_2 | Loco | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_3 | 6 Sandwiches | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_4 | Apache | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_5 | Solty | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_6 | Prince | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_7 | Oranjis | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_8 | Diafy | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_9 | Tango | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_10 | Tagger | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_11 | Fakiat | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_12 | Assiri Avocat Amandes | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_13 | عصيري فراولة | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_14 | Assiri Panaché | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_15 | عصيري خوخ مشمش | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_16 | Perly | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_17 | مصاصة | Produit : sucette | texte seul | TO REVIEW |
+| good_18 | 7up | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_19 | Rialto | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
+| good_20 | أتاي | Produit : thé vert | texte seul | TO REVIEW |
+| good_21 | قالب السكر | Produit : pain de sucre | texte seul | TO REVIEW |
+| good_22 | خبزة | Produit : pain rond | texte seul | TO REVIEW |
+| good_23 | OK | Produit : nom écrit sur l'emballage | texte seul | TO REVIEW |
