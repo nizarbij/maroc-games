@@ -27,7 +27,7 @@ It is not a commercial project and not a finished game. It is an attempt to keep
 
 ## Play
 
-You need **Godot 4.8** (free, nothing to install) and about 5 GB of free disk space. There is no ready-made download of the game yet.
+You need **Godot 4.8** (free, nothing to install) and about 4 GB of free disk space. There is no ready-made download of the game yet.
 
 1. Download [Godot 4.8](https://godotengine.org/download), the standard version, and unzip it.
 2. Get the project. It weighs about 1 GB, so take only the latest version:

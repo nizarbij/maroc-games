@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ld0am1wspnkk"
-path="res://.godot/imported/kid_f_kid_f_body.png-884a4b37ea2f8ceb88bc2e0b2b33de28.ctex"
+path.s3tc="res://.godot/imported/kid_f_kid_f_body.png-884a4b37ea2f8ceb88bc2e0b2b33de28.s3tc.ctex"
+path.etc2="res://.godot/imported/kid_f_kid_f_body.png-884a4b37ea2f8ceb88bc2e0b2b33de28.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a4029683e4519e2cf640bebaa07663df"
@@ -14,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/people/kid_f_kid_f_body.png"
-dest_files=["res://.godot/imported/kid_f_kid_f_body.png-884a4b37ea2f8ceb88bc2e0b2b33de28.ctex"]
+dest_files=["res://.godot/imported/kid_f_kid_f_body.png-884a4b37ea2f8ceb88bc2e0b2b33de28.s3tc.ctex", "res://.godot/imported/kid_f_kid_f_body.png-884a4b37ea2f8ceb88bc2e0b2b33de28.etc2.ctex"]
 
 [params]
 

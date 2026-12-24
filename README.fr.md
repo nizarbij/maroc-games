@@ -27,7 +27,7 @@ Ce n'est ni un projet commercial ni un jeu terminé. C'est une façon de garder 
 
 ## Jouer
 
-Il faut **Godot 4.8** (gratuit, rien à installer) et environ 5 Go de place sur le disque. Il n'y a pas encore de version prête à télécharger.
+Il faut **Godot 4.8** (gratuit, rien à installer) et environ 4 Go de place sur le disque. Il n'y a pas encore de version prête à télécharger.
 
 1. Télécharge [Godot 4.8](https://godotengine.org/download), version standard, et décompresse-le.
 2. Récupère le projet. Il pèse environ 1 Go, alors ne prends que la dernière version :

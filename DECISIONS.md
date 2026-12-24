@@ -105,5 +105,10 @@ Choices made where the build prompt was open. Newest milestone last.
 3. A 65 m tram blocks every lane. Proposed: it always clears before the player arrives. Needed by Milestone 4.
 4. Events from behind or the side break the "view distance" rule. Proposed: they get a minimum warning time instead. Needed by Milestone 3.
 5. Fès route: Bou Inania should come second, not fourth. See `references/medina/ROUTE.md`.
+
+## The public repository
+
+| Topic | Decision | Reason |
+|---|---|---|
 | Licence of the code | MIT (`LICENSE`) | The simplest licence for an open project that welcomes contributions. Models, sounds and pictures keep the licences of `CREDITS.md` |
 | Pictures of the README | Folder `docs/`, with a `.gdignore` | Godot does not import them into the game |

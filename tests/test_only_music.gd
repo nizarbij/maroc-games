@@ -1,6 +1,7 @@
 extends GutTest
 ## The owner wants the Andalusian music, the soft sound of the dirhams, and the street recordings
 ## they chose (the songs of the radio are in test_songs.gd). Whatever else plays must be on a muted bus.
+## The music that is not in the public repository may be missing: then nothing plays in its place.
 
 const ROUNDS: Dictionary[String, Array] = {
 	"res://maps/medina/look_test.tscn": ["andalusi_fes.ogg", "casa_street.ogg"],
@@ -19,10 +20,11 @@ func test_only_the_music_can_be_heard() -> void:
 		await wait_physics_frames(5)
 		var heard: Array[String] = []
 		for node: Node in _players(round_scene):
-			if node.get("bus") not in [&"Effects", &"Coins", &"SongLeft", &"SongRight"] and node.get_parent() is not SongBox:
+			if node.get("bus") not in [&"Effects", &"Coins", &"SongLeft", &"SongRight"] and node.get_parent() is not SongBox and node.get("stream") != null:
 				heard.append((node.get("stream") as AudioStream).resource_path.get_file())
 		heard.sort()
-		assert_eq(heard, Array(ROUNDS[path], TYPE_STRING, &"", null), path)
+		var here: Array = ROUNDS[path].filter(func(file: String) -> bool: return ResourceLoader.exists("res://audio/" + file))
+		assert_eq(heard, Array(here, TYPE_STRING, &"", null), path)
 
 
 ## The songs of the supporters: one group on the left, the other on the right, equally loud.
