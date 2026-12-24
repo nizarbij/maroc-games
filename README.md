@@ -39,7 +39,7 @@ You need **Godot 4.8** (free, nothing to install) and about 4 GB of free disk sp
 4. Wait for the first import. It takes several minutes, and only happens once.
 5. Press **F5**.
 
-The game was made and tested on Windows with a dedicated graphics card.
+The game was made and tested on Windows, on a PC with integrated graphics (AMD Radeon 680M). A big graphics card is not needed.
 
 ## Controls
 

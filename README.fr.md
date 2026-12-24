@@ -39,7 +39,7 @@ Il faut **Godot 4.8** (gratuit, rien à installer) et environ 4 Go de place sur 
 4. Attends la fin de la première importation. Elle prend plusieurs minutes, une seule fois.
 5. Appuie sur **F5**.
 
-Le jeu a été créé et testé sous Windows avec une carte graphique dédiée.
+Le jeu a été créé et testé sous Windows, sur un PC avec une puce graphique intégrée (AMD Radeon 680M). Pas besoin d’une grosse carte graphique.
 
 ## Les touches
 
