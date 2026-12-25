@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://my87mucjac1q"
-path="res://.godot/imported/grocer_rb_body.png-dace472536ec85fa3da9fcc06c8d4e75.ctex"
+path.s3tc="res://.godot/imported/grocer_rb_body.png-dace472536ec85fa3da9fcc06c8d4e75.s3tc.ctex"
+path.etc2="res://.godot/imported/grocer_rb_body.png-dace472536ec85fa3da9fcc06c8d4e75.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2429b651e2eb9b50514380871cfbefeb"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/people/grocer_rb_body.png"
-dest_files=["res://.godot/imported/grocer_rb_body.png-dace472536ec85fa3da9fcc06c8d4e75.ctex"]
+dest_files=["res://.godot/imported/grocer_rb_body.png-dace472536ec85fa3da9fcc06c8d4e75.s3tc.ctex", "res://.godot/imported/grocer_rb_body.png-dace472536ec85fa3da9fcc06c8d4e75.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

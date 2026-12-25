@@ -23,11 +23,8 @@ const REASON_AFTER: float = 1.3
 @export var smallest_popup: int = 15
 ## The scene of the next round. Without one, its buttons stay hidden.
 @export_file("*.tscn") var next_round: String
-@export_file("*.tscn") var third_round: String
-@export_file("*.tscn") var fourth_round: String
-@export_file("*.tscn") var fifth_round: String
-## Where the money is spent.
-@export_file("*.tscn") var shop: String
+## The keys are shown at the start of a run, while the street is still free.
+@export var help_seconds: float = 6.0
 @export_range(0.1, 2.0, 0.1) var leave_seconds: float = 0.3
 
 var _distance: float = 0.0
@@ -41,6 +38,7 @@ var _toast_left: float = 0.0
 var _warning_left: float = 0.0
 var _time: float = 0.0
 var _leaving: bool = false
+var _help_left: float = 0.0
 var _going_to: String = ""
 ## Opens the black curtain. Stopped when the player leaves before it is open, or the two would fight.
 var _opening: Tween
@@ -48,7 +46,6 @@ var _opening: Tween
 @onready var _curtain: ColorRect = %Curtain
 @onready var _title_screen: Control = %TitleScreen
 @onready var _play_button: Button = %PlayButton
-@onready var _intro: Label = %Intro
 @onready var _floating: Array[Node] = %Floating.get_children()
 @onready var _run_panel: Control = %RunPanel
 @onready var _pause_button: Button = %PauseButton
@@ -77,11 +74,9 @@ var _opening: Tween
 @onready var _end_purse: Label = %EndPurse
 @onready var _again_button: Button = %AgainButton
 @onready var _next_button: Button = %RoundTwoButton
-@onready var _next_title_button: Button = %RoundTwoTitle
-@onready var _third_title_button: Button = %RoundThreeTitle
-@onready var _fourth_title_button: Button = %RoundFourTitle
-@onready var _fifth_title_button: Button = %RoundFiveTitle
-@onready var _shop_title_button: Button = %ShopTitle
+@onready var _games: GameCards = %Games
+@onready var _help: Control = %Help
+@onready var _intro: Label = %Intro
 
 
 func _ready() -> void:
@@ -108,16 +103,9 @@ func _ready() -> void:
 	_play_button.pressed.connect(EventBus.jump_requested.emit)
 	_again_button.pressed.connect(EventBus.jump_requested.emit)
 	_next_button.pressed.connect(_leave_for.bind(next_round))
-	_next_title_button.pressed.connect(_leave_for.bind(next_round))
-	_third_title_button.pressed.connect(_leave_for.bind(third_round))
-	_third_title_button.visible = third_round != ""
-	_fourth_title_button.pressed.connect(_leave_for.bind(fourth_round))
-	_fourth_title_button.visible = fourth_round != ""
-	_fifth_title_button.pressed.connect(_leave_for.bind(fifth_round))
-	_fifth_title_button.visible = fifth_round != ""
-	_shop_title_button.pressed.connect(_leave_for.bind(shop))
-	_shop_title_button.visible = shop != ""
-	_next_title_button.visible = next_round != ""
+	_games.chosen.connect(_choose)
+	# A street that is a card itself needs no second button.
+	_play_button.visible = owner == null or owner.scene_file_path not in GameMenu.SCENES.values()
 	_write_words()
 	_on_run_state_changed(RunController.State.READY)
 	_curtain.visible = true
@@ -133,11 +121,6 @@ func _write_words() -> void:
 	_play_button.text = words.play
 	_again_button.text = words.again
 	_next_button.text = words.round_two
-	_next_title_button.text = words.round_two
-	_third_title_button.text = words.round_three
-	_fourth_title_button.text = words.round_four
-	_fifth_title_button.text = words.round_five
-	_shop_title_button.text = words.round_shop
 	(%HelpLane as Label).text = words.help_lane
 	(%HelpJump as Label).text = words.help_jump
 	(%HelpSlide as Label).text = words.help_slide
@@ -145,9 +128,22 @@ func _write_words() -> void:
 	(%HelpPause as Label).text = words.help_pause
 
 
-## The story of the map, under the title.
+## The story of the map, told while the run starts.
 func show_intro(text: String) -> void:
 	_intro.text = text
+
+
+func _show_help(shown: bool) -> void:
+	_help.visible = shown
+	_intro.visible = shown
+
+
+## The card of this very street starts the run; the others lead somewhere else.
+func _choose(scene: String) -> void:
+	if owner != null and scene == owner.scene_file_path:
+		EventBus.jump_requested.emit()
+	else:
+		_leave_for(scene)
 
 
 ## The next place is read from the disk behind the black curtain, without freezing the window.
@@ -179,6 +175,9 @@ func _process(delta: float) -> void:
 	_change_left = _fade(_change_label, _change_left - delta, CHANGE_SECONDS)
 	_toast_left = _fade(_toast_label, _toast_left - delta, TOAST_SECONDS)
 	_warning_left = _fade(_warning_label, _warning_left - delta, WARNING_SECONDS)
+	if _run_panel.visible and _help_left > 0.0:
+		_help_left -= delta
+		_show_help(_help_left > 0.0)
 	if _title_screen.visible:
 		_time += delta
 		# Coins and babouches float in front of the gate; the button breathes.
@@ -215,6 +214,10 @@ func _on_run_state_changed(state: RunController.State) -> void:
 	var over: bool = state == RunController.State.GAME_OVER or state == RunController.State.WIN
 	_title_screen.visible = state == RunController.State.READY
 	_run_panel.visible = running
+	if state == RunController.State.READY:
+		_help_left = help_seconds
+		_games.take_focus.call_deferred()
+	_show_help(running and _help_left > 0.0)
 	_errand_box.visible = _has_errand
 	_combo_label.visible = _combo > 1
 	_end_panel.visible = over

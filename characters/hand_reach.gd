@@ -20,6 +20,10 @@ var hollow: Array[float] = [0.0, 0.0]
 ## Degrees of a hand closed around a handle: the palm, the fingers, and the thumb across them.
 ## Zero: not closed.
 var grips: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
+## For a right hand with real fingers: degrees each bone curls (x) and leans aside (y), and how
+## quickly it gets there: about the share of the way in a tenth of a second.
+var fingers: Dictionary[StringName, Vector2] = {}
+var fingers_speed: float = 12.0
 ## Seen through their own eyes: without the head, which would be in the way.
 var headless: bool = false
 ## A hand that is left to the animation.
@@ -41,6 +45,7 @@ var _fingers: Array[PackedInt32Array] = []
 var _neck: int
 ## Where the palm looks, seen from the bone of each hand.
 var _palms: PackedVector3Array = []
+var _fingers_now: Dictionary[StringName, Vector2] = {}
 
 
 func setup(skeleton: Skeleton3D) -> void:
@@ -65,6 +70,17 @@ func setup(skeleton: Skeleton3D) -> void:
 		_palms.append(rest.basis.inverse() * (fingers.cross(thumb) * (1.0 if side == "Left" else -1.0)).normalized())
 
 
+## A hand with real fingers knows its palm from its knuckles.
+func has_fingers() -> bool:
+	return get_skeleton().find_bone("RightLittle1") >= 0
+
+
+func palm_from_fingers() -> void:
+	var skeleton: Skeleton3D = get_skeleton()
+	var across: Vector3 = skeleton.get_bone_rest(skeleton.find_bone("RightIndex1")).origin - skeleton.get_bone_rest(skeleton.find_bone("RightLittle1")).origin
+	_palms[RIGHT] = across.slide(Vector3.UP).normalized().cross(Vector3.UP)
+
+
 ## The palm as it really looks, straight away from the knuckles. The rounds with cards keep the older
 ## measure, half turned to the thumb: their hands were placed with it.
 func palms_from_knuckles() -> void:
@@ -78,7 +94,7 @@ func _physics_process(_delta: float) -> void:
 	_lean_before = lean
 
 
-func _process_modification_with_delta(_delta: float) -> void:
+func _process_modification_with_delta(delta: float) -> void:
 	var skeleton: Skeleton3D = get_skeleton()
 	var share: float = Engine.get_physics_interpolation_fraction()
 	for side: int in 2:
@@ -92,6 +108,11 @@ func _process_modification_with_delta(_delta: float) -> void:
 			_close(skeleton, side, Vector3.ONE * hollow[side], 0.0)
 		elif grips[side] != Vector3.ZERO:
 			_close(skeleton, side, Vector3(grips[side].x, grips[side].y, 0.0), grips[side].z)
+	for bone: StringName in fingers:
+		var now: Vector2 = (_fingers_now.get(bone, Vector2.ZERO) as Vector2).lerp(fingers[bone], 1.0 - exp(-delta * fingers_speed))
+		_fingers_now[bone] = now
+		var i: int = skeleton.find_bone(bone)
+		skeleton.set_bone_pose_rotation(i, skeleton.get_bone_rest(i).basis.get_rotation_quaternion() * Quaternion(Vector3.RIGHT, deg_to_rad(now.x)) * Quaternion(Vector3.BACK, deg_to_rad(now.y)))
 	if headless:
 		skeleton.set_bone_pose_scale(_neck, Vector3.ONE * 0.001)
 

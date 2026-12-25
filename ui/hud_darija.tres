@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 title = "بابوش"
-subtitle = "جري فدروب فاس"
+subtitle = "ختار لعبتك"
 play = "لعب"
 again = "عاود لعب"
 go = "يالله أ سيمو!"

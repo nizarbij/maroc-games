@@ -387,8 +387,9 @@ def speech():
     return "\n".join(out)
 
 
-def hud_words(script="ui/hud_words.gd", kind="HudWords"):
-    names = [line.split("var ")[1].split(":")[0] for line in (ROOT / script).read_text(encoding="utf-8").splitlines() if line.startswith("@export var")]
+def hud_words(script="ui/hud_words.gd", kind="HudWords", base=None):
+    """`base` is the script that `script` extends, if it has words too."""
+    names = [line.split("var ")[1].split(":")[0] for file in (base, script) if file for line in (ROOT / file).read_text(encoding="utf-8").splitlines() if line.startswith("@export var")]
     out = [f'[gd_resource type="Resource" script_class="{kind}" format=3]', "", f'[ext_resource type="Script" path="res://{script}" id="1"]', "", "[resource]", 'script = ExtResource("1")']
     return "\n".join(out + [f'{n} = "{WORDS[n][0]}"' for n in names] + [""])
 
@@ -413,7 +414,10 @@ write("maps/shared/darija_voices.tres", speech())
 write("ui/hud_darija.tres", hud_words())
 write("maps/rooftop/top_words.tres", hud_words("data/top_words.gd", "TopWords"))
 write("maps/massa/massa_words.tres", hud_words("data/massa_words.gd", "MassaWords"))
-write("maps/jemaa/ronda_words.tres", hud_words("data/ronda_words.gd", "RondaWords"))
+write("maps/jemaa/ronda_words.tres", hud_words("data/ronda_words.gd", "RondaWords", "data/card_words.gd"))
+write("maps/biy/biy_words.tres", hud_words("data/biy_words.gd", "BiyWords", "data/card_words.gd"))
+write("maps/riad/dama_words.tres", hud_words("data/dama_words.gd", "DamaWords", "data/card_words.gd"))
+write("maps/jemaa/hez_words.tres", hud_words("data/hez_words.gd", "HezWords", "data/card_words.gd"))
 write("maps/derb/slap_words.tres", hud_words("data/slap_words.gd", "SlapWords"))
 write("maps/hanout/shop_words.tres", hud_words("data/shop_words.gd", "ShopWords"))
 write("ui/menu_words.tres", hud_words("data/menu_words.gd", "MenuWords"))

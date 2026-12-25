@@ -7,11 +7,12 @@
 [ext_resource type="Texture2D" path="res://ui/art/title_back.png" id="title_back"]
 [ext_resource type="Texture2D" path="res://ui/art/title_arch.png" id="title_arch"]
 [ext_resource type="Texture2D" path="res://ui/art/star.png" id="star"]
-[ext_resource type="Texture2D" path="res://ui/art/coin_1.png" id="coin_1"]
 [ext_resource type="Texture2D" path="res://ui/art/coin_5.png" id="coin_5"]
 [ext_resource type="Texture2D" path="res://ui/art/coin_10.png" id="coin_10"]
 [ext_resource type="Texture2D" path="res://ui/art/babouches.png" id="babouches"]
 [ext_resource type="Texture2D" path="res://ui/art/plaque.png" id="plaque"]
+[ext_resource type="Script" path="res://ui/game_cards.gd" id="cards"]
+[ext_resource type="PackedScene" path="res://ui/game_card.tscn" id="card"]
 [ext_resource type="FontFile" path="res://ui/fonts/Cairo.ttf" id="cairo"]
 
 [sub_resource type="StyleBoxFlat" id="round"]
@@ -426,17 +427,17 @@ anchor_top = 0
 anchor_right = 1
 anchor_bottom = 0
 offset_left = 0.0
-offset_top = 44.0
+offset_top = 2.0
 offset_right = 0.0
-offset_bottom = 232.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 text_direction = 2
-theme_override_font_sizes/font_size = 168
+theme_override_font_sizes/font_size = 118
 text = ""
 horizontal_alignment = 1
 theme_override_colors/font_color = Color(1, 0.8, 0.3, 1)
-theme_override_constants/outline_size = 44
+theme_override_constants/outline_size = 34
 mouse_filter = 2
 
 [node name="Subtitle" type="Label" parent="TitleScreen"]
@@ -447,47 +448,16 @@ anchor_top = 0
 anchor_right = 1
 anchor_bottom = 0
 offset_left = 0.0
-offset_top = 222.0
+offset_top = 148.0
 offset_right = 0.0
-offset_bottom = 276.0
+offset_bottom = 196.0
 grow_horizontal = 2
 grow_vertical = 2
 text_direction = 2
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 32
 text = ""
 horizontal_alignment = 1
 theme_override_constants/outline_size = 10
-mouse_filter = 2
-
-[node name="IntroBox" type="PanelContainer" parent="TitleScreen"]
-anchors_preset = -1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -232.0
-offset_top = 284.0
-offset_right = 232.0
-offset_bottom = 396.0
-grow_horizontal = 2
-mouse_filter = 2
-
-[node name="Intro" type="Label" parent="TitleScreen"]
-unique_name_in_owner = true
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0
-anchor_right = 0.5
-anchor_bottom = 0
-offset_left = -300.0
-offset_top = 286.0
-offset_right = 300.0
-offset_bottom = 392.0
-grow_horizontal = 2
-grow_vertical = 2
-text_direction = 2
-theme_override_font_sizes/font_size = 24
-text = ""
-horizontal_alignment = 1
-theme_override_constants/outline_size = 6
 mouse_filter = 2
 
 [node name="Floating" type="Control" parent="TitleScreen"]
@@ -502,13 +472,13 @@ mouse_filter = 2
 [node name="Babouches" type="TextureRect" parent="TitleScreen/Floating"]
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1
+anchor_top = 0
 anchor_right = 0.5
-anchor_bottom = 1
-offset_left = -150.0
-offset_top = -312.0
-offset_right = 150.0
-offset_bottom = -122.0
+anchor_bottom = 0
+offset_left = -440.0
+offset_top = 28.0
+offset_right = -240.0
+offset_bottom = 158.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -519,13 +489,13 @@ stretch_mode = 5
 [node name="Coin10" type="TextureRect" parent="TitleScreen/Floating"]
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1
+anchor_top = 0
 anchor_right = 0.5
-anchor_bottom = 1
-offset_left = 176.0
-offset_top = -272.0
-offset_right = 314.0
-offset_bottom = -134.0
+anchor_bottom = 0
+offset_left = 236.0
+offset_top = 42.0
+offset_right = 346.0
+offset_bottom = 152.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -536,13 +506,13 @@ stretch_mode = 5
 [node name="Coin5" type="TextureRect" parent="TitleScreen/Floating"]
 anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 1
+anchor_top = 0
 anchor_right = 0.5
-anchor_bottom = 1
-offset_left = -300.0
-offset_top = -262.0
-offset_right = -176.0
-offset_bottom = -138.0
+anchor_bottom = 0
+offset_left = 352.0
+offset_top = 70.0
+offset_right = 438.0
+offset_bottom = 156.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -550,22 +520,22 @@ texture = ExtResource("coin_5")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Coin1" type="TextureRect" parent="TitleScreen/Floating"]
-anchors_preset = -1
+[node name="Games" type="HFlowContainer" parent="TitleScreen"]
+unique_name_in_owner = true
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 1
 anchor_right = 0.5
-anchor_bottom = 1
-offset_left = -396.0
-offset_top = -222.0
-offset_right = -300.0
-offset_bottom = -126.0
+offset_left = -570.0
+offset_top = 212.0
+offset_right = 570.0
+offset_bottom = 570.0
 grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("coin_1")
-expand_mode = 1
-stretch_mode = 5
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+alignment = 1
+script = ExtResource("cards")
+card = ExtResource("card")
 
 [node name="PlayButton" type="Button" parent="TitleScreen"]
 unique_name_in_owner = true
@@ -585,113 +555,39 @@ text = ""
 focus_mode = 0
 text_direction = 2
 
-[node name="RoundTwoTitle" type="Button" parent="TitleScreen"]
-unique_name_in_owner = true
-visible = false
-anchors_preset = -1
-anchor_left = 1
-anchor_top = 1
-anchor_right = 1
-anchor_bottom = 1
-offset_left = -430.0
-offset_top = -116.0
-offset_right = -30.0
-offset_bottom = -52.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 28
-text = ""
-focus_mode = 0
-text_direction = 2
-
-[node name="RoundThreeTitle" type="Button" parent="TitleScreen"]
-unique_name_in_owner = true
-visible = false
-anchors_preset = -1
-anchor_left = 1
-anchor_top = 1
-anchor_right = 1
-anchor_bottom = 1
-offset_left = -430.0
-offset_top = -188.0
-offset_right = -30.0
-offset_bottom = -124.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 28
-text = ""
-focus_mode = 0
-text_direction = 2
-
-[node name="RoundFourTitle" type="Button" parent="TitleScreen"]
-unique_name_in_owner = true
-visible = false
-anchors_preset = -1
-anchor_left = 1
-anchor_top = 1
-anchor_right = 1
-anchor_bottom = 1
-offset_left = -430.0
-offset_top = -260.0
-offset_right = -30.0
-offset_bottom = -196.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 28
-text = ""
-focus_mode = 0
-text_direction = 2
-
-[node name="RoundFiveTitle" type="Button" parent="TitleScreen"]
-unique_name_in_owner = true
-visible = false
-anchors_preset = -1
-anchor_left = 1
-anchor_top = 1
-anchor_right = 1
-anchor_bottom = 1
-offset_left = -430.0
-offset_top = -332.0
-offset_right = -30.0
-offset_bottom = -268.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 28
-text = ""
-focus_mode = 0
-text_direction = 2
-
-[node name="ShopTitle" type="Button" parent="TitleScreen"]
-unique_name_in_owner = true
-visible = false
-anchors_preset = -1
-anchor_left = 1
-anchor_top = 1
-anchor_right = 1
-anchor_bottom = 1
-offset_left = -430.0
-offset_top = -404.0
-offset_right = -30.0
-offset_bottom = -340.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 28
-text = ""
-focus_mode = 0
-text_direction = 2
-
 [node name="WalletBox" parent="TitleScreen" instance=ExtResource("wallet")]
 
-[node name="Help" type="HBoxContainer" parent="TitleScreen"]
+[node name="Intro" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("theme")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 176.0
+offset_right = 400.0
+offset_bottom = 282.0
+grow_horizontal = 2
+text_direction = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+theme_override_constants/outline_size = 8
+mouse_filter = 2
+
+[node name="Help" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+theme = ExtResource("theme")
 anchors_preset = -1
 anchor_left = 0
 anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
 offset_left = 20.0
-offset_top = -38.0
+offset_top = -92.0
 offset_right = -20.0
-offset_bottom = -6.0
+offset_bottom = -60.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -699,13 +595,13 @@ layout_direction = 3
 mouse_filter = 2
 theme_override_constants/separation = 30
 
-[node name="Lane" type="HBoxContainer" parent="TitleScreen/Help"]
+[node name="Lane" type="HBoxContainer" parent="Help"]
 layout_mode = 2
 layout_direction = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Key" type="Label" parent="TitleScreen/Help/Lane"]
+[node name="Key" type="Label" parent="Help/Lane"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("cairo")
 theme_override_font_sizes/font_size = 20
@@ -715,7 +611,7 @@ theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="HelpLane" type="Label" parent="TitleScreen/Help/Lane"]
+[node name="HelpLane" type="Label" parent="Help/Lane"]
 unique_name_in_owner = true
 layout_mode = 2
 text_direction = 2
@@ -725,13 +621,13 @@ horizontal_alignment = 1
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="Jump" type="HBoxContainer" parent="TitleScreen/Help"]
+[node name="Jump" type="HBoxContainer" parent="Help"]
 layout_mode = 2
 layout_direction = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Key" type="Label" parent="TitleScreen/Help/Jump"]
+[node name="Key" type="Label" parent="Help/Jump"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("cairo")
 theme_override_font_sizes/font_size = 20
@@ -741,7 +637,7 @@ theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="HelpJump" type="Label" parent="TitleScreen/Help/Jump"]
+[node name="HelpJump" type="Label" parent="Help/Jump"]
 unique_name_in_owner = true
 layout_mode = 2
 text_direction = 2
@@ -751,13 +647,13 @@ horizontal_alignment = 1
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="Slide" type="HBoxContainer" parent="TitleScreen/Help"]
+[node name="Slide" type="HBoxContainer" parent="Help"]
 layout_mode = 2
 layout_direction = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Key" type="Label" parent="TitleScreen/Help/Slide"]
+[node name="Key" type="Label" parent="Help/Slide"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("cairo")
 theme_override_font_sizes/font_size = 20
@@ -767,7 +663,7 @@ theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="HelpSlide" type="Label" parent="TitleScreen/Help/Slide"]
+[node name="HelpSlide" type="Label" parent="Help/Slide"]
 unique_name_in_owner = true
 layout_mode = 2
 text_direction = 2
@@ -777,13 +673,13 @@ horizontal_alignment = 1
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="Throw" type="HBoxContainer" parent="TitleScreen/Help"]
+[node name="Throw" type="HBoxContainer" parent="Help"]
 layout_mode = 2
 layout_direction = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Key" type="Label" parent="TitleScreen/Help/Throw"]
+[node name="Key" type="Label" parent="Help/Throw"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("cairo")
 theme_override_font_sizes/font_size = 20
@@ -793,7 +689,7 @@ theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="HelpThrow" type="Label" parent="TitleScreen/Help/Throw"]
+[node name="HelpThrow" type="Label" parent="Help/Throw"]
 unique_name_in_owner = true
 layout_mode = 2
 text_direction = 2
@@ -803,13 +699,13 @@ horizontal_alignment = 1
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="Pause" type="HBoxContainer" parent="TitleScreen/Help"]
+[node name="Pause" type="HBoxContainer" parent="Help"]
 layout_mode = 2
 layout_direction = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Key" type="Label" parent="TitleScreen/Help/Pause"]
+[node name="Key" type="Label" parent="Help/Pause"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("cairo")
 theme_override_font_sizes/font_size = 20
@@ -819,7 +715,7 @@ theme_override_colors/font_color = Color(1, 0.84, 0.4, 1)
 theme_override_constants/outline_size = 6
 mouse_filter = 2
 
-[node name="HelpPause" type="Label" parent="TitleScreen/Help/Pause"]
+[node name="HelpPause" type="Label" parent="Help/Pause"]
 unique_name_in_owner = true
 layout_mode = 2
 text_direction = 2

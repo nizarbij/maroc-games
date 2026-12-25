@@ -4,13 +4,16 @@ extends CanvasLayer
 ## the level or goes to another game. It never needs to know the game under it: a round is
 ## found by its scene file.
 
-const GAMES: Array[String] = ["medina", "rooftop", "massa", "jemaa", "derb", "hanout"]
+const GAMES: Array[String] = ["medina", "rooftop", "massa", "jemaa", "derb", "dama", "biy", "hez", "hanout"]
 const SCENES: Dictionary[String, String] = {
 	"medina": "res://maps/medina/look_test.tscn",
 	"rooftop": "res://maps/rooftop/rooftop.tscn",
 	"massa": "res://maps/massa/massa.tscn",
 	"jemaa": "res://maps/jemaa/jemaa.tscn",
 	"derb": "res://maps/derb/derb.tscn",
+	"dama": "res://maps/riad/riad.tscn",
+	"biy": "res://maps/biy/biy.tscn",
+	"hez": "res://maps/jemaa/hez.tscn",
 	"hanout": "res://maps/hanout/hanout.tscn",
 }
 const MOST_KEYS: int = 6
@@ -57,7 +60,7 @@ func _ready() -> void:
 	(%LevelRestarts as Label).text = words.level_restarts
 	for i: int in GAMES.size():
 		var card: Button = get_node("%%Game%d" % i)
-		(card.get_node("Name") as Label).text = "%d. %s" % [i + 1, _name_of(GAMES[i])]
+		(card.get_node("Name") as Label).text = "%d. %s" % [i + 1, name_of(GAMES[i])]
 		card.pressed.connect(go_to.bind(SCENES[GAMES[i]]))
 	_open_button.pressed.connect(toggle)
 	(%ResumeButton as Button).pressed.connect(close)
@@ -150,7 +153,7 @@ func _explain_this() -> void:
 func explain(which: int) -> void:
 	_explained = posmod(which, GAMES.size())
 	var game: String = GAMES[_explained]
-	(%ManualName as Label).text = _name_of(game)
+	(%ManualName as Label).text = name_of(game)
 	(%ManualRules as Label).text = words.get("rules_" + game)
 	var lines: PackedStringArray = (words.get("keys_" + game) as String).split("\n")
 	for i: int in MOST_KEYS:
@@ -162,7 +165,7 @@ func explain(which: int) -> void:
 			(row.get_node("Word") as Label).text = parts[1]
 
 
-func _name_of(game: String) -> String:
+func name_of(game: String) -> String:
 	return words.get("game_" + game)
 
 

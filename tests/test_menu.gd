@@ -62,7 +62,7 @@ func test_the_level_changes_only_its_own_numbers() -> void:
 ## A mistyped name in difficulty.tres would change nothing, silently.
 func test_every_number_of_the_levels_exists() -> void:
 	var changes: DifficultyConfig = load("res://data/difficulty.tres")
-	var kinds: Dictionary[String, Resource] = {"MapConfig": MapConfig.new(), "ScoreConfig": ScoreConfig.new(), "TopConfig": TopConfig.new(), "MassaConfig": MassaConfig.new(), "RondaConfig": RondaConfig.new(), "SlapConfig": SlapConfig.new()}
+	var kinds: Dictionary[String, Resource] = {"MapConfig": MapConfig.new(), "ScoreConfig": ScoreConfig.new(), "TopConfig": TopConfig.new(), "MassaConfig": MassaConfig.new(), "RondaConfig": RondaConfig.new(), "SlapConfig": SlapConfig.new(), "HezConfig": HezConfig.new(), "DamaConfig": DamaConfig.new(), "BiyConfig": BiyConfig.new()}
 	for level: Dictionary[String, Dictionary] in [changes.easy, changes.hard]:
 		for kind: String in level:
 			for number: String in level[kind]:
@@ -105,3 +105,40 @@ func test_the_volumes_of_the_music_and_of_the_crowd_are_apart() -> void:
 	assert_eq(street.process_mode, Node.PROCESS_MODE_INHERIT)
 	Settings.music = before[0]
 	Settings.crowd = before[1]
+
+
+## The first screen offers every game of the menu, and this street is one of them.
+func test_the_first_screen_offers_every_game() -> void:
+	var street: Node = add_child_autofree((load(GameMenu.SCENES["medina"]) as PackedScene).instantiate())
+	await wait_process_frames(3)
+	var cards: GameCards = street.get_node("RunHud").get_node("%Games")
+	assert_eq(cards.get_child_count(), GameMenu.GAMES.size())
+	watch_signals(cards)
+	watch_signals(EventBus)
+	for i: int in GameMenu.GAMES.size():
+		assert_not_null((cards.get_child(i).get_node("Picture") as TextureRect).texture)
+		assert_true(ResourceLoader.exists(GameMenu.SCENES[GameMenu.GAMES[i]]))
+	assert_true((cards.get_child(0) as Button).has_focus())
+	(cards.get_child(0) as Button).pressed.emit()
+	assert_signal_emitted_with_parameters(cards, "chosen", [GameMenu.SCENES["medina"]])
+	assert_signal_emitted(EventBus, "jump_requested", "the card of this street starts the run")
+
+
+func test_space_opens_the_chosen_game_and_does_not_start_the_street() -> void:
+	var street: Node = add_child_autofree((load(GameMenu.SCENES["medina"]) as PackedScene).instantiate())
+	await wait_process_frames(3)
+	var hud: Node = street.get_node("RunHud")
+	var cards: GameCards = hud.get_node("%Games")
+	cards.chosen.disconnect(hud._choose)
+	watch_signals(cards)
+	watch_signals(EventBus)
+	for code: Key in [KEY_UP, KEY_RIGHT, KEY_SPACE]:
+		for down: bool in [true, false]:
+			var key: InputEventKey = InputEventKey.new()
+			key.physical_keycode = code
+			key.keycode = code
+			key.pressed = down
+			get_viewport().push_input(key)
+	assert_signal_emit_count(cards, "chosen", 1)
+	assert_signal_emitted_with_parameters(cards, "chosen", [GameMenu.SCENES["rooftop"]])
+	assert_signal_not_emitted(EventBus, "jump_requested")

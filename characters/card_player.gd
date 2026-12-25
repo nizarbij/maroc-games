@@ -20,6 +20,8 @@ func _ready() -> void:
 	_hands = HandReach.new()
 	_hands.setup(skeleton)
 	skeleton.add_child(_hands)
+	if _hands.has_fingers():
+		_hands.palm_from_fingers()
 	if slipper != null:
 		Slippers.put_on(model, slipper, shoes, shoes.prize_leather)
 	_clips.play(&"idle")
@@ -50,6 +52,12 @@ func right_hand() -> Transform3D:
 
 func left_hand() -> Transform3D:
 	return _hands.goals[HandReach.LEFT]
+
+
+## For people with real fingers. A flick is quick: `speed` 60, a hand that closes: 12.
+func set_fingers(pose: Dictionary[StringName, Vector2], speed: float) -> void:
+	_hands.fingers = pose
+	_hands.fingers_speed = speed
 
 
 ## The fingers of the right hand close a little.

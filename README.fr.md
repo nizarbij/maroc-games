@@ -2,7 +2,7 @@
 
 # بابوش · BABOUCH
 
-**Cinq jeux de rue marocains, de retour en 3D.**
+**Huit jeux marocains, de retour en 3D.**
 
 **Français** · [English](README.md)
 
@@ -10,7 +10,7 @@
 
 </div>
 
-Avant la PlayStation, le gaming et l'IA, on avait la rue et le *derb*. BABOUCH fait de quelques-uns de ces jeux un jeu vidéo, créé avec [Godot](https://godotengine.org) : on court dans la médina de Fès, on lance des toupies sur un toit, on joue au foot entre deux garages, aux cartes à Jamaa el Fna, et on tape des vignettes au coin du derb. Les dirhams gagnés se dépensent chez l'épicier, puis on rentre à la maison.
+Avant la PlayStation, le gaming et l'IA, on avait la rue et le *derb*. BABOUCH fait de quelques-uns de ces jeux un jeu vidéo, créé avec [Godot](https://godotengine.org) : on court dans la médina de Fès, on lance des toupies sur un toit, on joue au foot entre deux garages, aux cartes à Jamaa el Fna, on tape des vignettes au coin du derb, on joue aux dames dans un riad et aux billes dans la poussière. Les dirhams gagnés se dépensent chez l'épicier, puis on rentre à la maison.
 
 Ce n'est ni un projet commercial ni un jeu terminé. C'est une façon de garder un petit morceau de notre mémoire, ouverte à tous ceux qui veulent aller plus loin. À l'écran, tout est en darija.
 
@@ -23,6 +23,9 @@ Ce n'est ni un projet commercial ni un jeu terminé. C'est une façon de garder 
 | ![Massa](docs/massa.jpg) | **3. La massa · ماسا**<br>Le foot de rue à Casablanca, à un contre un ou deux contre deux. Les buts sont deux portes de garage. Charge ta frappe, donne-lui de l'effet, et n'oublie pas : sur la route, une seule touche. Le premier à 5 buts gagne 20 dirhams. |
 | ![Ronda](docs/ronda.jpg) | **4. La ronda · روندا**<br>Le jeu de cartes, au crépuscule sur Jamaa el Fna, contre le Haj. Une carte prend sa pareille et la suite : un 5 prend 5, 6 et 7. Deux pareilles, c'est *ronda* ; trois, *tringla* ; la table vidée, *missa*. |
 | ![Ta9 Rba9](docs/ta9rba9.jpg) | **5. Ta9 Rba9 · طاق رباڭ**<br>Les vignettes de chewing-gum. Chacun en met le même nombre dans la pile, puis on tape avec la main. Ce qui se retourne est à toi. Main plate ou main creuse, force et direction : tout est dans la technique. |
+| ![Dames](docs/dama.jpg) | **6. Les dames · الضامة**<br>Dans la cour d'un riad, contre Ba Driss. Le pion avance d'une case, mais prend en avant et en arrière. Prendre est obligatoire, et toujours le plus possible. Au dernier rang, il devient dame. |
+| ![Billes](docs/biy.jpg) | **7. Les billes · اللبي**<br>Sur la terre du *derb*, contre Hamza, la bille entre l'index et le pouce. Quatre vrais jeux marocains : *karimor* (le cercle), *krista* (deux rangées, et dire « halal » pour en garder deux), *ahfour* (une poignée vers le trou, pair gagne) et *tibou'* (toucher sa bille). |
+| ![Hez 2](docs/hez2.jpg) | **8. Hez 2 · هز 2**<br>Un autre jeu de cartes contre le Haj. Suis le chiffre ou la couleur et vide ta main. Un 2 lui fait piocher deux cartes, un 7 change la couleur. On peut piocher même quand on a de quoi jouer, pour bluffer. Les cartes qui te restent comptent contre toi. |
 | ![L'épicerie](docs/hanout.jpg) | **Et pour finir : l'épicerie · الحانوت**<br>Dépense les dirhams gagnés en biscuits, jus, pain et sucre, puis rapporte les sacs à la maison. C'est la fin du jeu. |
 
 ## Jouer
@@ -53,6 +56,9 @@ Le clavier est conseillé ; la manette et l’écran tactile sont prévus mais m
 | Massa | Flèches pour courir et viser · garder `Espace` pour tirer, avec une flèche pour l'effet · `E` passe ou changer de joueur · `Maj` dribble ou tacle |
 | Ronda | `←` `→` choisir une carte · `Espace` la jouer · ou `1` à `3` |
 | Ta9 Rba9 | Flèches pour viser · garder `Espace` et relâcher quand la barre est verte, avec une flèche pour l'effet · `E` main plate ou creuse |
+| Dames | Flèches ou souris pour choisir le pion, puis la case · `Espace` valider · `E` changer de pion |
+| Billes | `←` `→` ou souris pour viser · `↑` `↓` marcher le long de la ligne · garder `Espace` puis relâcher · `E` regarder une autre bille, ou dire « halal » ou « haram » |
+| Hez 2 | `←` `→` choisir une carte · `Espace` la jouer · `E` piocher ou passer · `1` à `4` choisir la couleur après un 7 |
 | Épicerie | Flèches pour choisir · `Espace` acheter · `E` rendre |
 | Chansons (Ta9 Rba9 et épicerie) | `B` précédente · `N` suivante |
 
@@ -64,7 +70,7 @@ Une partie de la musique n'est pas dans ce dépôt, car nous ne pouvons pas la r
 
 | Fichier | Où on l'entend |
 |---|---|
-| `audio/andalusi_fes.ogg` | Médina, trombia et dernière scène |
+| `audio/andalusi_fes.ogg` | Médina, trombia, dames et dernière scène |
 | `audio/sir_sir.wav` | Massa |
 | `audio/spacetoon/01.mp3` à `20.mp3` | Ta9 Rba9 et épicerie |
 
@@ -72,7 +78,7 @@ Une partie de la musique n'est pas dans ce dépôt, car nous ne pouvons pas la r
 
 Chacun a ses souvenirs, selon la ville, le quartier et la génération. Tu peux :
 
-- **ajouter un jeu** de ton enfance (les billes, gendarmes et voleurs, la marelle…) ;
+- **ajouter un jeu** de ton enfance (gendarmes et voleurs, la marelle…) ;
 - **corriger les règles**, si on jouait autrement chez toi ;
 - **corriger la darija** : les phrases à relire sont dans [DARIJA_TO_REVIEW.md](DARIJA_TO_REVIEW.md) ;
 - **améliorer le gameplay**, l'image ou le son.

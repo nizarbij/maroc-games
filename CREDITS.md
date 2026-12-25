@@ -45,6 +45,7 @@ Muted since the owner asked for music only (see `DECISIONS.md`).
 |---|---|---|---|---|
 | Fes bab boujloud.jpg | Morgan Sand | Zellige textures of the gate | https://commons.wikimedia.org/wiki/File:Fes_bab_boujloud.jpg | CC0 |
 | Grey Plaster 03, Brown Planks 03, Concrete Pavement, Brick Wall 003 | Poly Haven | Wall, wood, ground and brick textures | https://polyhaven.com | CC0 |
+| Dirt Floor | Poly Haven | Earth of round 7 | https://polyhaven.com/a/dirt_floor | CC0 |
 | Street data | © OpenStreetMap contributors | Order and distance of landmarks | https://www.openstreetmap.org/copyright | ODbL |
 
 Other reference photos are for looking only and are not used in the game. They are listed in `references/sources.csv`.

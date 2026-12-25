@@ -1,0 +1,454 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://characters/people/quarrel_a.glb" id="p_quarrel_a"]
+[ext_resource type="PackedScene" path="res://characters/people/woman_c.glb" id="p_woman_c"]
+[ext_resource type="PackedScene" path="res://characters/people/woman_a.glb" id="p_woman_a"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/table.glb" id="table"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/ground.glb" id="ground"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/stalls_near.glb" id="stalls_near"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/stalls_far.glb" id="stalls_far"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/stalls_back.glb" id="stalls_back"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/houses.glb" id="houses"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/houses_back.glb" id="houses_back"]
+[ext_resource type="PackedScene" path="res://maps/jemaa/models/distance.glb" id="distance"]
+[ext_resource type="Environment" path="res://maps/jemaa/jemaa_environment.tres" id="env"]
+[ext_resource type="Script" path="res://characters/card_player.gd" id="cp"]
+[ext_resource type="PackedScene" path="res://characters/people/simo_cards.glb" id="simo"]
+[ext_resource type="PackedScene" path="res://characters/people/haj_cards.glb" id="haj_c"]
+[ext_resource type="PackedScene" path="res://props/babouche/babouche_worn.glb" id="shoe"]
+[ext_resource type="Resource" path="res://characters/simo_config.tres" id="simoc"]
+[ext_resource type="Script" path="res://core/top_crowd.gd" id="crowd"]
+[ext_resource type="Script" path="res://core/square_walkers.gd" id="walkers"]
+[ext_resource type="Script" path="res://core/picture_quality.gd" id="pq"]
+[ext_resource type="Resource" path="res://data/quality_default.tres" id="pqc"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="dbg"]
+[ext_resource type="AudioStream" path="res://audio/jemaa_el_fna.ogg" id="amb"]
+[ext_resource type="PackedScene" path="res://props/plants/palm.glb" id="palm"]
+[ext_resource type="Shader" path="res://maps/jemaa/far_people.gdshader" id="fps"]
+[ext_resource type="PackedScene" path="res://characters/people/breadman.glb" id="p_breadman"]
+[ext_resource type="PackedScene" path="res://characters/people/chat_b.glb" id="p_chat_b"]
+[ext_resource type="PackedScene" path="res://characters/people/elder.glb" id="p_elder"]
+[ext_resource type="PackedScene" path="res://characters/people/guerrab.glb" id="p_guerrab"]
+[ext_resource type="PackedScene" path="res://characters/people/guide.glb" id="p_guide"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_a.glb" id="p_kid_a"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_c.glb" id="p_kid_c"]
+[ext_resource type="PackedScene" path="res://characters/people/kid_d.glb" id="p_kid_d"]
+[ext_resource type="PackedScene" path="res://characters/people/lady_a.glb" id="p_lady_a"]
+[ext_resource type="PackedScene" path="res://characters/people/office.glb" id="p_office"]
+[ext_resource type="PackedScene" path="res://characters/people/seller.glb" id="p_seller"]
+[ext_resource type="PackedScene" path="res://characters/people/shopper_a.glb" id="p_shopper_a"]
+[ext_resource type="PackedScene" path="res://characters/people/shopper_b.glb" id="p_shopper_b"]
+[ext_resource type="PackedScene" path="res://characters/people/shopper_c.glb" id="p_shopper_c"]
+[ext_resource type="PackedScene" path="res://characters/people/shopper_d.glb" id="p_shopper_d"]
+[ext_resource type="PackedScene" path="res://characters/people/smith.glb" id="p_smith"]
+[ext_resource type="PackedScene" path="res://characters/people/tourist.glb" id="p_tourist"]
+[ext_resource type="PackedScene" path="res://characters/people/tourist_c.glb" id="p_tourist_c"]
+[ext_resource type="PackedScene" path="res://characters/people/tourist_d.glb" id="p_tourist_d"]
+[ext_resource type="PackedScene" path="res://characters/people/walker.glb" id="p_walker"]
+[ext_resource type="PackedScene" path="res://characters/people/youth.glb" id="p_youth"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+vertex_color_use_as_albedo = true
+cull_mode = 2
+roughness = 0.6
+
+[sub_resource type="QuadMesh" id="scrap"]
+material = SubResource("paper")
+size = Vector2(0.06, 0.036)
+
+[sub_resource type="Gradient" id="party"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.95, 0.72, 0.22, 1, 0.78, 0.12, 0.1, 1, 0.06, 0.45, 0.3, 1, 0.96, 0.92, 0.82, 1)
+
+[sub_resource type="GradientTexture1D" id="party_tex"]
+gradient = SubResource("party")
+
+[sub_resource type="ParticleProcessMaterial" id="shower"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(1.8, 0.1, 1.6)
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+angular_velocity_min = -260.0
+angular_velocity_max = 260.0
+angle_min = 0.0
+angle_max = 360.0
+gravity = Vector3(0, -1.1, 0)
+damping_min = 0.4
+damping_max = 0.8
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+color_initial_ramp = SubResource("party_tex")
+
+[sub_resource type="ShaderMaterial" id="far"]
+shader = ExtResource("fps")
+
+[sub_resource type="CapsuleMesh" id="body"]
+material = SubResource("far")
+radius = 0.21
+height = 1.7
+radial_segments = 10
+rings = 6
+
+[sub_resource type="MultiMesh" id="many"]
+transform_format = 1
+use_colors = true
+instance_count = 150
+mesh = SubResource("body")
+buffer = PackedFloat32Array(0.986, 0.000, 0.275, 1.229, 0.000, 1.024, 0.000, 0.000, -0.275, 0.000, 0.986, -47.221, 0.350, 0.300, 0.250, 0.649, -0.919, 0.000, -0.279, 4.009, 0.000, 0.961, 0.000, 0.000, 0.279, 0.000, -0.919, -25.849, 0.130, 0.120, 0.150, 0.574, -1.005, 0.000, 0.261, -4.869, 0.000, 1.039, 0.000, 0.000, -0.261, 0.000, -1.005, -29.369, 0.150, 0.200, 0.320, 0.160, -0.860, 0.000, 0.265, 2.971, 0.000, 0.900, 0.000, 0.000, -0.265, 0.000, -0.860, -26.718, 0.400, 0.240, 0.140, 0.005, 0.905, 0.000, 0.278, 2.736, 0.000, 0.946, 0.000, 0.000, -0.278, 0.000, 0.905, -54.644, 0.350, 0.300, 0.250, 0.539, 0.971, 0.000, 0.380, 1.778, 0.000, 1.043, 0.000, 0.000, -0.380, 0.000, 0.971, -28.963, 0.280, 0.120, 0.120, 0.022, -0.891, 0.000, 0.323, -0.851, 0.000, 0.948, 0.000, 0.000, -0.323, 0.000, -0.891, -53.817, 0.500, 0.460, 0.380, 0.586, 1.019, 0.000, -0.156, 0.960, 0.000, 1.031, 0.000, 0.000, 0.156, 0.000, 1.019, -46.061, 0.150, 0.200, 0.320, 0.696, 0.990, 0.000, -0.366, -3.152, 0.000, 1.056, 0.000, 0.000, 0.366, 0.000, 0.990, -38.066, 0.130, 0.120, 0.150, 0.949, -0.987, 0.000, 0.106, -1.424, 0.000, 0.993, 0.000, 0.000, -0.106, 0.000, -0.987, -35.746, 0.130, 0.120, 0.150, 0.453, 0.896, 0.000, -0.282, 2.078, 0.000, 0.939, 0.000, 0.000, 0.282, 0.000, 0.896, -43.206, 0.400, 0.240, 0.140, 0.942, -0.895, 0.000, -0.201, -1.556, 0.000, 0.917, 0.000, 0.000, 0.201, 0.000, -0.895, -34.063, 0.200, 0.270, 0.220, 0.781, -0.857, 0.000, -0.319, -1.327, 0.000, 0.915, 0.000, 0.000, 0.319, 0.000, -0.857, -32.059, 0.280, 0.120, 0.120, 0.513, -0.931, 0.000, -0.329, -1.374, 0.000, 0.987, 0.000, 0.000, 0.329, 0.000, -0.931, -27.039, 0.280, 0.120, 0.120, 0.686, 0.935, 0.000, 0.167, -1.938, 0.000, 0.949, 0.000, 0.000, -0.167, 0.000, 0.935, -49.158, 0.150, 0.200, 0.320, 0.162, -0.948, 0.000, 0.373, -4.514, 0.000, 1.018, 0.000, 0.000, -0.373, 0.000, -0.948, -55.548, 0.280, 0.120, 0.120, 0.826, 0.929, 0.000, 0.375, -0.443, 0.000, 1.002, 0.000, 0.000, -0.375, 0.000, 0.929, -36.340, 0.400, 0.240, 0.140, 0.494, 1.021, 0.000, 0.107, 3.384, 0.000, 1.026, 0.000, 0.000, -0.107, 0.000, 1.021, -26.439, 0.130, 0.120, 0.150, 0.169, -0.959, 0.000, 0.159, -1.270, 0.000, 0.973, 0.000, 0.000, -0.159, 0.000, -0.959, -23.998, 0.500, 0.460, 0.380, 0.852, -0.940, 0.000, -0.143, 4.760, 0.000, 0.951, 0.000, 0.000, 0.143, 0.000, -0.940, -37.420, 0.280, 0.120, 0.120, 0.291, -0.953, 0.000, -0.251, -0.962, 0.000, 0.985, 0.000, 0.000, 0.251, 0.000, -0.953, -26.981, 0.350, 0.300, 0.250, 0.627, 0.982, 0.000, -0.006, -0.007, 0.000, 0.982, 0.000, 0.000, 0.006, 0.000, 0.982, -33.508, 0.500, 0.460, 0.380, 0.867, -0.994, 0.000, -0.156, -1.387, 0.000, 1.006, 0.000, 0.000, 0.156, 0.000, -0.994, -48.725, 0.400, 0.240, 0.140, 0.306, -1.038, 0.000, 0.198, 0.593, 0.000, 1.057, 0.000, 0.000, -0.198, 0.000, -1.038, -44.722, 0.200, 0.270, 0.220, 0.294, 1.024, 0.000, -0.021, 4.455, 0.000, 1.024, 0.000, 0.000, 0.021, 0.000, 1.024, -44.090, 0.280, 0.120, 0.120, 0.672, -0.996, 0.000, 0.122, -0.371, 0.000, 1.003, 0.000, 0.000, -0.122, 0.000, -0.996, -49.767, 0.200, 0.270, 0.220, 0.938, 0.966, 0.000, 0.295, -0.915, 0.000, 1.010, 0.000, 0.000, -0.295, 0.000, 0.966, -53.359, 0.280, 0.120, 0.120, 0.957, 0.930, 0.000, -0.229, 0.181, 0.000, 0.958, 0.000, 0.000, 0.229, 0.000, 0.930, -39.998, 0.400, 0.240, 0.140, 0.477, -0.990, 0.000, 0.266, 1.914, 0.000, 1.025, 0.000, 0.000, -0.266, 0.000, -0.990, -46.469, 0.500, 0.460, 0.380, 0.516, -0.890, 0.000, -0.159, 4.364, 0.000, 0.904, 0.000, 0.000, 0.159, 0.000, -0.890, -32.291, 0.350, 0.300, 0.250, 0.586, 0.902, 0.000, 0.095, 1.241, 0.000, 0.907, 0.000, 0.000, -0.095, 0.000, 0.902, -28.145, 0.150, 0.200, 0.320, 0.980, 0.919, 0.000, -0.135, -3.343, 0.000, 0.929, 0.000, 0.000, 0.135, 0.000, 0.919, -52.322, 0.350, 0.300, 0.250, 0.548, 0.936, 0.000, 0.068, -0.845, 0.000, 0.938, 0.000, 0.000, -0.068, 0.000, 0.936, -33.937, 0.280, 0.120, 0.120, 0.001, -0.967, 0.000, -0.292, -0.946, 0.000, 1.010, 0.000, 0.000, 0.292, 0.000, -0.967, -31.470, 0.500, 0.460, 0.380, 0.374, 0.969, 0.000, -0.160, -4.639, 0.000, 0.982, 0.000, 0.000, 0.160, 0.000, 0.969, -42.861, 0.500, 0.460, 0.380, 0.293, -0.971, 0.000, -0.248, -1.484, 0.000, 1.003, 0.000, 0.000, 0.248, 0.000, -0.971, -26.391, 0.280, 0.120, 0.120, 0.467, -0.985, 0.000, -0.377, -3.432, 0.000, 1.055, 0.000, 0.000, 0.377, 0.000, -0.985, -35.013, 0.500, 0.460, 0.380, 0.091, -0.942, 0.000, 0.306, 3.212, 0.000, 0.991, 0.000, 0.000, -0.306, 0.000, -0.942, -44.496, 0.500, 0.460, 0.380, 0.539, -1.055, 0.000, 0.060, -1.746, 0.000, 1.056, 0.000, 0.000, -0.060, 0.000, -1.055, -51.801, 0.150, 0.200, 0.320, 0.291, 0.939, 0.000, 0.072, 4.725, 0.000, 0.942, 0.000, 0.000, -0.072, 0.000, 0.939, -34.913, 0.280, 0.120, 0.120, 0.496, -0.946, 0.000, 0.006, -0.845, 0.000, 0.946, 0.000, 0.000, -0.006, 0.000, -0.946, -32.851, 0.150, 0.200, 0.320, 0.024, 1.011, 0.000, -0.169, 1.601, 0.000, 1.025, 0.000, 0.000, 0.169, 0.000, 1.011, -54.668, 0.400, 0.240, 0.140, 0.392, 0.964, 0.000, 0.350, -0.197, 0.000, 1.025, 0.000, 0.000, -0.350, 0.000, 0.964, -41.051, 0.350, 0.300, 0.250, 0.490, -0.984, 0.000, 0.164, 3.439, 0.000, 0.997, 0.000, 0.000, -0.164, 0.000, -0.984, -46.530, 0.150, 0.200, 0.320, 0.518, 0.852, 0.000, -0.347, 3.635, 0.000, 0.920, 0.000, 0.000, 0.347, 0.000, 0.852, -51.942, 0.280, 0.120, 0.120, 0.533, 0.957, 0.000, -0.027, -1.639, 0.000, 0.958, 0.000, 0.000, 0.027, 0.000, 0.957, -32.092, 0.200, 0.270, 0.220, 0.813, -0.907, 0.000, -0.136, -3.675, 0.000, 0.917, 0.000, 0.000, 0.136, 0.000, -0.907, -22.096, 0.200, 0.270, 0.220, 0.546, -1.007, 0.000, -0.077, -4.854, 0.000, 1.010, 0.000, 0.000, 0.077, 0.000, -1.007, -48.465, 0.200, 0.270, 0.220, 0.649, -1.032, 0.000, 0.090, 3.587, 0.000, 1.036, 0.000, 0.000, -0.090, 0.000, -1.032, -50.601, 0.350, 0.300, 0.250, 0.899, -0.975, 0.000, -0.269, -0.349, 0.000, 1.011, 0.000, 0.000, 0.269, 0.000, -0.975, -47.779, 0.150, 0.200, 0.320, 0.582, -0.937, 0.000, 0.275, 1.484, 0.000, 0.977, 0.000, 0.000, -0.275, 0.000, -0.937, -38.063, 0.500, 0.460, 0.380, 0.889, -1.027, 0.000, -0.071, 4.729, 0.000, 1.030, 0.000, 0.000, 0.071, 0.000, -1.027, -40.290, 0.130, 0.120, 0.150, 0.733, 0.896, 0.000, 0.118, -2.328, 0.000, 0.904, 0.000, 0.000, -0.118, 0.000, 0.896, -24.897, 0.200, 0.270, 0.220, 0.429, -0.968, 0.000, 0.365, -4.313, 0.000, 1.035, 0.000, 0.000, -0.365, 0.000, -0.968, -35.779, 0.350, 0.300, 0.250, 0.615, 0.935, 0.000, 0.390, 3.243, 0.000, 1.013, 0.000, 0.000, -0.390, 0.000, 0.935, -25.779, 0.150, 0.200, 0.320, 0.150, 0.879, 0.000, -0.317, 1.106, 0.000, 0.934, 0.000, 0.000, 0.317, 0.000, 0.879, -36.074, 0.500, 0.460, 0.380, 0.108, 0.917, 0.000, 0.052, -1.208, 0.000, 0.919, 0.000, 0.000, -0.052, 0.000, 0.917, -24.448, 0.150, 0.200, 0.320, 0.878, -0.968, 0.000, -0.145, -3.657, 0.000, 0.978, 0.000, 0.000, 0.145, 0.000, -0.968, -36.677, 0.280, 0.120, 0.120, 0.939, -0.962, 0.000, 0.276, -1.258, 0.000, 1.001, 0.000, 0.000, -0.276, 0.000, -0.962, -23.896, 0.500, 0.460, 0.380, 0.290, 0.971, 0.000, -0.186, 4.420, 0.000, 0.988, 0.000, 0.000, 0.186, 0.000, 0.971, -40.696, 0.280, 0.120, 0.120, 0.833, 0.932, 0.000, 0.279, -2.166, 0.000, 0.973, 0.000, 0.000, -0.279, 0.000, 0.932, -55.154, 0.150, 0.200, 0.320, 0.179, 0.904, 0.000, 0.053, 2.133, 0.000, 0.906, 0.000, 0.000, -0.053, 0.000, 0.904, -44.270, 0.400, 0.240, 0.140, 0.125, -0.952, 0.000, 0.015, 0.940, 0.000, 0.952, 0.000, 0.000, -0.015, 0.000, -0.952, -30.112, 0.400, 0.240, 0.140, 0.531, 0.908, 0.000, 0.337, 0.421, 0.000, 0.969, 0.000, 0.000, -0.337, 0.000, 0.908, -35.077, 0.400, 0.240, 0.140, 0.223, -0.892, 0.000, -0.234, -3.839, 0.000, 0.922, 0.000, 0.000, 0.234, 0.000, -0.892, -55.072, 0.500, 0.460, 0.380, 0.376, -0.934, 0.000, -0.225, 3.358, 0.000, 0.961, 0.000, 0.000, 0.225, 0.000, -0.934, -31.853, 0.200, 0.270, 0.220, 0.831, -0.893, 0.000, -0.346, 1.479, 0.000, 0.958, 0.000, 0.000, 0.346, 0.000, -0.893, -49.353, 0.130, 0.120, 0.150, 0.593, -0.851, 0.000, 0.310, 0.733, 0.000, 0.906, 0.000, 0.000, -0.310, 0.000, -0.851, -47.165, 0.350, 0.300, 0.250, 0.202, -0.948, 0.000, -0.123, -4.605, 0.000, 0.956, 0.000, 0.000, 0.123, 0.000, -0.948, -52.235, 0.150, 0.200, 0.320, 0.470, -0.964, 0.000, 0.137, 3.898, 0.000, 0.974, 0.000, 0.000, -0.137, 0.000, -0.964, -43.062, 0.350, 0.300, 0.250, 0.155, -0.933, 0.000, -0.284, -3.410, 0.000, 0.975, 0.000, 0.000, 0.284, 0.000, -0.933, -34.738, 0.500, 0.460, 0.380, 0.254, -0.897, 0.000, -0.124, -2.226, 0.000, 0.905, 0.000, 0.000, 0.124, 0.000, -0.897, -27.492, 0.130, 0.120, 0.150, 0.344, 0.996, 0.000, 0.151, 2.520, 0.000, 1.008, 0.000, 0.000, -0.151, 0.000, 0.996, -32.746, 0.150, 0.200, 0.320, 0.849, -0.994, 0.000, 0.168, -3.440, 0.000, 1.008, 0.000, 0.000, -0.168, 0.000, -0.994, -48.702, 0.200, 0.270, 0.220, 0.994, 0.991, 0.000, 0.125, -4.665, 0.000, 0.999, 0.000, 0.000, -0.125, 0.000, 0.991, -46.303, 0.200, 0.270, 0.220, 0.364, -0.996, 0.000, 0.360, -1.882, 0.000, 1.059, 0.000, 0.000, -0.360, 0.000, -0.996, -37.913, 0.150, 0.200, 0.320, 0.163, 0.962, 0.000, 0.113, -2.595, 0.000, 0.969, 0.000, 0.000, -0.113, 0.000, 0.962, -44.854, 0.280, 0.120, 0.120, 0.006, -0.874, 0.000, 0.236, -4.391, 0.000, 0.905, 0.000, 0.000, -0.236, 0.000, -0.874, -48.495, 0.400, 0.240, 0.140, 0.990, 0.924, 0.000, 0.162, 0.189, 0.000, 0.938, 0.000, 0.000, -0.162, 0.000, 0.924, -33.900, 0.400, 0.240, 0.140, 0.491, 0.973, 0.000, 0.113, 4.357, 0.000, 0.980, 0.000, 0.000, -0.113, 0.000, 0.973, -23.828, 0.400, 0.240, 0.140, 0.060, -1.033, 0.000, -0.117, -2.446, 0.000, 1.040, 0.000, 0.000, 0.117, 0.000, -1.033, -35.854, 0.350, 0.300, 0.250, 0.179, 0.898, 0.000, -0.310, 0.086, 0.000, 0.950, 0.000, 0.000, 0.310, 0.000, 0.898, -35.680, 0.130, 0.120, 0.150, 0.087, 0.897, 0.000, 0.263, 4.852, 0.000, 0.934, 0.000, 0.000, -0.263, 0.000, 0.897, -27.506, 0.130, 0.120, 0.150, 0.441, -0.921, 0.000, -0.016, -1.424, 0.000, 0.921, 0.000, 0.000, 0.016, 0.000, -0.921, -36.388, 0.130, 0.120, 0.150, 0.913, 0.921, 0.000, 0.040, -1.924, 0.000, 0.922, 0.000, 0.000, -0.040, 0.000, 0.921, -37.267, 0.150, 0.200, 0.320, 0.088, -0.944, 0.000, 0.286, 2.724, 0.000, 0.986, 0.000, 0.000, -0.286, 0.000, -0.944, -49.861, 0.150, 0.200, 0.320, 0.245, 0.963, 0.000, -0.175, -4.157, 0.000, 0.979, 0.000, 0.000, 0.175, 0.000, 0.963, -36.574, 0.350, 0.300, 0.250, 0.048, -0.868, 0.000, -0.277, -3.001, 0.000, 0.912, 0.000, 0.000, 0.277, 0.000, -0.868, -31.725, 0.400, 0.240, 0.140, 0.314, -1.014, 0.000, -0.126, 2.523, 0.000, 1.022, 0.000, 0.000, 0.126, 0.000, -1.014, -40.907, 0.500, 0.460, 0.380, 0.028, 0.995, 0.000, 0.184, -3.565, 0.000, 1.012, 0.000, 0.000, -0.184, 0.000, 0.995, -45.378, 0.280, 0.120, 0.120, 0.107, -0.872, 0.000, 0.316, 3.053, 0.000, 0.927, 0.000, 0.000, -0.316, 0.000, -0.872, -41.106, 0.280, 0.120, 0.120, 0.498, 0.844, 0.000, -0.335, -1.768, 0.000, 0.908, 0.000, 0.000, 0.335, 0.000, 0.844, -23.157, 0.350, 0.300, 0.250, 0.826, 0.946, 0.000, -0.207, -0.640, 0.000, 0.969, 0.000, 0.000, 0.207, 0.000, 0.946, -30.778, 0.280, 0.120, 0.120, 0.201, 0.900, 0.000, 0.165, -1.418, 0.000, 0.915, 0.000, 0.000, -0.165, 0.000, 0.900, -27.552, 0.500, 0.460, 0.380, 0.606, -0.893, 0.000, -0.215, 1.306, 0.000, 0.919, 0.000, 0.000, 0.215, 0.000, -0.893, -26.897, 0.280, 0.120, 0.120, 0.446, 1.022, 0.000, -0.048, -2.717, 0.000, 1.023, 0.000, 0.000, 0.048, 0.000, 1.022, -42.272, 0.350, 0.300, 0.250, 0.533, 0.990, 0.000, -0.305, 4.697, 0.000, 1.036, 0.000, 0.000, 0.305, 0.000, 0.990, -42.265, 0.200, 0.270, 0.220, 0.052, 1.041, 0.000, -0.015, 4.780, 0.000, 1.041, 0.000, 0.000, 0.015, 0.000, 1.041, -23.118, 0.150, 0.200, 0.320, 0.464, -0.956, 0.000, -0.048, -2.987, 0.000, 0.957, 0.000, 0.000, 0.048, 0.000, -0.956, -49.938, 0.400, 0.240, 0.140, 0.785, 0.960, 0.000, 0.091, -1.334, 0.000, 0.964, 0.000, 0.000, -0.091, 0.000, 0.960, -49.501, 0.350, 0.300, 0.250, 0.143, 0.444, 0.000, 0.801, -11.725, 0.000, 0.916, 0.000, 0.000, -0.801, 0.000, 0.444, -9.585, 0.200, 0.270, 0.220, 0.281, -0.965, 0.000, 0.141, -12.491, 0.000, 0.975, 0.000, 0.000, -0.141, 0.000, -0.965, -39.712, 0.500, 0.460, 0.380, 0.623, -0.991, 0.000, -0.072, -11.441, 0.000, 0.994, 0.000, 0.000, 0.072, 0.000, -0.991, -8.423, 0.350, 0.300, 0.250, 0.813, -0.365, 0.000, 0.889, -11.293, 0.000, 0.961, 0.000, 0.000, -0.889, 0.000, -0.365, -9.136, 0.150, 0.200, 0.320, 0.546, -0.923, 0.000, -0.500, 11.624, 0.000, 1.050, 0.000, 0.000, 0.500, 0.000, -0.923, -41.080, 0.500, 0.460, 0.380, 0.670, -0.840, 0.000, -0.558, -12.497, 0.000, 1.009, 0.000, 0.000, 0.558, 0.000, -0.840, -23.237, 0.500, 0.460, 0.380, 0.207, -0.612, 0.000, 0.782, 10.694, 0.000, 0.993, 0.000, 0.000, -0.782, 0.000, -0.612, -11.665, 0.400, 0.240, 0.140, 0.941, -0.155, 0.000, 1.003, 11.267, 0.000, 1.015, 0.000, 0.000, -1.003, 0.000, -0.155, -47.026, 0.130, 0.120, 0.150, 0.038, 0.805, 0.000, -0.611, -12.175, 0.000, 1.010, 0.000, 0.000, 0.611, 0.000, 0.805, -48.190, 0.400, 0.240, 0.140, 0.932, 0.692, 0.000, 0.658, -11.708, 0.000, 0.955, 0.000, 0.000, -0.658, 0.000, 0.692, -11.861, 0.400, 0.240, 0.140, 0.544, -0.734, 0.000, 0.709, 12.923, 0.000, 1.020, 0.000, 0.000, -0.709, 0.000, -0.734, -36.189, 0.500, 0.460, 0.380, 0.900, -0.373, 0.000, -0.916, 11.467, 0.000, 0.989, 0.000, 0.000, 0.916, 0.000, -0.373, -12.574, 0.200, 0.270, 0.220, 0.984, -0.322, 0.000, 0.886, -12.717, 0.000, 0.943, 0.000, 0.000, -0.886, 0.000, -0.322, -16.934, 0.500, 0.460, 0.380, 0.078, 0.397, 0.000, 0.923, -10.692, 0.000, 1.005, 0.000, 0.000, -0.923, 0.000, 0.397, -25.348, 0.500, 0.460, 0.380, 0.566, -1.028, 0.000, -0.186, 11.542, 0.000, 1.045, 0.000, 0.000, 0.186, 0.000, -1.028, -25.866, 0.280, 0.120, 0.120, 0.418, 0.348, 0.000, 0.835, -12.013, 0.000, 0.905, 0.000, 0.000, -0.835, 0.000, 0.348, -48.596, 0.130, 0.120, 0.150, 0.296, 0.821, 0.000, 0.615, -11.585, 0.000, 1.026, 0.000, 0.000, -0.615, 0.000, 0.821, -21.694, 0.280, 0.120, 0.120, 0.729, -0.905, 0.000, -0.109, -12.881, 0.000, 0.912, 0.000, 0.000, 0.109, 0.000, -0.905, -13.784, 0.350, 0.300, 0.250, 0.850, -0.342, 0.000, -0.977, 12.817, 0.000, 1.035, 0.000, 0.000, 0.977, 0.000, -0.342, -17.621, 0.150, 0.200, 0.320, 0.840, 0.772, 0.000, 0.509, -10.984, 0.000, 0.924, 0.000, 0.000, -0.509, 0.000, 0.772, -14.579, 0.500, 0.460, 0.380, 0.760, 0.333, 0.000, -0.958, 12.341, 0.000, 1.014, 0.000, 0.000, 0.958, 0.000, 0.333, -42.287, 0.500, 0.460, 0.380, 0.957, 0.320, 0.000, 0.896, -11.413, 0.000, 0.952, 0.000, 0.000, -0.896, 0.000, 0.320, -42.196, 0.350, 0.300, 0.250, 0.459, -0.880, 0.000, 0.192, -11.115, 0.000, 0.901, 0.000, 0.000, -0.192, 0.000, -0.880, -47.540, 0.500, 0.460, 0.380, 0.962, 1.022, 0.000, -0.247, -12.209, 0.000, 1.051, 0.000, 0.000, 0.247, 0.000, 1.022, -28.811, 0.130, 0.120, 0.150, 0.491, 1.020, 0.000, -0.009, 10.540, 0.000, 1.020, 0.000, 0.000, 0.009, 0.000, 1.020, -42.001, 0.350, 0.300, 0.250, 0.918, -0.641, 0.000, -0.797, 10.854, 0.000, 1.023, 0.000, 0.000, 0.797, 0.000, -0.641, -46.041, 0.130, 0.120, 0.150, 0.576, 0.894, 0.000, 0.375, 11.520, 0.000, 0.969, 0.000, 0.000, -0.375, 0.000, 0.894, -47.609, 0.350, 0.300, 0.250, 0.421, 0.643, 0.000, 0.837, -11.178, 0.000, 1.055, 0.000, 0.000, -0.837, 0.000, 0.643, -38.241, 0.500, 0.460, 0.380, 0.478, 0.836, 0.000, -0.371, -11.853, 0.000, 0.915, 0.000, 0.000, 0.371, 0.000, 0.836, -24.224, 0.280, 0.120, 0.120, 0.129, -0.579, 0.000, 0.692, -10.513, 0.000, 0.903, 0.000, 0.000, -0.692, 0.000, -0.579, -40.168, 0.280, 0.120, 0.120, 0.562, 0.930, 0.000, 0.499, 12.790, 0.000, 1.055, 0.000, 0.000, -0.499, 0.000, 0.930, 22.682, 0.350, 0.300, 0.250, 0.974, 0.930, 0.000, 0.355, -1.606, 0.000, 0.996, 0.000, 0.000, -0.355, 0.000, 0.930, 18.719, 0.400, 0.240, 0.140, 0.687, -0.957, 0.000, -0.211, 0.219, 0.000, 0.980, 0.000, 0.000, 0.211, 0.000, -0.957, 14.530, 0.400, 0.240, 0.140, 0.594, -0.597, 0.000, -0.681, 11.266, 0.000, 0.906, 0.000, 0.000, 0.681, 0.000, -0.597, 20.451, 0.130, 0.120, 0.150, 0.422, 0.430, 0.000, -0.868, 6.251, 0.000, 0.969, 0.000, 0.000, 0.868, 0.000, 0.430, 22.125, 0.150, 0.200, 0.320, 0.015, -0.499, 0.000, 0.806, 8.838, 0.000, 0.948, 0.000, 0.000, -0.806, 0.000, -0.499, 15.666, 0.350, 0.300, 0.250, 0.422, 0.202, 0.000, 0.946, 13.218, 0.000, 0.967, 0.000, 0.000, -0.946, 0.000, 0.202, 23.942, 0.280, 0.120, 0.120, 0.139, 0.998, 0.000, 0.218, -3.824, 0.000, 1.021, 0.000, 0.000, -0.218, 0.000, 0.998, 14.024, 0.130, 0.120, 0.150, 0.074, 0.876, 0.000, -0.217, -3.327, 0.000, 0.903, 0.000, 0.000, 0.217, 0.000, 0.876, 22.974, 0.400, 0.240, 0.140, 0.494, -1.024, 0.000, 0.219, -5.105, 0.000, 1.047, 0.000, 0.000, -0.219, 0.000, -1.024, 18.581, 0.500, 0.460, 0.380, 0.031, -0.106, 0.000, 1.015, -8.826, 0.000, 1.021, 0.000, 0.000, -1.015, 0.000, -0.106, 18.290, 0.280, 0.120, 0.120, 0.334, 0.827, 0.000, -0.635, -7.991, 0.000, 1.043, 0.000, 0.000, 0.635, 0.000, 0.827, 16.938, 0.500, 0.460, 0.380, 0.090, -0.677, 0.000, 0.679, -10.892, 0.000, 0.959, 0.000, 0.000, -0.679, 0.000, -0.677, 20.435, 0.150, 0.200, 0.320, 0.548, 0.970, 0.000, -0.186, -1.586, 0.000, 0.987, 0.000, 0.000, 0.186, 0.000, 0.970, 22.708, 0.200, 0.270, 0.220, 0.385, 0.847, 0.000, 0.310, -7.349, 0.000, 0.902, 0.000, 0.000, -0.310, 0.000, 0.847, 20.650, 0.350, 0.300, 0.250, 0.419, -0.919, 0.000, 0.341, 0.117, 0.000, 0.980, 0.000, 0.000, -0.341, 0.000, -0.919, 20.105, 0.130, 0.120, 0.150, 0.692, -0.908, 0.000, -0.343, 10.755, 0.000, 0.970, 0.000, 0.000, 0.343, 0.000, -0.908, 21.765, 0.130, 0.120, 0.150, 0.655, -0.996, 0.000, -0.189, 11.894, 0.000, 1.014, 0.000, 0.000, 0.189, 0.000, -0.996, 17.705, 0.500, 0.460, 0.380, 0.950, 0.525, 0.000, 0.908, 13.665, 0.000, 1.049, 0.000, 0.000, -0.908, 0.000, 0.525, 17.018, 0.130, 0.120, 0.150, 0.645, -0.672, 0.000, -0.622, -12.454, 0.000, 0.916, 0.000, 0.000, 0.622, 0.000, -0.672, 16.121, 0.500, 0.460, 0.380, 0.299)
+
+[sub_resource type="Gradient" id="puff_soft"]
+colors = PackedColorArray(1, 1, 1, 0.30, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="puff_tex"]
+gradient = SubResource("puff_soft")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("puff_tex")
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = false
+
+[sub_resource type="QuadMesh" id="puff"]
+material = SubResource("smoke")
+size = Vector2(1.6, 1.6)
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="fade_tex"]
+gradient = SubResource("fade")
+
+[sub_resource type="Curve" id="grow"]
+_data = [Vector2(0, 0.25), 0.0, 1.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="grow_tex"]
+curve = SubResource("grow")
+
+[sub_resource type="ParticleProcessMaterial" id="rise"]
+emission_shape = 3
+emission_box_extents = Vector3(0.8, 0.05, 0.3)
+direction = Vector3(0.25, 1, 0)
+spread = 12.0
+initial_velocity_min = 0.5
+initial_velocity_max = 0.9
+gravity = Vector3(0.08, 0.05, 0)
+scale_min = 0.9
+scale_max = 1.8
+scale_curve = SubResource("grow_tex")
+color = Color(0.75, 0.62, 0.55, 0.55)
+color_ramp = SubResource("fade_tex")
+
+[node name="Square" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.20, -2.70, 0)
+light_color = Color(1, 0.55, 0.36, 1)
+light_energy = 0.5
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 30.0
+
+[node name="Table" parent="." instance=ExtResource("table")]
+
+[node name="Ground" parent="." instance=ExtResource("ground")]
+
+[node name="StallsNear" parent="." instance=ExtResource("stalls_near")]
+
+[node name="StallsFar" parent="." instance=ExtResource("stalls_far")]
+
+[node name="StallsBack" parent="." instance=ExtResource("stalls_back")]
+
+[node name="Houses" parent="." instance=ExtResource("houses")]
+
+[node name="HousesBack" parent="." instance=ExtResource("houses_back")]
+
+
+[node name="Distance" parent="." instance=ExtResource("distance")]
+
+[node name="FarPeople" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+multimesh = SubResource("many")
+
+[node name="Simo" type="Node3D" parent="."]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, 0, 0, 0.88)
+script = ExtResource("cp")
+slipper = ExtResource("shoe")
+shoes = ExtResource("simoc")
+
+[node name="Model" parent="Simo" instance=ExtResource("simo")]
+
+[node name="Haj" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 0, -0.96)
+script = ExtResource("cp")
+
+[node name="Model" parent="Haj" instance=ExtResource("haj_c")]
+
+[node name="Cards" type="Node3D" parent="."]
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 1.6, 1.6)
+current = true
+near = 0.05
+far = 600.0
+
+[node name="LampTable" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.0998, 0.995, 0, -0.995, 0.0998, 0.15, 3.3, 0.35)
+light_color = Color(1, 0.80, 0.56, 1)
+light_energy = 5.5
+shadow_enabled = true
+shadow_blur = 1.6
+spot_range = 6.0
+spot_attenuation = 1.0
+spot_angle = 48.0
+spot_angle_attenuation = 0.7
+
+[node name="LampLeft" type="OmniLight3D" parent="."]
+position = Vector3(-3.4, 3.2, -4.9)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 3.4
+omni_range = 8.5
+omni_attenuation = 1.2
+
+[node name="LampRight" type="OmniLight3D" parent="."]
+position = Vector3(3.7, 3.2, -5.6)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 3.4
+omni_range = 8.5
+omni_attenuation = 1.2
+
+[node name="LampNearLeft" type="OmniLight3D" parent="."]
+position = Vector3(-4.4, 3.2, 4.6)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 3.0
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="LampNearRight" type="OmniLight3D" parent="."]
+position = Vector3(5.0, 3.2, 4.2)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 3.0
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="LampAlley" type="OmniLight3D" parent="."]
+position = Vector3(0.2, 3.4, -14)
+light_color = Color(1, 0.70, 0.40, 1)
+light_energy = 3.6
+omni_range = 13
+omni_attenuation = 1.2
+
+[node name="LampAlleyFar" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.4, -27)
+light_color = Color(1, 0.70, 0.40, 1)
+light_energy = 3.6
+omni_range = 15
+omni_attenuation = 1.2
+
+[node name="Palm0" parent="." instance=ExtResource("palm")]
+transform = Transform3D(1.1500, 0, 0.0000, 0, 1.15, 0, -0.0000, 0, 1.1500, -24, 0, -44)
+
+[node name="Palm1" parent="." instance=ExtResource("palm")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, -20, 0, -52)
+
+[node name="Palm2" parent="." instance=ExtResource("palm")]
+transform = Transform3D(-0.8426, 0, 0.7071, 0, 1.1, 0, -0.7071, 0, -0.8426, 14, 0, -54)
+
+[node name="Palm3" parent="." instance=ExtResource("palm")]
+transform = Transform3D(-0.8227, 0, -0.4750, 0, 0.95, 0, 0.4750, 0, -0.8227, 24, 0, -46)
+
+[node name="Palm4" parent="." instance=ExtResource("palm")]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1.0, 0, 0.9848, 0, 0.1736, -27, 0, 20)
+
+[node name="Palm5" parent="." instance=ExtResource("palm")]
+transform = Transform3D(1.0833, 0, -0.1910, 0, 1.1, 0, 0.1910, 0, 1.0833, 22, 0, 17)
+
+[node name="Palm6" parent="." instance=ExtResource("palm")]
+transform = Transform3D(0.4500, 0, 0.7794, 0, 0.9, 0, -0.7794, 0, 0.4500, -31, 0, -30)
+
+[node name="Crowd" type="Node3D" parent="."]
+script = ExtResource("crowd")
+
+[node name="youth_0" parent="Crowd" instance=ExtResource("p_youth")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.05, 0, -1.75)
+metadata/clip = &"idle"
+metadata/hop = 0.1
+
+[node name="kid_d_1" parent="Crowd" instance=ExtResource("p_kid_d")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -1.55, 0, -2.25)
+metadata/clip = &"act"
+metadata/hop = 0.18
+
+[node name="walker_2" parent="Crowd" instance=ExtResource("p_walker")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.85, 0, -2.75)
+metadata/clip = &"idle"
+
+[node name="kid_c_3" parent="Crowd" instance=ExtResource("p_kid_c")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 1.35, 0, -2.35)
+metadata/clip = &"act"
+metadata/hop = 0.2
+
+[node name="elder_4" parent="Crowd" instance=ExtResource("p_elder")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.05, 0, -1.9)
+metadata/clip = &"idle"
+
+[node name="chat_b_5" parent="Crowd" instance=ExtResource("p_chat_b")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.75, 0, -1.0)
+metadata/clip = &"idle"
+metadata/hop = 0.06
+
+[node name="kid_a_6" parent="Crowd" instance=ExtResource("p_kid_a")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.55, 0, -0.75)
+metadata/clip = &"idle"
+metadata/hop = 0.15
+
+[node name="quarrel_a_7" parent="Crowd" instance=ExtResource("p_quarrel_a")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.9, 0, 0.45)
+metadata/clip = &"idle"
+metadata/hop = 0.06
+
+[node name="guide_8" parent="Crowd" instance=ExtResource("p_guide")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -3.1, 0, 1.7)
+metadata/clip = &"idle"
+
+[node name="busy_guerrab_0" parent="Crowd" instance=ExtResource("p_guerrab")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1, 0, -0.3420, 0, 0.9397, -4.6, 0, -6.4)
+metadata/clip = &"act"
+metadata/still = true
+
+[node name="busy_seller_1" parent="Crowd" instance=ExtResource("p_seller")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1, 0, -0.9848, 0, 0.1736, -5.3, 0, -9.3)
+metadata/clip = &"act"
+metadata/still = true
+
+[node name="busy_tourist_2" parent="Crowd" instance=ExtResource("p_tourist")]
+transform = Transform3D(-0.8660, 0, 0.5000, 0, 1, 0, -0.5000, 0, -0.8660, 3.1, 0, -7.2)
+metadata/clip = &"act"
+metadata/still = true
+
+[node name="busy_tourist_d_3" parent="Crowd" instance=ExtResource("p_tourist_d")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1, 0, 0.3420, 0, -0.9397, 4.0, 0, -7.6)
+metadata/clip = &"idle"
+metadata/still = true
+
+[node name="busy_woman_a_4" parent="Crowd" instance=ExtResource("p_woman_a")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -1.9, 0, -9.0)
+metadata/clip = &"act"
+metadata/still = true
+
+[node name="busy_office_5" parent="Crowd" instance=ExtResource("p_office")]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1, 0, 1.0000, 0, 0.0000, -1.0, 0, -9.0)
+metadata/clip = &"idle"
+metadata/still = true
+
+[node name="busy_smith_6" parent="Crowd" instance=ExtResource("p_smith")]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 5.6, 0, -10.6)
+metadata/clip = &"act"
+metadata/still = true
+
+[node name="Walkers" type="Node3D" parent="."]
+script = ExtResource("walkers")
+
+[node name="lady_a_0" parent="Walkers" instance=ExtResource("p_lady_a")]
+metadata/from = Vector3(-1.6, 0, -6)
+metadata/to = Vector3(-1.0, 0, -30)
+metadata/stride = 1.05
+
+[node name="shopper_c_1" parent="Walkers" instance=ExtResource("p_shopper_c")]
+metadata/from = Vector3(1.0, 0, -26)
+metadata/to = Vector3(1.9, 0, -5.6)
+metadata/stride = 1.18
+
+[node name="shopper_a_2" parent="Walkers" instance=ExtResource("p_shopper_a")]
+metadata/from = Vector3(2.6, 0, -34)
+metadata/to = Vector3(1.0, 0, -8)
+metadata/stride = 1.05
+
+[node name="tourist_c_3" parent="Walkers" instance=ExtResource("p_tourist_c")]
+metadata/from = Vector3(-2.6, 0, -30)
+metadata/to = Vector3(-0.4, 0, -7)
+metadata/stride = 1.5
+
+[node name="shopper_b_4" parent="Walkers" instance=ExtResource("p_shopper_b")]
+metadata/from = Vector3(-5.2, 0, -14)
+metadata/to = Vector3(5.3, 0, -13)
+metadata/stride = 1.27
+
+[node name="woman_c_5" parent="Walkers" instance=ExtResource("p_woman_c")]
+metadata/from = Vector3(5.2, 0, -19)
+metadata/to = Vector3(-5.2, 0, -18)
+metadata/stride = 1.09
+
+[node name="breadman_6" parent="Walkers" instance=ExtResource("p_breadman")]
+metadata/from = Vector3(-0.4, 0, -11)
+metadata/to = Vector3(0.2, 0, -38)
+metadata/stride = 1.21
+
+[node name="shopper_d_7" parent="Walkers" instance=ExtResource("p_shopper_d")]
+metadata/from = Vector3(4.9, 0, 6.5)
+metadata/to = Vector3(-6, 0, 5.4)
+metadata/stride = 1.01
+
+[node name="Smoke0" type="GPUParticles3D" parent="."]
+position = Vector3(-7.6, 2.4, -13.8)
+amount = 16
+lifetime = 7.0
+preprocess = 7.0
+cast_shadow = 0
+process_material = SubResource("rise")
+draw_pass_1 = SubResource("puff")
+
+[node name="Smoke1" type="GPUParticles3D" parent="."]
+position = Vector3(7.6, 2.4, -15.0)
+amount = 16
+lifetime = 7.0
+preprocess = 7.0
+cast_shadow = 0
+process_material = SubResource("rise")
+draw_pass_1 = SubResource("puff")
+
+[node name="Smoke2" type="GPUParticles3D" parent="."]
+position = Vector3(-7.6, 2.4, -30.6)
+amount = 16
+lifetime = 7.0
+preprocess = 7.0
+cast_shadow = 0
+process_material = SubResource("rise")
+draw_pass_1 = SubResource("puff")
+
+[node name="Confetti" type="GPUParticles3D" parent="."]
+position = Vector3(0, 2.9, 0.7)
+emitting = false
+amount = 260
+lifetime = 4.0
+cast_shadow = 0
+process_material = SubResource("shower")
+draw_pass_1 = SubResource("scrap")
+
+[node name="SquareSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("amb")
+bus = &"Ambience"
+
+[node name="PictureQuality" type="Node" parent="." node_paths=PackedStringArray("sun", "world")]
+script = ExtResource("pq")
+config = ExtResource("pqc")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("dbg")]

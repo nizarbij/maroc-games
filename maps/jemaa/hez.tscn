@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://maps/jemaa/square.tscn" id="square"]
+[ext_resource type="Script" path="res://core/hez_controller.gd" id="c"]
+[ext_resource type="Resource" path="res://maps/jemaa/hez_config.tres" id="cfg"]
+[ext_resource type="Material" path="res://maps/jemaa/cards.tres" id="cards"]
+[ext_resource type="PackedScene" path="res://ui/hez_hud.tscn" id="hud"]
+
+[node name="Hez" instance=ExtResource("square")]
+script = ExtResource("c")
+config = ExtResource("cfg")
+home = "res://maps/medina/look_test.tscn"
+card_shader = ExtResource("cards")
+
+[node name="Hud" parent="." instance=ExtResource("hud")]

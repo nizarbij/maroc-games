@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bot3m17sw60nr"
-path="res://.godot/imported/yassine_floor_rb_head.png-59d86087680d2f794fbc1fe1320c5487.ctex"
+path.s3tc="res://.godot/imported/yassine_floor_rb_head.png-59d86087680d2f794fbc1fe1320c5487.s3tc.ctex"
+path.etc2="res://.godot/imported/yassine_floor_rb_head.png-59d86087680d2f794fbc1fe1320c5487.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9fb78abe109bdb47cd7f7c21b940b14c"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/people/yassine_floor_rb_head.png"
-dest_files=["res://.godot/imported/yassine_floor_rb_head.png-59d86087680d2f794fbc1fe1320c5487.ctex"]
+dest_files=["res://.godot/imported/yassine_floor_rb_head.png-59d86087680d2f794fbc1fe1320c5487.s3tc.ctex", "res://.godot/imported/yassine_floor_rb_head.png-59d86087680d2f794fbc1fe1320c5487.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

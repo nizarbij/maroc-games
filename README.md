@@ -2,7 +2,7 @@
 
 # بابوش · BABOUCH
 
-**Five Moroccan street games, brought back in 3D.**
+**Eight Moroccan games, brought back in 3D.**
 
 [Français](README.fr.md) · **English**
 
@@ -10,7 +10,7 @@
 
 </div>
 
-Before PlayStation, gaming and AI, we had the street and the *derb*. BABOUCH turns some of those games into a video game made with [Godot](https://godotengine.org): you run through the medina of Fès, spin tops on a rooftop, play football between two garages, play cards on Jamaa el Fna and slap stickers on a street corner. The dirhams you win are spent at the corner shop, and then you go home.
+Before PlayStation, gaming and AI, we had the street and the *derb*. BABOUCH turns some of those games into a video game made with [Godot](https://godotengine.org): you run through the medina of Fès, spin tops on a rooftop, play football between two garages, play cards on Jamaa el Fna, slap stickers on a street corner, play draughts in a riad and shoot marbles in the dust. The dirhams you win are spent at the corner shop, and then you go home.
 
 It is not a commercial project and not a finished game. It is an attempt to keep a small part of our memory, open to anyone who wants to take it further. Everything on screen is in Darija.
 
@@ -23,6 +23,9 @@ It is not a commercial project and not a finished game. It is an attempt to keep
 | ![Massa](docs/massa.jpg) | **3. Massa · ماسا**<br>Street football in Casablanca, one against one or two against two. The goals are two garage doors. Charge your shot, bend it, and remember: on the road you only get one touch. First to 5 goals wins 20 dirhams. |
 | ![Ronda](docs/ronda.jpg) | **4. Ronda · روندا**<br>The card game, played at dusk on Jamaa el Fna against the Haj. A card takes its equal and the ones that follow: a 5 takes 5, 6 and 7. A pair is a *ronda*, three of a kind is a *tringla*, an empty table is a *missa*. |
 | ![Ta9 Rba9](docs/ta9rba9.jpg) | **5. Ta9 Rba9 · طاق رباڭ**<br>Chewing-gum stickers. Everyone puts the same number in the pile, then you slap it with your hand. What turns over is yours. Flat hand or hollow hand, strength and direction: it is all in the technique. |
+| ![Dama](docs/dama.jpg) | **6. Dama · الضامة**<br>Draughts in the courtyard of a riad, against Ba Driss. A man steps forward, but takes forwards and backwards. Taking is compulsory, and always as many as you can. On the last row it becomes a king. |
+| ![Marbles](docs/biy.jpg) | **7. Marbles · اللبي**<br>On the earth of the *derb*, against Hamza, with the marble between your first finger and your thumb. Four real Moroccan games: *karimor* (the circle), *krista* (two rows, and say "halal" to keep two), *ahfour* (a handful at the hole, even wins) and *tibou'* (hit his marble). |
+| ![Hez 2](docs/hez2.jpg) | **8. Hez 2 · هز 2**<br>Another card game against the Haj. Match the number or the suit and empty your hand. A 2 makes him draw two, a 7 changes the suit. You may draw even when you could play, to bluff. The cards left in your hand count against you. |
 | ![The corner shop](docs/hanout.jpg) | **And then: the corner shop · الحانوت**<br>Spend the dirhams you won on biscuits, juice, bread and sugar, then carry the bags home. That is the end of the game. |
 
 ## Play
@@ -53,6 +56,9 @@ Best played with a keyboard. Gamepad and touch are supported but less tested. Ke
 | Massa | Arrows run and aim · hold `Space` to shoot, with an arrow to bend it · `E` pass or change player · `Shift` dribble or tackle |
 | Ronda | `←` `→` choose a card · `Space` play it · or `1` to `3` |
 | Ta9 Rba9 | Arrows aim · hold `Space` and release when the bar is green, with an arrow for effect · `E` flat or hollow hand |
+| Dama | Arrows or mouse choose the piece, then the square · `Space` confirm · `E` another piece |
+| Marbles | `←` `→` or mouse aim · `↑` `↓` walk along the line · hold `Space` and release · `E` look at another marble, or say "halal" or "haram" |
+| Hez 2 | `←` `→` choose a card · `Space` play it · `E` draw or pass · `1` to `4` choose the suit after a 7 |
 | Corner shop | Arrows choose · `Space` buy · `E` put back |
 | Songs (Ta9 Rba9 and shop) | `B` previous · `N` next |
 
@@ -64,7 +70,7 @@ Some of the music is not in this repository because we cannot redistribute it. T
 
 | File | Where it is heard |
 |---|---|
-| `audio/andalusi_fes.ogg` | Medina run, trombia and the last scene |
+| `audio/andalusi_fes.ogg` | Medina run, trombia, dama and the last scene |
 | `audio/sir_sir.wav` | Massa |
 | `audio/spacetoon/01.mp3` to `20.mp3` | Ta9 Rba9 and the corner shop |
 
@@ -72,7 +78,7 @@ Some of the music is not in this repository because we cannot redistribute it. T
 
 Everyone has different memories, depending on the city, the neighbourhood and the generation. You are welcome to:
 
-- **add a game** from your childhood (marbles, cops and robbers, hopscotch…);
+- **add a game** from your childhood (cops and robbers, hopscotch…);
 - **correct the rules**, if you played differently where you grew up;
 - **correct the Darija**: the lines waiting for a second look are in [DARIJA_TO_REVIEW.md](DARIJA_TO_REVIEW.md);
 - **improve the gameplay**, the pictures or the sound.

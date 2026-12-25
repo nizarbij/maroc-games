@@ -95,6 +95,23 @@ Choices made where the build prompt was open. Newest milestone last.
 | Songs of round 5 and the shop | 20 songs cut out of the owner's file; buttons, B and N change them; the shop goes on where round 5 stopped | Owner's request. Not in the public repository |
 | Volumes | A page in the menu for the music and for the noise of the people; start values in `data/sound.tres` (80 % and 30 %) | Owner: the crowd was louder than the music |
 | First scene | `core/boot.tscn` waits three pictures, then opens the medina | People created before the first picture came out torn on this graphics card |
+| Order of the games | 6 draughts, 7 marbles, 8 hez 2, then the grocer's | The owner gave 6 and 7; hez 2 had no number |
+| Shared card table | Ronda and hez 2 use the same place, hands, camera and screen (`core/card_table.gd`, `maps/jemaa/square.tscn`) | One place to maintain |
+| Hez 2, drawing | Allowed at any time, also with a card that fits. After that only the new card may be played, or one passes. The Haj does it too, about once in twelve turns (`bluffs` in `data/hez_config.gd`), never against a 2 and never when somebody has two cards or fewer | The owner's rule: one may bluff |
+| Hez 2, suit called with a 7 | It holds until somebody has followed it. The page can be read as "until another 7": then a deal took up to 600 cards. `call_lasts` in `hez_config.tres` brings that back | Games must end |
+| Draughts, rules | International, 10 x 10: a man takes backwards too, the longest chain is compulsory, a king flies. 15 men each for 20 dirhams, 20 men for 40. A draw pays 5 | Page given by the owner; the short game is for an arcade |
+| Marbles, four games | Karimor (circle), krista (two rows), ahfour (hole, even or odd), tibou' (chase). Names and rules from "Models of popular games in Morocco", [folkculturebh.org no. 67](https://folkculturebh.org/ar/index.php?issue=67&page=article&id=1248), and [lakome2.com](https://lakome2.com/tribune_libre/11509/). Children play them differently in each derb | The owner asked for the real games |
+| Marbles, who begins | In karimor and krista both throw at the line (l-lari); the nearer one begins | Both articles |
+| Marbles, karimor | Who pushes a marble out keeps it and shoots again from there. A marble that stays in the circle puts its owner out, and so does being hit ("mour"); the other takes what still lies there. This replaces "who stays inside shoots again" of the text pasted by the owner. Lakome2 punishes hitting the other's marble instead | The article has it so, and it makes force matter |
+| Marbles, krista | Every marble that is hit is won. Two at once only with "halal" before the other says "haram"; else one | The article |
+| Marbles, our own numbers | Nine marbles each, three at stake, three rounds, the line at 1.30 m, two spans of 36 cm | The articles give no numbers, except the two spans and one metre to the hole |
+| Marbles, ahfour | No marble in the hole counts as missed, although 0 is even. Two at stake. The hole is wider than the 2 cm of the article | Otherwise throwing far away wins, and two marbles would not fit |
+| Marbles, tibou' | After a touch both lay down new marbles and the loser shoots first. Three touches win | Fair, and short |
+| Marbles, hands | `tools/art/add_fingers.py` gives Simo and Hamza five real fingers on the right hand. The marble lies on the curled first finger and the thumb flicks it | The people of the library had hands of one piece |
+| Marbles, difficulty | The hand sways all the time, more with force and with waiting: one must let go at the right moment. The light no longer tells whether the aim is right | The owner found it too easy |
+| Marbles, size | 27 mm, 36 mm for the one they shoot with, larger than most real ones | They must be seen from the eyes of Simo |
+| Marbles, view | The picture cuts between the eyes of Simo and a view of Hamza; the others make room during the cut | Nobody has to crawl across the ground |
+| First screen | One picture for each game of the menu, instead of five buttons. The story and the keys of the medina are shown in the first 6 s of the run, when the street is free | Owner: all games on the home screen |
 
 ## Open questions for the owner
 

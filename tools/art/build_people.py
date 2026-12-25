@@ -48,6 +48,9 @@ PEOPLE = {
     "simo_cards": dict(age=0.42, muscle=0.6, weight=0.42, height=0.58, skin="young_caucasian_male", tone=(0.93, 0.86, 0.78), hair=None, clothes={}, face="Male_Adult_08", jabador=((0.012, 0.012, 0.014), (0.80, 0.64, 0.36), 0.0), clips="player", cards=True),
     "haj_cards": dict(face="Male_Adult_05", age=0.8, muscle=0.4, weight=0.6, height=0.45, skin="old_caucasian_male", tone=(0.86, 0.78, 0.70), hair=None, cap=(0.92, 0.90, 0.85), clothes={"shoes04": ("leather", (0.84, 0.80, 0.70))},
                       robe=((0.80, 0.76, 0.66), (0.46, 0.36, 0.22)), clips="player", cards=True),
+    # The other player of the sixth round, draughts in the riad: a striped djellaba and a fez.
+    "driss_cards": dict(face="Male_Adult_13", age=0.72, muscle=0.45, weight=0.58, height=0.48, skin="middleage_caucasian_male", tone=(0.88, 0.78, 0.68), hair=None, cap=(0.50, 0.37, 0.25), fez=True, clothes={"shoes04": ("leather", (0.50, 0.24, 0.12))},
+                        robe=((0.82, 0.72, 0.58), (0.44, 0.22, 0.13)), clips="player", cards=True),
     # The three who kneel around the stickers of the fifth round.
     "simo_floor": dict(age=0.42, muscle=0.6, weight=0.42, height=0.58, skin="young_caucasian_male", tone=(0.93, 0.86, 0.78), hair=None, clothes={}, face="Male_Adult_08", jabador=((0.012, 0.012, 0.014), (0.80, 0.64, 0.36), 0.0), clips="player", cards=True, floor=True),
     "hamza_floor": dict(avatar="Male_Adult_17", tone=(1, 0.97, 0.93), clips="player", cards=True, floor=True),
@@ -1019,8 +1022,8 @@ def hood(obj, rig, mat):
     bpy.ops.object.join()
 
 
-def cap(body, rig, colour):
-    """A close-fitting knitted cap, shaped by the skull under it."""
+def cap(body, rig, colour, fez=False):
+    """A close-fitting knitted cap, or a stiff fez, shaped by the skull under it."""
     b = rig.data.bones["Head"]
     skull = [v.co for v in body.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices if v.co.z > b.head_local.z + 0.05 and abs(v.co.x) < 0.12]
     top = max(v.z for v in skull)
@@ -1028,6 +1031,8 @@ def cap(body, rig, colour):
     cx, cy = 0.0, (max(v.y for v in band) + min(v.y for v in band)) / 2
     rx, ry = max(v.x for v in band) + 0.008, (max(v.y for v in band) - min(v.y for v in band)) / 2 + 0.008
     rings = [(1.0, top - 0.085), (1.02, top - 0.05), (0.98, top - 0.015), (0.82, top + 0.012), (0.45, top + 0.022), (0.02, top + 0.024)]
+    if fez:
+        rings = [(1.0, top - 0.085), (1.01, top - 0.05), (0.95, top + 0.0), (0.89, top + 0.050), (0.87, top + 0.056), (0.80, top + 0.058), (0.02, top + 0.058)]
     n = 20
     verts = [(cx + rx * r * math.sin(2 * math.pi * i / n), cy - ry * r * math.cos(2 * math.pi * i / n), z) for r, z in rings for i in range(n)]
     faces = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(len(rings) - 1) for i in range(n)]
@@ -1123,7 +1128,7 @@ def build_avatar(name, p):
             joints[n] = joints[n] * p["size"]
     rig = avatars.armature(joints, meshes)
     if p.get("cap"):
-        cap(meshes[-1], rig, p["cap"])
+        cap(meshes[-1], rig, p["cap"], bool(p.get("fez")))
     if p["clips"] != "player":
         for m in meshes:
             decimate_body(m, 9500)
@@ -1229,7 +1234,7 @@ def build(name, p):
         _, worn = football_kit.wear(body, rig, KITS[p["kit"]])
     head, face = avatars.head_for(rig, AVATARS, p["face"], p["tone"]) if p.get("face") else (body, None)
     if p.get("cap"):
-        cap(head, rig, p["cap"])
+        cap(head, rig, p["cap"], bool(p.get("fez")))
     if p.get("scarf"):
         scarf(body, rig, p["scarf"])
 

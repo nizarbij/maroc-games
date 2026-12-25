@@ -87,7 +87,7 @@ Pour remplacer une voix, déposez votre enregistrement dans `audio/darija/own/<i
 | won | نقذتي العرس! وهاد الجبادور ديالك، لبسو بالصحة! | Tu as sauvé le mariage ! Et ce jabador est à toi, porte-le avec santé ! | woman | TO REVIEW |
 | intro | عرس زينب هاد الليلة، وباقي ناقص كلشي! جري فأسواق فاس، جيب الطلبات، واربح جبادور جديد! | Le mariage de Zineb est ce soir et tout manque encore ! Cours les souks de Fès, rapporte les commandes, et gagne un jabador neuf ! | texte seul | TO REVIEW |
 | title | بابوش | Babouch | texte seul | TO REVIEW |
-| subtitle | جري فدروب فاس | Cours dans les ruelles de Fès | texte seul | TO REVIEW |
+| subtitle | ختار لعبتك | Choisis ton jeu | texte seul | TO REVIEW |
 | play | لعب | Jouer | texte seul | TO REVIEW |
 | again | عاود لعب | Rejouer | texte seul | TO REVIEW |
 | go | يالله أ سيمو! | Allez Simo ! | man | TO REVIEW |
@@ -254,6 +254,99 @@ Pour remplacer une voix, déposez votre enregistrement dans `audio/darija/own/<i
 | ronda_help_choose | ختار الورقة | Choisir la carte | texte seul | TO REVIEW |
 | ronda_help_play | لعبها | La jouer | texte seul | TO REVIEW |
 | ronda_help_touch | ولا ورك عليها | Ou clique dessus | texte seul | TO REVIEW |
+| round_six | الشوط السادس: الضامة | Sixième round : les dames | texte seul | TO REVIEW |
+| dama_title | الضامة | La dama (jeu de dames) | texte seul | TO REVIEW |
+| dama_subtitle | طرح ديال الضامة فالرياض | Une partie de dames dans le riad | texte seul | TO REVIEW |
+| dama_intro | كول البيادق ديال با ادريس كاملين، ولا سد عليه الطريق! | Prends tous les pions de Ba Driss, ou bloque-le ! | texte seul | TO REVIEW |
+| dama_rule | البيدق كيمشي بالورب للقدام. الماكلة بزز، وديما كول كثر ما تقدر | Le pion avance en diagonale. Prendre est obligatoire, et toujours le plus possible | texte seul | TO REVIEW |
+| dama_short | 15 بيدق: 20 درهم | 15 pions : 20 dirhams | texte seul | TO REVIEW |
+| dama_long | 20 بيدق: 40 درهم | 20 pions : 40 dirhams | texte seul | TO REVIEW |
+| dama_rival | با ادريس | Ba Driss | texte seul | TO REVIEW |
+| dama_waits | با ادريس كيخمم... | Ba Driss réfléchit... | texte seul | TO REVIEW |
+| dama_must | خاصك تاكل! | Tu dois prendre ! | texte seul | TO REVIEW |
+| dama_took | كليتي %d! | Tu en as pris %d ! | texte seul | TO REVIEW |
+| dama_lost_men | كلا ليك %d! | Il t'en a pris %d ! | texte seul | TO REVIEW |
+| dama_king | ضامة! | Dame ! | texte seul | TO REVIEW |
+| dama_won | غلبتي با ادريس فالضامة أ المعلم! | Tu as battu Ba Driss aux dames, maître ! | texte seul | TO REVIEW |
+| dama_lost | با ادريس واعر فالضامة، عاود معاه الطرح! | Ba Driss est fort aux dames, rejoue contre lui ! | texte seul | TO REVIEW |
+| dama_even_title | تعادل! | Égalité ! | texte seul | TO REVIEW |
+| dama_even | حتى واحد فيكم ما بقا يقدر يربح | Plus personne ne peut gagner | texte seul | TO REVIEW |
+| dama_help_choose | ختار | Choisir | texte seul | TO REVIEW |
+| dama_help_move | هز البيدق وحطو | Prendre le pion et le poser | texte seul | TO REVIEW |
+| dama_help_cancel | بدل البيدق | Changer de pion | texte seul | TO REVIEW |
+| round_seven | الشوط السابع: اللبي | Septième round : les billes | texte seul | TO REVIEW |
+| biy_title | اللبي | Les billes | texte seul | TO REVIEW |
+| biy_subtitle | لعبة البي فالدرب | Une partie de billes dans le derb | texte seul | TO REVIEW |
+| biy_rule_circle | كاريمور: خرج البي من الدائرة، ديالك. إلا بقات بيّتك لداخل خرجتي، وإلا قستي بيّة حمزة قول «مور» | Karimor : sors les billes du cercle, elles sont à toi. Si ta bille reste dedans tu es éliminé ; si tu touches celle de Hamza, « mour ! » | texte seul | TO REVIEW |
+| biy_rule_hole | أحفور: لوح القبضة. زوج فالحفرة، كلشي ديالك. فرد، كلشي ديالو | Ahfour : lance la poignée. Nombre pair dans le trou, tout est à toi ; impair, tout est à lui | texte seul | TO REVIEW |
+| biy_rule_chase | تيبوع: قيس البيّة ديالو، تولي ديالك | Tibou' : touche sa bille, elle devient la tienne | texte seul | TO REVIEW |
+| biy_circle | كاريمور | Karimor (le cercle) | texte seul | TO REVIEW |
+| biy_hole | أحفور | Ahfour (le trou) | texte seul | TO REVIEW |
+| biy_chase | تيبوع | Tibou' (la poursuite) | texte seul | TO REVIEW |
+| biy_rival | حمزة | Hamza | texte seul | TO REVIEW |
+| biy_turn | نوبتك، ضرب! | À toi, tire ! | texte seul | TO REVIEW |
+| biy_waits | حمزة كيشوف... | Hamza vise... | texte seul | TO REVIEW |
+| biy_won_some | ربحتي %d! | Tu en as gagné %d ! | texte seul | TO REVIEW |
+| biy_lost_some | ربح ليك %d! | Il en a gagné %d ! | texte seul | TO REVIEW |
+| biy_again | ديالك، عاود ضرب! | Elle est à toi, rejoue ! | texte seul | TO REVIEW |
+| biy_missed | ما قستيهاش! | Raté ! | texte seul | TO REVIEW |
+| biy_even | %d: زوج! | %d : pair ! | texte seul | TO REVIEW |
+| biy_odd | %d: فرد! | %d : impair ! | texte seul | TO REVIEW |
+| biy_none | حتى وحدة! | Aucune ! | texte seul | TO REVIEW |
+| biy_all_yours | كلشي ديالك | Tout est à toi | texte seul | TO REVIEW |
+| biy_all_his | كلشي ديالو | Tout est à lui | texte seul | TO REVIEW |
+| biy_touched | تيك! ديالك | Tic ! Elle est à toi | texte seul | TO REVIEW |
+| biy_was_touched | تيك! قاسك حمزة | Tic ! Hamza t'a touché | texte seul | TO REVIEW |
+| biy_won | انت هو مول البي فالدرب! | C'est toi le roi des billes du derb ! | texte seul | TO REVIEW |
+| biy_lost | حمزة خوا ليك الجيب، عاود معاه! | Hamza t'a vidé les poches, rejoue contre lui ! | texte seul | TO REVIEW |
+| biy_even_title | تعادل! | Égalité ! | texte seul | TO REVIEW |
+| biy_draw | كل واحد بقا بالبي ديالو | Chacun garde ses billes | texte seul | TO REVIEW |
+| biy_help_aim | صوب وتمشى على اللاري | Viser et marcher le long de la ligne | texte seul | TO REVIEW |
+| biy_help_shoot | برك وطلق | Appuyer puis lâcher | texte seul | TO REVIEW |
+| biy_rule_row | كريسطا: البيّة اللي قستيها ديالك. قستي جوج؟ قول «حلال» قبل ما يقول حمزة «حرام» | Krista : la bille que tu touches est à toi. Deux d'un coup ? Dis « halal » avant que Hamza dise « haram » | texte seul | TO REVIEW |
+| biy_row | كريسطا | Krista (les rangées) | texte seul | TO REVIEW |
+| biy_line | قرب للّاري باش تبدا | Approche-toi de la ligne (lari) pour commencer | texte seul | TO REVIEW |
+| biy_line_far | %d سنتيم على اللاري | À %d cm de la ligne | texte seul | TO REVIEW |
+| biy_you_begin | انت اللي كتبدا | C'est toi qui commences | texte seul | TO REVIEW |
+| biy_he_begins | حمزة اللي كيبدا | C'est Hamza qui commence | texte seul | TO REVIEW |
+| biy_stuck | بقات بيّتك لداخل، خرجتي! | Ta bille est restée dedans, tu es éliminé ! | texte seul | TO REVIEW |
+| biy_he_stuck | بقات بيّة حمزة لداخل، خرج! | La bille de Hamza est restée dedans, il est éliminé ! | texte seul | TO REVIEW |
+| biy_mour | مور! خرجتي حمزة | Mour ! Tu as éliminé Hamza | texte seul | TO REVIEW |
+| biy_mour_you | مور! خرجك حمزة | Mour ! Hamza t'a éliminé | texte seul | TO REVIEW |
+| biy_halal | حلال! | Halal ! (je prends les deux) | texte seul | TO REVIEW |
+| biy_haram | حرام! | Haram ! (une seule) | texte seul | TO REVIEW |
+| biy_he_refuses | حمزة سبقك: حرام! غير وحدة | Hamza a été plus rapide : haram ! Une seule | texte seul | TO REVIEW |
+| biy_you_refuse | حرام! غير وحدة لحمزة | Haram ! Une seule pour Hamza | texte seul | TO REVIEW |
+| biy_new_round | طرح جديد | Nouvelle manche | texte seul | TO REVIEW |
+| biy_help_target | شوف بيّة خرى | Regarder une autre bille | texte seul | TO REVIEW |
+| round_eight | الشوط الثامن: هز 2 | Huitième round : hez 2 | texte seul | TO REVIEW |
+| hez_title | هز 2 | Hez 2 (jeu de cartes) | texte seul | TO REVIEW |
+| hez_subtitle | طرح ديال الكارطة فجامع الفنا | Une partie de cartes à Jamaa el Fna | texte seul | TO REVIEW |
+| hez_intro | خوي يدك قبل الحاج: اللي بقات فيدو الكارطة كيخلصها | Vide ta main avant le Haj : celui qui garde des cartes les paie | texte seul | TO REVIEW |
+| hez_rule | لعب بحال الرقم ولا بحال اللون. 7 كتعيط على اللون، و2 كتهزز. تقدر تهز ورقة وخا عندك ما تلعب | Joue le même numéro ou la même couleur. Le 7 appelle la couleur, le 2 fait piocher. Tu peux piocher même si tu as de quoi jouer | texte seul | TO REVIEW |
+| hez_short | 50 نقطة: 20 درهم | 50 points : 20 dirhams | texte seul | TO REVIEW |
+| hez_long | 100 نقطة: 40 درهم | 100 points : 40 dirhams | texte seul | TO REVIEW |
+| hez_draw | هز ورقة | Pioche une carte | texte seul | TO REVIEW |
+| hez_take | هز %d | Prends-en %d (à cause des 2) | texte seul | TO REVIEW |
+| hez_keep | دوز | Passe | texte seul | TO REVIEW |
+| hez_nothing | ما عندك ما تلعب، هز ورقة | Tu n'as rien à jouer, pioche une carte | texte seul | TO REVIEW |
+| hez_answer | جاوب بـ 2! | Réponds avec un 2 ! | texte seul | TO REVIEW |
+| hez_must | ما عندكش 2، خاصك تهز %d | Tu n'as pas de 2, tu dois prendre %d cartes | texte seul | TO REVIEW |
+| hez_sota | العشرة ما كتساليش بيها، هز ورقة | On ne finit pas avec le 10, pioche une carte | texte seul | TO REVIEW |
+| hez_new_card | لعبها ولا دوز | Joue-la ou passe | texte seul | TO REVIEW |
+| hez_again | عاود لعب! | Rejoue ! | texte seul | TO REVIEW |
+| hez_king | ما تلعبش! | Tu ne joues pas ! (le roi) | texte seul | TO REVIEW |
+| hez_bite | هز %d! | Prends %d ! | texte seul | TO REVIEW |
+| hez_took | هز %d | a pris %d cartes | texte seul | TO REVIEW |
+| hez_shuffle | عاودنا خلطنا الكارطة | On a remélangé les cartes | texte seul | TO REVIEW |
+| hez_which | عيط على اللون | Appelle la couleur | texte seul | TO REVIEW |
+| hez_called | اللون | La couleur | texte seul | TO REVIEW |
+| hez_suit_0 | الذهب | Les ors (oros) | texte seul | TO REVIEW |
+| hez_suit_1 | الكوبا | Les coupes (copas) | texte seul | TO REVIEW |
+| hez_suit_2 | السبادة | Les épées (espadas) | texte seul | TO REVIEW |
+| hez_suit_3 | الباسطو | Les bâtons (bastos) | texte seul | TO REVIEW |
+| hez_count | نخلصو اللي بقا فاليد | On paie ce qui reste en main | texte seul | TO REVIEW |
+| hez_help_draw | هز ولا دوز | Piocher ou passer | texte seul | TO REVIEW |
 | top_kids | دور! دور! دور! | Tourne ! Tourne ! Tourne ! | kid | TO REVIEW |
 | menu_title | القائمة | Le menu | texte seul | TO REVIEW |
 | menu_resume | كمل اللعب | Reprendre | texte seul | TO REVIEW |
@@ -278,18 +371,27 @@ Pour remplacer une voix, déposez votre enregistrement dans `audio/darija/own/<i
 | game_massa | ماسا | La massa | texte seul | TO REVIEW |
 | game_jemaa | روندا | La ronda | texte seul | TO REVIEW |
 | game_derb | طاق رباڭ | Ta9 Rba9 | texte seul | TO REVIEW |
+| game_dama | الضامة | Les dames | texte seul | TO REVIEW |
+| game_biy | اللبي | Les billes | texte seul | TO REVIEW |
+| game_hez | هز 2 | Hez 2 | texte seul | TO REVIEW |
 | game_hanout | عند مول الحانوت | Chez l'épicier | texte seul | TO REVIEW |
 | rules_medina | وصل السخرة قبل ما يسالي الوقت، جمع الدراهم، وما تخبط فحتى حاجة. إلا طاح السكور للصفر، خسرتي! | Livre les commandes avant la fin du temps, ramasse les dirhams, ne cogne rien. Score à zéro : perdu ! | texte seul | TO REVIEW |
 | rules_rooftop | لوي الخيط وطلقو فالوقت. من بعد جبد ملي الإبرة تكون فالوسط. اللي بقات طرومبيتو كدور ربح، ومن ربح جوج طروح دا الماتش. | Enroule et lâche au bon moment, tire quand l'aiguille est au milieu. La dernière toupie qui tourne gagne ; deux manches gagnent le match. | texte seul | TO REVIEW |
 | rules_massa | اللي سبق لـ 5 بيوت ربح 20 درهم. ورك على التيرة باش تزيد القوة، وبالسهم كدير لافي. فالطريق لمسة وحدة! | Premier à 5 buts : 20 dirhams. Garde appuyé pour la puissance, la flèche donne l'effet. Sur la route, une seule touche ! | texte seul | TO REVIEW |
 | rules_jemaa | الورقة كتاكل بحالها واللي من وراها: 5 كتاكل 5 و6 و7. جوج بحال بحال: روندا. تلاتة: ترينڭا. خويتي الطبلة: ميسة! | Une carte mange sa pareille et la suite. Deux pareilles : ronda. Trois : tringla. Table vidée : missa ! | texte seul | TO REVIEW |
 | rules_derb | كلشي يحط قد قد. الجنب طالع: يد مبسوطة حداه، وجرها من تحتو. الكومة راقدة: يد محفورة نيشان. طلق ملي الشريط يولي خضر، واللي تقلبات ديالك. | Tout le monde met pareil. Bord relevé : main plate à côté et balaye dessous. Pile à plat : main creuse, tout droit. Lâche quand la barre est verte, ce qui se retourne est à toi. | texte seul | TO REVIEW |
+| rules_dama | البيدق كيمشي خطوة بالورب للقدام، وكياكل للقدام واللور. الماكلة بزز، وديما كول كثر ما تقدر. إلا وصلتي للصف التالي كتولي ضامة وكتمشي فين ما بغيتي. اللي كلا كلشي ولا سد الطريق ربح. | Le pion avance d'une case en diagonale et prend en avant et en arrière. Prendre est obligatoire, et toujours le plus possible. Au dernier rang il devient dame et va où il veut. Celui qui a tout pris, ou tout bloqué, gagne. | texte seul | TO REVIEW |
+| rules_biy | أربعة ديال اللعب. فالأول كل واحد كيضرب على اللاري، واللي جا قريب كيبدا. كاريمور: اللي خرج البي من الدائرة كيربحو وكيعاود، واللي بقات بيّتو لداخل ولا تقاسات كيخرج. كريسطا: اللي قاس بيّة كيديها، وإلا قاس جوج خاصو يقول حلال. أحفور: زوج فالحفرة كيربح، فرد كيخسر. تيبوع: اللي قاس بيّة الآخر كيديها. | Quatre jeux. D'abord chacun tire vers la ligne (lari), le plus proche commence. Karimor : qui sort une bille du cercle la gagne et rejoue ; qui laisse la sienne dedans, ou se la fait toucher, est éliminé. Krista : qui touche une bille la prend ; pour deux, il faut dire halal. Ahfour : pair dans le trou, on gagne ; impair, on perd. Tibou' : qui touche la bille de l'autre la prend. | texte seul | TO REVIEW |
+| rules_hez | لعب بحال الرقم ولا بحال اللون. ما عندكش؟ هز ورقة. وخا عندك، تقدر تهز باش تبلوفي. 7 كتجي فوق كلشي وكتعيط على اللون، 2 كتهزز، و1 و10 و12 كتعاود بيهم. ما تساليش بالعشرة! اللي وصل للنقط هو اللي خسر. | Joue le même numéro ou la même couleur. Tu n'as rien ? Pioche. Même si tu as, tu peux piocher pour bluffer. Le 7 va sur tout et appelle la couleur, le 2 fait piocher, 1, 10 et 12 font rejouer. On ne finit pas avec le 10 ! Celui qui arrive aux points perd. | texte seul | TO REVIEW |
 | rules_hanout | شري شنو بغيتي بالدراهم اللي ربحتي فالألعاب. من بعد رجع للدار بالتقضية: هنا كتسالي اللعبة. | Achète ce que tu veux avec l'argent gagné, puis rentre à la maison : c'est la fin du jeu. | texte seul | TO REVIEW |
 | keys_medina | ← →|بدل الصف ↑ / Space|نقز ↓|زحلق E|ضرب بالبلغة Esc|القائمة | Touches de la course | texte seul | TO REVIEW |
 | keys_rooftop | Space|لوي وجبد ← ↑ ↓ →|دفع الطرومبية Esc|القائمة | Touches de la trombia | texte seul | TO REVIEW |
 | keys_massa | ← ↑ ↓ →|جري ووجه Space|تيري E|دوز ولا بدل اللاعب Shift|راوغ ولا قطع Esc|القائمة | Touches de la massa | texte seul | TO REVIEW |
 | keys_jemaa | ← →|ختار الورقة Space|لعبها 1 2 3|ورقة نيشان Esc|القائمة | Touches de la ronda | texte seul | TO REVIEW |
 | keys_derb | ← ↑ ↓ →|وجه يدك Space|ورك وطلق فالخضر Space + ←→|لافي E|بدل اليد Esc|القائمة | Touches de Ta9 Rba9 | texte seul | TO REVIEW |
+| keys_dama | ← ↑ ↓ →|ختار البيدق ولا البلاصة Space|هزو وحطو E|بدل البيدق Esc|القائمة | Touches des dames | texte seul | TO REVIEW |
+| keys_biy | ← →|صوب ↑ ↓|تمشى على اللاري Space|برك باش تزيد القوة، وطلق E|بيّة خرى، حلال، حرام Esc|القائمة | Touches des billes | texte seul | TO REVIEW |
+| keys_hez | ← →|ختار الورقة Space|لعبها E|هز ولا دوز 1 2 3 4|اللون ديال 7 Esc|القائمة | Touches de hez 2 | texte seul | TO REVIEW |
 | keys_hanout | ← ↑ ↓ →|ختار السلعة Space|شري E|رجعها Esc|القائمة | Touches de l'épicerie | texte seul | TO REVIEW |
 | round_shop | الحانوت: صرف فلوسك | L'épicerie : dépense ton argent | texte seul | TO REVIEW |
 | shop_title | مول الحانوت | L'épicier | texte seul | TO REVIEW |

@@ -510,3 +510,24 @@ def tannery(f, u0, u1, rng, deep=11.0):
         side.wall("plaster", 0, deep - 0.35, floor, 6.4, B.CREAM)
     c.spots.append(["tanner", f.at((u0 + u1) / 2 - 0.9, floor, -1.0), f.u])
     return hole
+
+
+def tube(c, a, b, r0, r1, tint, sides=8):
+    """A straight piece of pipe between two places."""
+    way = (b - a).normalized()
+    side = way.cross(Z if abs(way.z) < 0.9 else Vector((1, 0, 0))).normalized()
+    up = side.cross(way)
+    ring = [side * math.cos(2 * math.pi * i / sides) + up * math.sin(2 * math.pi * i / sides) for i in range(sides + 1)]
+    for p, q in zip(ring, ring[1:]):
+        c.normals[len(c.faces)] = [q, p, p, q]
+        c.poly("brass", [a + q * r0, a + p * r0, b + p * r1, b + q * r1], [(0, 0)] * 4, "e6dcc6")
+
+
+def teapot(c, at):
+    """The silver teapot of the mint tea: round belly, high lid, curved spout and handle."""
+    rows = [(0.045, 0.0), (0.075, 0.03), (0.085, 0.07), (0.070, 0.115), (0.045, 0.14), (0.048, 0.15), (0.035, 0.175), (0.012, 0.195), (0.014, 0.205), (0.0, 0.225)]
+    for (r0, z0), (r1, z1) in zip(rows, rows[1:]):
+        B.cylinder(c, at + Z * z0, r0, r1, z1 - z0, "e6dcc6", 16, "brass", cap=False)
+    for way, pts, r in ((-1, [(0.07, 0.05), (0.12, 0.075), (0.145, 0.12), (0.175, 0.15)], 0.014), (1, [(0.055, 0.13), (0.115, 0.135), (0.13, 0.09), (0.075, 0.045)], 0.007)):
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            tube(c, at + Vector((way * x0, 0, z0)), at + Vector((way * x1, 0, z1)), r, r * 0.88, "e6dcc6")

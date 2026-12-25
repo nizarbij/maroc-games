@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gwu0rq1han2g"
-path="res://.godot/imported/woman_c_woman_c_hair.png-65aff097478a8c8e97fc8d145e66e8d5.ctex"
+path.s3tc="res://.godot/imported/woman_c_woman_c_hair.png-65aff097478a8c8e97fc8d145e66e8d5.s3tc.ctex"
+path.etc2="res://.godot/imported/woman_c_woman_c_hair.png-65aff097478a8c8e97fc8d145e66e8d5.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "45683494fcfbec7c4b1050265e3e5044"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/people/woman_c_woman_c_hair.png"
-dest_files=["res://.godot/imported/woman_c_woman_c_hair.png-65aff097478a8c8e97fc8d145e66e8d5.ctex"]
+dest_files=["res://.godot/imported/woman_c_woman_c_hair.png-65aff097478a8c8e97fc8d145e66e8d5.s3tc.ctex", "res://.godot/imported/woman_c_woman_c_hair.png-65aff097478a8c8e97fc8d145e66e8d5.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

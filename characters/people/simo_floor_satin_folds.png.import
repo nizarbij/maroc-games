@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh27sdqodwvmf"
-path="res://.godot/imported/simo_floor_satin_folds.png-674ba71a3af62cdc7336e0112f462532.ctex"
+path.s3tc="res://.godot/imported/simo_floor_satin_folds.png-674ba71a3af62cdc7336e0112f462532.s3tc.ctex"
+path.etc2="res://.godot/imported/simo_floor_satin_folds.png-674ba71a3af62cdc7336e0112f462532.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f64a694caa596099a532a69156497afc"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/people/simo_floor_satin_folds.png"
-dest_files=["res://.godot/imported/simo_floor_satin_folds.png-674ba71a3af62cdc7336e0112f462532.ctex"]
+dest_files=["res://.godot/imported/simo_floor_satin_folds.png-674ba71a3af62cdc7336e0112f462532.s3tc.ctex", "res://.godot/imported/simo_floor_satin_folds.png-674ba71a3af62cdc7336e0112f462532.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

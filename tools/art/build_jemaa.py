@@ -273,27 +273,6 @@ def stool(c, at, high=0.44):
     kit.cylinder(c, at + Z * (high - 0.015), 0.205, 0.15, 0.02, "8a2430", 20, "cloth_plain")
 
 
-def tube(c, a, b, r0, r1, tint, sides=8):
-    """A straight piece of pipe between two places."""
-    way = (b - a).normalized()
-    side = way.cross(Z if abs(way.z) < 0.9 else X).normalized()
-    up = side.cross(way)
-    ring = [side * math.cos(2 * math.pi * i / sides) + up * math.sin(2 * math.pi * i / sides) for i in range(sides + 1)]
-    for p, q in zip(ring, ring[1:]):
-        c.normals[len(c.faces)] = [q, p, p, q]
-        c.poly("brass", [a + q * r0, a + p * r0, b + p * r1, b + q * r1], [(0, 0)] * 4, "e6dcc6")
-
-
-def teapot(c, at):
-    """The silver teapot of the mint tea: round belly, high lid, curved spout and handle."""
-    rows = [(0.045, 0.0), (0.075, 0.03), (0.085, 0.07), (0.070, 0.115), (0.045, 0.14), (0.048, 0.15), (0.035, 0.175), (0.012, 0.195), (0.014, 0.205), (0.0, 0.225)]
-    for (r0, z0), (r1, z1) in zip(rows, rows[1:]):
-        kit.cylinder(c, at + Z * z0, r0, r1, z1 - z0, "e6dcc6", 16, "brass", cap=False)
-    for way, pts, r in ((-1, [(0.07, 0.05), (0.12, 0.075), (0.145, 0.12), (0.175, 0.15)], 0.014), (1, [(0.055, 0.13), (0.115, 0.135), (0.13, 0.09), (0.075, 0.045)], 0.007)):
-        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
-            tube(c, at + Vector((way * x0, 0, z0)), at + Vector((way * x1, 0, z1)), r, r * 0.88, "e6dcc6")
-
-
 def square():
     """In pieces, so that what is out of the picture costs nothing, and only the table throws shadows."""
     parts, rng = {n: kit.Chunk() for n in ("table", "ground", "stalls_near", "stalls_far", "stalls_back", "houses", "houses_back")}, random.Random(204)
@@ -315,7 +294,7 @@ def square():
     kit.cylinder(c, Vector((1.02, 0.35, 0.05)), 0.03, 0.03, 0.42, kit.WALNUT, 10, "wood", cap=False)
     kit.cylinder(c, Vector((1.02, 0.35, 0.46)), 0.24, 0.27, 0.025, "b9a06a", 32, "brass")
     kit.cylinder(c, Vector((1.02, 0.35, 0.485)), 0.262, 0.274, 0.014, "d8bf82", 32, "brass", cap=False)
-    teapot(c, Vector((1.02, 0.42, 0.485)))
+    souk.teapot(c, Vector((1.02, 0.42, 0.485)))
     for x, y in ((0.90, 0.24), (1.03, 0.20), (1.15, 0.28)):
         kit.cylinder(c, Vector((x, y, 0.485)), 0.020, 0.026, 0.075, "c9a24a", 10, "paint")
         kit.cylinder(c, Vector((x, y, 0.55)), 0.024, 0.026, 0.012, "3c7a44", 10, "paint")

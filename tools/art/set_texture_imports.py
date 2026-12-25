@@ -9,7 +9,7 @@ import re
 import sys
 
 ROOT, count = pathlib.Path(sys.argv[1]), 0
-for folder in ("maps/medina/textures", "maps/casablanca/textures", "props", "characters"):
+for folder in ("maps/medina/textures", "maps/casablanca/textures", "maps/riad/textures", "maps/biy/textures", "props", "characters"):
     for path in (ROOT / folder).rglob("*.import"):
         text = path.read_text(encoding="utf-8")
         if 'importer="texture"' not in text:

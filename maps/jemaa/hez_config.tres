@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HezConfig" format=3]
+
+[ext_resource type="Script" path="res://data/hez_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+short_game = 50
+long_game = 100
+deck_at = Vector3(-0.11, 0.624, -0.29)
+deck_scale = 1.4

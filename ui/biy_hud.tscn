@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/card_hud.tscn" id="base"]
+[ext_resource type="Script" path="res://ui/biy_hud.gd" id="1"]
+[ext_resource type="Resource" path="res://maps/biy/biy_words.tres" id="words"]
+[ext_resource type="Script" path="res://ui/slap_gauge.gd" id="gauge"]
+
+[node name="BiyHud" instance=ExtResource("base")]
+script = ExtResource("1")
+words = ExtResource("words")
+
+[node name="CardsRight" parent="GamePanel/Score"]
+visible = false
+
+[node name="BoxTarget" parent="GamePanel/Score"]
+visible = false
+
+[node name="CardsLeft" parent="GamePanel/Score"]
+visible = false
+
+[node name="Gauge" type="Control" parent="GamePanel"]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("gauge")
+mouse_filter = 2
+anchors_preset = 0
+offset_right = 34.0
+offset_bottom = 210.0
+
+[node name="ThirdButton" type="Button" parent="TitleScreen/Modes"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 36
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(280, 88)
+
+[node name="FourthButton" type="Button" parent="TitleScreen/Modes"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 36
+text = ""
+focus_mode = 0
+text_direction = 2
+layout_mode = 2
+custom_minimum_size = Vector2(280, 88)
+
+[node name="ShortButton" parent="TitleScreen/Modes"]
+custom_minimum_size = Vector2(280, 88)
+
+[node name="LongButton" parent="TitleScreen/Modes"]
+custom_minimum_size = Vector2(280, 88)
+
+[node name="CallButton" type="Button" parent="GamePanel"]
+unique_name_in_owner = true
+visible = false
+focus_mode = 0
+text_direction = 2
+theme_override_font_sizes/font_size = 54
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190
+offset_top = 90
+offset_right = 190
+offset_bottom = 200
+
+[node name="KeyCap" type="Label" parent="GamePanel/CallButton"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 30
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+offset_left = 34.0
+offset_top = 30.0
+offset_right = 74.0
+offset_bottom = 80.0
+
+[node name="Left" type="ColorRect" parent="GamePanel/CallButton"]
+mouse_filter = 2
+color = Color(1, 0.84, 0.4, 1)
+offset_left = 0.0
+offset_top = 114.0
+offset_right = 380.0
+offset_bottom = 124.0
+
+[node name="Key" parent="TitleScreen/Help/Choose"]
+text = "← ↑ ↓ →"
+
+[node name="Key" parent="TitleScreen/Help/Touch"]
+text = "E"
+
+[node name="IntroBox" parent="TitleScreen"]
+offset_left = -560.0
+offset_top = -386.0
+offset_right = 560.0
+
+[node name="Subtitle" parent="TitleScreen"]
+offset_top = 206.0
+offset_bottom = 252.0

@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://maps/riad/models/riad.glb" id="riad"]
+[ext_resource type="PackedScene" path="res://maps/riad/models/table.glb" id="table"]
+[ext_resource type="PackedScene" path="res://maps/riad/models/man.glb" id="man"]
+[ext_resource type="Script" path="res://core/dama_controller.gd" id="c"]
+[ext_resource type="Resource" path="res://maps/riad/dama_config.tres" id="cfg"]
+[ext_resource type="Environment" path="res://maps/riad/riad_environment.tres" id="env"]
+[ext_resource type="Script" path="res://characters/card_player.gd" id="cp"]
+[ext_resource type="PackedScene" path="res://characters/people/simo_cards.glb" id="simo"]
+[ext_resource type="PackedScene" path="res://characters/people/driss_cards.glb" id="driss"]
+[ext_resource type="PackedScene" path="res://characters/people/tea_a.glb" id="tea"]
+[ext_resource type="PackedScene" path="res://props/babouche/babouche_worn.glb" id="shoe"]
+[ext_resource type="Resource" path="res://characters/simo_config.tres" id="simoc"]
+[ext_resource type="Script" path="res://core/top_crowd.gd" id="crowd"]
+[ext_resource type="PackedScene" path="res://ui/dama_hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://core/picture_quality.gd" id="pq"]
+[ext_resource type="Resource" path="res://data/quality_default.tres" id="pqc"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="dbg"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+vertex_color_use_as_albedo = true
+cull_mode = 2
+roughness = 0.6
+
+[sub_resource type="QuadMesh" id="scrap"]
+material = SubResource("paper")
+size = Vector2(0.06, 0.036)
+
+[sub_resource type="Gradient" id="party"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.25, 0.5, 0.75)
+colors = PackedColorArray(0.95, 0.72, 0.22, 1, 0.78, 0.12, 0.1, 1, 0.06, 0.45, 0.3, 1, 0.96, 0.92, 0.82, 1)
+
+[sub_resource type="GradientTexture1D" id="party_tex"]
+gradient = SubResource("party")
+
+[sub_resource type="ParticleProcessMaterial" id="shower"]
+particle_flag_rotate_y = true
+emission_shape = 3
+emission_box_extents = Vector3(1.8, 0.1, 1.6)
+direction = Vector3(0, -1, 0)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 0.8
+angular_velocity_min = -260.0
+angular_velocity_max = 260.0
+angle_min = 0.0
+angle_max = 360.0
+gravity = Vector3(0, -1.1, 0)
+damping_min = 0.4
+damping_max = 0.8
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+color_initial_ramp = SubResource("party_tex")
+
+[node name="Riad" type="Node3D"]
+script = ExtResource("c")
+config = ExtResource("cfg")
+home = "res://maps/medina/look_test.tscn"
+man_mesh = ExtResource("man")
+music = "res://audio/andalusi_fes.ogg"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.96, 0.42, 0)
+light_color = Color(1, 0.90, 0.74, 1)
+light_energy = 2.3
+shadow_enabled = true
+shadow_blur = 0.7
+directional_shadow_mode = 0
+directional_shadow_max_distance = 14.0
+
+[node name="Court" parent="." instance=ExtResource("riad")]
+
+[node name="Table" parent="." instance=ExtResource("table")]
+
+[node name="Men" type="Node3D" parent="."]
+
+[node name="Simo" type="Node3D" parent="."]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, 0, 0, 0.74)
+script = ExtResource("cp")
+slipper = ExtResource("shoe")
+shoes = ExtResource("simoc")
+
+[node name="Model" parent="Simo" instance=ExtResource("simo")]
+
+[node name="Driss" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 0, -0.74)
+script = ExtResource("cp")
+
+[node name="Model" parent="Driss" instance=ExtResource("driss")]
+
+[node name="Crowd" type="Node3D" parent="."]
+script = ExtResource("crowd")
+
+[node name="Friend" parent="Crowd" instance=ExtResource("tea")]
+transform = Transform3D(-0.7660, 0, 0.6428, 0, 1, 0, -0.6428, 0, -0.7660, -1.02, 0, 0.72)
+metadata/clip = &"act"
+metadata/still = true
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(2.5, 1.2, 0.2)
+current = true
+near = 0.05
+far = 300.0
+
+[node name="Confetti" type="GPUParticles3D" parent="."]
+position = Vector3(0, 2.7, 0.4)
+emitting = false
+amount = 260
+lifetime = 4.0
+cast_shadow = 0
+process_material = SubResource("shower")
+draw_pass_1 = SubResource("scrap")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="Hud" parent="." instance=ExtResource("hud")]
+
+[node name="PictureQuality" type="Node" parent="." node_paths=PackedStringArray("sun", "world")]
+script = ExtResource("pq")
+config = ExtResource("pqc")
+sun = NodePath("../Sun")
+world = NodePath("../WorldEnvironment")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("dbg")]

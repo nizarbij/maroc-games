@@ -26,3 +26,7 @@ tools/art/make_cards.py,,"Spanish pattern cards for the ronda, drawn for the gam
 tools/art/make_stickers.py + make_sticker_sheet.py,,"Invented creatures and gum wrappers of the stickers, and the cement of the derb",,BABOUCH project,,original,texture,derb/stickers.png;derb/cement.png;derb/cement_normal.png
 tools/art/make_packs.py,,"Wrappers of the grocer's goods, drawn for the game. The product names belong to their makers",,BABOUCH project,,original,texture,hanout/packs.png
 tools/art/build_hanout.py,,Light of the grocer's shop computed with Blender Cycles,,BABOUCH project,,original,texture,hanout/light.png
+tools/art/make_riad_textures.py,,"Zellige, plaster frieze, draughts board and straw of the riad, computed for the game",,BABOUCH project,,original,texture,riad/zellige.png;riad/zellige_normal.png;riad/zellige_border.png;riad/zellige_border_normal.png;riad/frieze.png;riad/frieze_normal.png;riad/board.png;riad/straw.png;riad/straw_normal.png
+Poly Haven: Dirt Floor,,Earth of the marbles derb,,Poly Haven,https://polyhaven.com/a/dirt_floor,CC0,texture,biy/earth.png;biy/earth_normal.png
+picture supplied by the owner on 2026-12-24,,Courtyard of a riad with two men playing draughts,,"Unknown, supplied by the project owner",,Unknown,look only,
+picture supplied by the owner on 2026-12-24,,Four boys around a hole with marbles in a derb,,"Unknown, supplied by the project owner",,Unknown,look only,

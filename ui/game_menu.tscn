@@ -10,7 +10,10 @@
 [ext_resource type="Texture2D" path="res://ui/art/game_massa.jpg" id="pic2"]
 [ext_resource type="Texture2D" path="res://ui/art/game_jemaa.jpg" id="pic3"]
 [ext_resource type="Texture2D" path="res://ui/art/game_derb.jpg" id="pic4"]
-[ext_resource type="Texture2D" path="res://ui/art/game_hanout.jpg" id="pic5"]
+[ext_resource type="Texture2D" path="res://ui/art/game_dama.jpg" id="pic5"]
+[ext_resource type="Texture2D" path="res://ui/art/game_biy.jpg" id="pic6"]
+[ext_resource type="Texture2D" path="res://ui/art/game_hez.jpg" id="pic7"]
+[ext_resource type="Texture2D" path="res://ui/art/game_hanout.jpg" id="pic8"]
 
 [sub_resource type="StyleBoxFlat" id="round"]
 bg_color = Color(0.62, 0.12, 0.08, 1)
@@ -882,13 +885,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 14
+theme_override_constants/v_separation = 10
 
 [node name="Game0" type="Button" parent="Panel/Card/Lines/GamesPage"]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
-custom_minimum_size = Vector2(256, 196)
+custom_minimum_size = Vector2(256, 146)
 theme_override_styles/normal = SubResource("game")
 theme_override_styles/hover = SubResource("gameon")
 theme_override_styles/pressed = SubResource("gameon")
@@ -907,12 +910,12 @@ anchor_bottom = 0
 offset_left = 8
 offset_top = 8
 offset_right = -8
-offset_bottom = 144
+offset_bottom = 104
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game0"]
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 22
 text = ""
 horizontal_alignment = 1
 theme_override_constants/outline_size = 6
@@ -925,9 +928,9 @@ anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
 offset_left = 4
-offset_top = -50
+offset_top = -42
 offset_right = -4
-offset_bottom = -4
+offset_bottom = -3
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -935,7 +938,7 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
-custom_minimum_size = Vector2(256, 196)
+custom_minimum_size = Vector2(256, 146)
 theme_override_styles/normal = SubResource("game")
 theme_override_styles/hover = SubResource("gameon")
 theme_override_styles/pressed = SubResource("gameon")
@@ -954,12 +957,12 @@ anchor_bottom = 0
 offset_left = 8
 offset_top = 8
 offset_right = -8
-offset_bottom = 144
+offset_bottom = 104
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game1"]
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 22
 text = ""
 horizontal_alignment = 1
 theme_override_constants/outline_size = 6
@@ -972,9 +975,9 @@ anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
 offset_left = 4
-offset_top = -50
+offset_top = -42
 offset_right = -4
-offset_bottom = -4
+offset_bottom = -3
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -982,7 +985,7 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
-custom_minimum_size = Vector2(256, 196)
+custom_minimum_size = Vector2(256, 146)
 theme_override_styles/normal = SubResource("game")
 theme_override_styles/hover = SubResource("gameon")
 theme_override_styles/pressed = SubResource("gameon")
@@ -1001,12 +1004,12 @@ anchor_bottom = 0
 offset_left = 8
 offset_top = 8
 offset_right = -8
-offset_bottom = 144
+offset_bottom = 104
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game2"]
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 22
 text = ""
 horizontal_alignment = 1
 theme_override_constants/outline_size = 6
@@ -1019,9 +1022,9 @@ anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
 offset_left = 4
-offset_top = -50
+offset_top = -42
 offset_right = -4
-offset_bottom = -4
+offset_bottom = -3
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1029,7 +1032,7 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
-custom_minimum_size = Vector2(256, 196)
+custom_minimum_size = Vector2(256, 146)
 theme_override_styles/normal = SubResource("game")
 theme_override_styles/hover = SubResource("gameon")
 theme_override_styles/pressed = SubResource("gameon")
@@ -1048,12 +1051,12 @@ anchor_bottom = 0
 offset_left = 8
 offset_top = 8
 offset_right = -8
-offset_bottom = 144
+offset_bottom = 104
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game3"]
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 22
 text = ""
 horizontal_alignment = 1
 theme_override_constants/outline_size = 6
@@ -1066,9 +1069,9 @@ anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
 offset_left = 4
-offset_top = -50
+offset_top = -42
 offset_right = -4
-offset_bottom = -4
+offset_bottom = -3
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1076,7 +1079,7 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
-custom_minimum_size = Vector2(256, 196)
+custom_minimum_size = Vector2(256, 146)
 theme_override_styles/normal = SubResource("game")
 theme_override_styles/hover = SubResource("gameon")
 theme_override_styles/pressed = SubResource("gameon")
@@ -1095,12 +1098,12 @@ anchor_bottom = 0
 offset_left = 8
 offset_top = 8
 offset_right = -8
-offset_bottom = 144
+offset_bottom = 104
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game4"]
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 22
 text = ""
 horizontal_alignment = 1
 theme_override_constants/outline_size = 6
@@ -1113,9 +1116,9 @@ anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
 offset_left = 4
-offset_top = -50
+offset_top = -42
 offset_right = -4
-offset_bottom = -4
+offset_bottom = -3
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1123,7 +1126,7 @@ grow_vertical = 2
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 2
-custom_minimum_size = Vector2(256, 196)
+custom_minimum_size = Vector2(256, 146)
 theme_override_styles/normal = SubResource("game")
 theme_override_styles/hover = SubResource("gameon")
 theme_override_styles/pressed = SubResource("gameon")
@@ -1142,12 +1145,12 @@ anchor_bottom = 0
 offset_left = 8
 offset_top = 8
 offset_right = -8
-offset_bottom = 144
+offset_bottom = 104
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game5"]
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 22
 text = ""
 horizontal_alignment = 1
 theme_override_constants/outline_size = 6
@@ -1160,9 +1163,150 @@ anchor_top = 1
 anchor_right = 1
 anchor_bottom = 1
 offset_left = 4
-offset_top = -50
+offset_top = -42
 offset_right = -4
-offset_bottom = -4
+offset_bottom = -3
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game6" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 146)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game6"]
+texture = ExtResource("pic6")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 104
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game6"]
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -42
+offset_right = -4
+offset_bottom = -3
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game7" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 146)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game7"]
+texture = ExtResource("pic7")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 104
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game7"]
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -42
+offset_right = -4
+offset_bottom = -3
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Game8" type="Button" parent="Panel/Card/Lines/GamesPage"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 2
+custom_minimum_size = Vector2(256, 146)
+theme_override_styles/normal = SubResource("game")
+theme_override_styles/hover = SubResource("gameon")
+theme_override_styles/pressed = SubResource("gameon")
+theme_override_styles/focus = SubResource("focus")
+
+[node name="Picture" type="TextureRect" parent="Panel/Card/Lines/GamesPage/Game8"]
+texture = ExtResource("pic8")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 8
+offset_top = 8
+offset_right = -8
+offset_bottom = 104
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name" type="Label" parent="Panel/Card/Lines/GamesPage/Game8"]
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+theme_override_constants/outline_size = 6
+mouse_filter = 2
+text_direction = 2
+vertical_alignment = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 4
+offset_top = -42
+offset_right = -4
+offset_bottom = -3
 grow_horizontal = 2
 grow_vertical = 2
 

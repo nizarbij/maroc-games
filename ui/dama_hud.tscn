@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://ui/card_hud.tscn" id="base"]
+[ext_resource type="Script" path="res://ui/dama_hud.gd" id="1"]
+[ext_resource type="Resource" path="res://maps/riad/dama_words.tres" id="words"]
+
+[node name="DamaHud" instance=ExtResource("base")]
+script = ExtResource("1")
+words = ExtResource("words")
+
+[node name="CardsRight" parent="GamePanel/Score"]
+visible = false
+
+[node name="BoxTarget" parent="GamePanel/Score"]
+visible = false
+
+[node name="CardsLeft" parent="GamePanel/Score"]
+visible = false
+
+[node name="Key" parent="TitleScreen/Help/Choose"]
+text = "← ↑ ↓ →"
+
+[node name="Key" parent="TitleScreen/Help/Touch"]
+text = "E"

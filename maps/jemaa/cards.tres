@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://maps/jemaa/cards.gdshader" id="cs"]
+[ext_resource type="Texture2D" path="res://maps/jemaa/textures/cards.png" id="sheet"]
+
+[resource]
+shader = ExtResource("cs")
+shader_parameter/sheet = ExtResource("sheet")
